@@ -109,5 +109,16 @@ export default {
 		}
 
 		return true;
+	},
+
+	fileSize: (size = 500) => {
+		return value => {
+			if (value) {
+				const s = size * 1024;
+				return value.size < s || `Deve ser menor que ${size}kB`;
+			}
+
+			return true;
+		};
 	}
 };

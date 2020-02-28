@@ -9,20 +9,20 @@
 				@submit.prevent="enviarSolicitacao"
 			>
 				<v-text-field
-					v-model="form.notaFiscal"
+					v-model="form.NOTA_FISCAL"
 					label="Nota Fiscal"
 					:rules="[$rules.required]"
 					maxlength="100"
 				/>
 				<v-text-field
-					v-model="form.dataEmissao"
+					v-model="form.DATA_EMISSAO"
 					v-mask="'##/##/####'"
 					label="Data de Emissão"
 					:rules="[$rules.required, $rules.brazilDate, $rules.brazilDatePast]"
 					maxlength="10"
 				/>
 				<v-text-field
-					v-model="form.valor"
+					v-model="form.VALOR"
 					v-money="money"
 					label="Valor"
 					prefix="R$"
@@ -31,49 +31,56 @@
 					maxlength="100"
 				/>
 				<v-text-field
-					v-model="form.contato"
+					v-model="form.CONTATO"
 					label="Contato"
 					:rules="[$rules.required]"
 					maxlength="100"
 				/>
 				<v-text-field
-					v-model="form.telefone"
+					v-model="form.TELEFONE"
 					v-mask="['(##) ####-####', '(##) #####-####']"
 					label="Telefone"
 					:rules="[$rules.required]"
 					maxlength="100"
 				/>
 				<v-text-field
-					v-model="form.email"
+					v-model="form.EMAIL"
 					label="E-mail"
 					type="email"
 					:rules="[$rules.required, $rules.email]"
 					maxlength="100"
 				/>
 				<v-text-field
-					v-model="form.cnpj"
+					v-model="form.CNPJ"
 					v-mask="'##.###.###/####-##'"
 					label="CNPJ (igual do do titular da compra)"
 					:rules="[$rules.required, $rules.cnpj]"
 					maxlength="100"
 				/>
 				<v-select
-					v-model="form.banco"
+					v-model="form.BANCO"
 					label="Banco"
 					:rules="[$rules.required]"
 					:items="bancosList"
 				/>
 				<v-text-field
-					v-model="form.agencia"
+					v-model="form.AGENCIA"
 					label="Agência"
 					:rules="[$rules.required]"
 					maxlength="100"
 				/>
 				<v-text-field
-					v-model="form.contaCorrente"
+					v-model="form.CONTA_CORRENTE"
 					label="Conta Corrente"
 					:rules="[$rules.required]"
 					maxlength="100"
+				/>
+				<v-file-input
+					v-model="form.FILE_NFD"
+					label="Anexo"
+					:prepend-icon="null"
+					show-size
+					:rules="[$rules.required, $rules.fileSize(500)]"
 				/>
 
 				<v-layout justify-center>
@@ -99,16 +106,17 @@
 		data() {
 			return {
 				form: {
-					notaFiscal: null,
-					dataEmissao: null,
-					valor: null,
-					contato: null,
-					telefone: null,
-					email: null,
-					cnpj: null,
-					banco: null,
-					agencia: null,
-					contaCorrente: null
+					NOTA_FISCAL: null,
+					DATA_EMISSAO: null,
+					VALOR: null,
+					CONTATO: null,
+					TELEFONE: null,
+					EMAIL: null,
+					CNPJ: null,
+					BANCO: null,
+					AGENCIA: null,
+					CONTA_CORRENTE: null,
+					FILE_NFD: null
 				},
 				money: {
 					precision: 2,
@@ -138,14 +146,15 @@
 			async enviarSolicitacao() {
 				try {
 					if (this.$refs.form.validate()) {
-						const response = await api.saveSolPagamento(this.form);
-
-						console.log(response.data);
+						await api.saveSolPagamento(this.form);
 
 						this.$refs.form.reset();
+
+						this.$root.$emit('message', { text: 'Sua solicitação foi enviada com sucesso!' });
 					}
 				} catch (error) {
 					console.log(error);
+					this.$root.$emit('message', { text: 'Erro ao salvar a solicitação.', color: 'error' });
 				}
 			}
 		}

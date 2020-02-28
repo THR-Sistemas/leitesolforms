@@ -9,46 +9,49 @@
 				@submit.prevent="enviarSolicitacao"
 			>
 				<v-text-field
-					v-model="form.cnpj"
+					v-model="form.CNPJ"
 					v-mask="'##.###.###/####-##'"
 					label="CNPJ"
 					:rules="[$rules.required, $rules.cnpj]"
 					maxlength="100"
 				/>
 				<v-text-field
-					v-model="form.notaFiscal"
+					v-model="form.NOTA_FISCAL"
 					label="Nota Fiscal"
 					:rules="[$rules.required]"
 					maxlength="100"
 				/>
 				<v-select
-					v-model="form.motivoSolicitacao"
+					v-model="form.ID_MOTIVO_SOL_PRORROGACAO"
 					label="Motivo da Solicitação"
-					:items="[{value: 1, text: 'Opção 1'}, {value: 2, text: 'Opção 2'}, {value: 3, text: 'Opção 3'}]"
+					no-data-text="-- carregando opções --"
+					:items="motivosProrrogacao"
+					item-value="ID_MOTIVO_SOL_PRORROGACAO"
+					item-text="NOME"
 					:rules="[$rules.required]"
 				/>
 				<v-text-field
-					v-model="form.contato"
+					v-model="form.CONTATO"
 					label="Contato"
 					:rules="[$rules.required]"
 					maxlength="100"
 				/>
 				<v-text-field
-					v-model="form.telefone"
+					v-model="form.TELEFONE"
 					v-mask="['(##) ####-####', '(##) #####-####']"
 					label="Telefone"
 					:rules="[$rules.required]"
 					maxlength="100"
 				/>
 				<v-text-field
-					v-model="form.email"
+					v-model="form.EMAIL"
 					label="E-mail"
 					type="email"
 					:rules="[$rules.required, $rules.email]"
 					maxlength="100"
 				/>
 				<v-textarea
-					v-model="form.justificativa"
+					v-model="form.JUSTIFICATIVA"
 					label="Justificativa"
 					rows="3"
 					:rules="[$rules.required]"
@@ -76,29 +79,41 @@
 		data() {
 			return {
 				form: {
-					cnpj: null,
-					notaFiscal: null,
-					motivoSolicitacao: null,
-					contato: null,
-					telefone: null,
-					email: null,
-					justificativa: null
-				}
+					CNPJ: null,
+					NOTA_FISCAL: null,
+					ID_MOTIVO_SOL_PRORROGACAO: null,
+					CONTATO: null,
+					TELEFONE: null,
+					EMAIL: null,
+					JUSTIFICATIVA: null
+				},
+				motivosProrrogacao: []
 			};
+		},
+
+		async created() {
+			try {
+				const response = await api.getMotivosProrrogacao();
+
+				this.motivosProrrogacao = response.data;
+			} catch (error) {
+				console.log(error);
+			}
 		},
 
 		methods: {
 			async enviarSolicitacao() {
 				try {
-					// if (this.$refs.form.validate()) {
-					const response = await api.saveSolProrrogacao(this.form);
+					if (this.$refs.form.validate()) {
+						await api.saveSolProrrogacao(this.form);
 
-					console.log(response.data);
+						this.$refs.form.reset();
 
-					this.$refs.form.reset();
-					// }
+						this.$root.$emit('message', { text: 'Sua solicitação foi enviada com sucesso!' });
+					}
 				} catch (error) {
 					console.log(error);
+					this.$root.$emit('message', { text: 'Erro ao salvar a solicitação.', color: 'error' });
 				}
 			}
 		}

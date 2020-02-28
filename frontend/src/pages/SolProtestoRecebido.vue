@@ -9,33 +9,34 @@
 				@submit.prevent="enviarSolicitacao"
 			>
 				<v-text-field
-					v-model="form.cnpj"
+					v-model="form.CNPJ"
 					v-mask="'##.###.###/####-##'"
 					label="CNPJ"
 					:rules="[$rules.required, $rules.cnpj]"
 					maxlength="100"
 				/>
 				<v-text-field
-					v-model="form.razaoSocial"
+					v-model="form.RAZAO_SOCIAL"
 					label="Razão Social"
 					:rules="[$rules.required]"
 					maxlength="100"
 				/>
 				<v-text-field
-					v-model="form.notaFiscal"
+					v-model="form.NOTA_FISCAL"
 					label="Nota Fiscal"
 					:rules="[$rules.required]"
 					maxlength="100"
 				/>
 				<v-text-field
-					v-model="form.dataVencimento"
+					v-model="form.DATA_VENCIMENTO"
 					v-mask="'##/##/####'"
 					label="Data de Vencimento"
 					:rules="[$rules.required, $rules.brazilDate]"
 					maxlength="10"
 				/>
 				<v-text-field
-					v-model="form.valor"
+					ref="inputValor"
+					v-model="form.VALOR"
 					v-money="money"
 					label="Valor"
 					prefix="R$"
@@ -44,45 +45,47 @@
 					maxlength="100"
 				/>
 				<v-select
-					v-model="form.motivoSolicitacao"
+					v-model="form.ID_MOTIVO_SOL_PROTESTO"
 					label="Motivo da Solicitação"
-					:items="[{value: 1, text: 'Opção 1'}, {value: 2, text: 'Opção 2'}, {value: 3, text: 'Opção 3'}]"
+					:items="motivosProtesto"
+					item-value="ID_MOTIVO_SOL_PROTESTO"
+					item-text="NOME"
 					:rules="[$rules.required]"
 				/>
 				<v-text-field
-					v-model="form.contato"
+					v-model="form.CONTATO"
 					label="Contato"
 					:rules="[$rules.required]"
 					maxlength="100"
 				/>
 				<v-text-field
-					v-model="form.telefone"
+					v-model="form.TELEFONE"
 					v-mask="['(##) ####-####', '(##) #####-####']"
 					label="Telefone"
 					:rules="[$rules.required]"
 					maxlength="100"
 				/>
 				<v-text-field
-					v-model="form.email"
+					v-model="form.EMAIL"
 					label="E-mail"
 					type="email"
 					:rules="[$rules.required, $rules.email]"
 					maxlength="100"
 				/>
-				<v-file-input
-					v-model="form.anexo"
-					label="Anexo"
-					:prepend-icon="null"
-					show-size
-					:rules="[validateFileSize]"
-				/>
 				<v-textarea
-					v-model="form.justificativa"
+					v-model="form.JUSTIFICATIVA"
 					label="Justificativa"
 					rows="3"
 					:rules="[$rules.required]"
 					maxlength="500"
 					counter
+				/>
+				<v-file-input
+					v-model="form.FILE_AVISO_CARTORIO"
+					label="Anexo"
+					:prepend-icon="null"
+					show-size
+					:rules="[$rules.required, $rules.fileSize(500)]"
 				/>
 
 				<v-layout justify-center>
@@ -100,7 +103,6 @@
 
 <script>
 	import { VMoney } from 'v-money';
-
 	import api from '../services/api';
 
 	export default {
@@ -108,18 +110,19 @@
 		data() {
 			return {
 				form: {
-					cnpj: null,
-					razaoSocial: null,
-					notaFiscal: null,
-					dataVencimento: null,
-					valor: null,
-					motivoSolicitacao: null,
-					contato: null,
-					telefone: null,
-					email: null,
-					anexo: null,
-					justificativa: null
+					CNPJ: null,
+					RAZAO_SOCIAL: null,
+					NOTA_FISCAL: null,
+					DATA_VENCIMENTO: null,
+					VALOR: null,
+					ID_MOTIVO_SOL_PROTESTO: null,
+					CONTATO: null,
+					TELEFONE: null,
+					EMAIL: null,
+					JUSTIFICATIVA: null,
+					FILE_AVISO_CARTORIO: null
 				},
+				motivosProtesto: [],
 				money: {
 					precision: 2,
 					decimal: ',',
@@ -128,6 +131,16 @@
 					masked: false
 				}
 			};
+		},
+
+		async created() {
+			try {
+				const response = await api.getMotivosProtesto();
+
+				this.motivosProtesto = response.data;
+			} catch (error) {
+				console.log(error);
+			}
 		},
 
 		methods: {
@@ -139,26 +152,21 @@
 				return true;
 			},
 
-			validateFileSize(value) {
-				if (value) {
-					return value.size < 500000 || 'Deve ser menor que 500kB';
-				}
-
-				return true;
-			},
-
 			async enviarSolicitacao() {
-				try {
-					if (this.$refs.form.validate()) {
-						const response = await api.saveSolProtesto(this.form);
+				this.$refs.inputValor.value = '0,00';
+				this.$refs.form.reset();
+				// try {
+				// 	if (this.$refs.form.validate()) {
+				// 		await api.saveSolProtesto(this.form);
 
-						console.log(response.data);
+				// 		this.$refs.form.reset();
 
-						this.$refs.form.reset();
-					}
-				} catch (error) {
-					console.log(error);
-				}
+				// 		this.$root.$emit('message', { text: 'Sua solicitação foi enviada com sucesso!' });
+				// 	}
+				// } catch (error) {
+				// 	console.log(error);
+				// 	this.$root.$emit('message', { text: 'Erro ao salvar a solicitação.', color: 'error' });
+				// }
 			}
 		}
 	};
