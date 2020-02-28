@@ -1,0 +1,38 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateSolProrrogacaoTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('ATENDIMENTO.SOL_PRORROGACAO', function (Blueprint $table) {
+            $table->increments('ID_SOL_PRORROGACAO');
+            $table->string('CNPJ', 18);
+            $table->string('NOTA_FISCAL', 100);
+            $table->string('CONTATO', 100);
+            $table->string('TELEFONE', 15);
+            $table->string('EMAIL', 100);
+            $table->string('JUSTIFICATIVA', 500);
+            $table->timestampTz('CREATED_AT');
+            $table->timestampTz('UPDATED_AT');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('ATENDIMENTO.SOL_PRORROGACAO');
+    }
+}

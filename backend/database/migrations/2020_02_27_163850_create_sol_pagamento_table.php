@@ -1,0 +1,43 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateSolPagamentoTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('ATENDIMENTO.SOL_PAGAMENTO', function (Blueprint $table) {
+            $table->increments('ID_SOL_PAGAMENTO');
+            $table->string('NOTA_FISCAL', 100);
+            $table->string('DATA_EMISSAO', 10);
+            $table->string('VALOR', 100);
+            $table->string('CONTATO', 100);
+            $table->string('TELEFONE', 15);
+            $table->string('EMAIL', 100);
+            $table->string('CNPJ', 18);
+            $table->string('BANCO', 100);
+            $table->string('AGENCIA', 100);
+            $table->string('CONTA_CORRENTE', 100);
+            $table->string('FILE_NFD');
+            $table->timestampTz('CREATED_AT');
+            $table->timestampTz('UPDATED_AT');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('ATENDIMENTO.SOL_PAGAMENTO');
+    }
+}
