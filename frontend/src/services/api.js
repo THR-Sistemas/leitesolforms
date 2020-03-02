@@ -2,7 +2,7 @@ import axios from 'axios';
 
 const api = axios.create({
 	// baseURL: 'https://gloplus-api.glitch.me'
-	baseURL: 'http://localhost:3000'
+	baseURL: 'http://localhost:3000/api'
 });
 
 api.interceptors.request.use(async request => {
@@ -32,6 +32,10 @@ export default {
 
 	getMotivosProtesto() {
 		return api.get('/solprotesto/motivo');
+	},
+
+	getMunicipiosByUF(uf) {
+		return api.get(`/municipio/${uf}`);
 	},
 
 	saveSolProrrogacao(data) {
@@ -72,5 +76,22 @@ export default {
 		fd.append('FILE_AVISO_CARTORIO', data.FILE_AVISO_CARTORIO);
 
 		return api.post('/solprotesto', fd);
+	},
+
+	saveCadastroRCA(data) {
+		const fd = new FormData();
+
+		fd.append('EMPRESA', data.EMPRESA);
+		fd.append('ENDERECO', data.ENDERECO);
+		fd.append('CIDADE', data.CIDADE);
+		fd.append('ESTADO', data.ESTADO);
+		fd.append('TELEFONE_CELULAR', data.TELEFONE_CELULAR);
+		fd.append('TELEFONE_FIXO', data.TELEFONE_FIXO);
+		fd.append('RESPONSAVEL_COMERCIAL', data.RESPONSAVEL_COMERCIAL);
+		fd.append('MARCAS_REPRESENTADAS', data.MARCAS_REPRESENTADAS);
+		fd.append('REGIAO_ATUACAO', data.REGIAO_ATUACAO);
+		fd.append('FILE_CURRICULUM_APRESENTACAO', data.FILE_CURRICULUM_APRESENTACAO);
+
+		return api.post('/rca', fd);
 	}
 };

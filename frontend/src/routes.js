@@ -1,1 +1,0 @@
-export default [ { path: '/solprorrogacao', component: () => import('./pages/SolProrrogacao.vue') }, { path: '/solpagamento', component: () => import('./pages/SolPagamento.vue') }, { path: '/solprotesto', component: () => import('./pages/SolProtestoRecebido.vue') } ];

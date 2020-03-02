@@ -97,7 +97,7 @@
 
 				this.motivosProrrogacao = response.data;
 			} catch (error) {
-				console.log(error);
+				// console.log(error);
 			}
 		},
 
@@ -112,7 +112,7 @@
 						this.$root.$emit('message', { text: 'Sua solicitação foi enviada com sucesso!' });
 					}
 				} catch (error) {
-					console.log(error);
+					// console.log(error);
 					this.$root.$emit('message', { text: 'Erro ao salvar a solicitação.', color: 'error' });
 				}
 			}
