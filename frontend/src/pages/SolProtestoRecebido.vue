@@ -153,20 +153,18 @@
 			},
 
 			async enviarSolicitacao() {
-				this.$refs.inputValor.value = '0,00';
-				this.$refs.form.reset();
-				// try {
-				// 	if (this.$refs.form.validate()) {
-				// 		await api.saveSolProtesto(this.form);
+				try {
+					if (this.$refs.form.validate()) {
+						await api.saveSolProtesto(this.form);
 
-				// 		this.$refs.form.reset();
+						this.$refs.form.reset();
 
-				// 		this.$root.$emit('message', { text: 'Sua solicitação foi enviada com sucesso!' });
-				// 	}
-				// } catch (error) {
-				// 	console.log(error);
-				// 	this.$root.$emit('message', { text: 'Erro ao salvar a solicitação.', color: 'error' });
-				// }
+						this.$root.$emit('message', { text: 'Sua solicitação foi enviada com sucesso!' });
+					}
+				} catch (error) {
+					// console.log(error);
+					this.$root.$emit('message', { text: 'Erro ao salvar a solicitação.', color: 'error' });
+				}
 			}
 		}
 	};

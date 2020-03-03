@@ -171,7 +171,7 @@
 
 					this.municipiosList = response.data;
 				} catch (error) {
-					console.log(error);
+					// console.log(error);
 				}
 			},
 
@@ -185,7 +185,7 @@
 						this.$root.$emit('message', { text: 'Cadastro realizado com sucesso!' });
 					}
 				} catch (error) {
-					console.log(error);
+					// console.log(error);
 					this.$root.$emit('message', { text: 'Erro ao salvar o cadastro.', color: 'error' });
 				}
 			}
