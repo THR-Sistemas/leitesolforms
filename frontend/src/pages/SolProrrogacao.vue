@@ -1,75 +1,82 @@
 <template>
-	<v-card>
-		<v-card-title>
-			Solicitação de Prorrogação
-		</v-card-title>
-		<v-card-text>
-			<v-form
-				ref="form"
-				@submit.prevent="enviarSolicitacao"
-			>
-				<v-text-field
-					v-model="form.CNPJ"
-					v-mask="'##.###.###/####-##'"
-					label="CNPJ"
-					:rules="[$rules.required, $rules.cnpj]"
-					maxlength="100"
-				/>
-				<v-text-field
-					v-model="form.NOTA_FISCAL"
-					label="Nota Fiscal"
-					:rules="[$rules.required]"
-					maxlength="100"
-				/>
-				<v-select
-					v-model="form.ID_MOTIVO_SOL_PRORROGACAO"
-					label="Motivo da Solicitação"
-					no-data-text="-- carregando opções --"
-					:items="motivosProrrogacao"
-					item-value="ID_MOTIVO_SOL_PRORROGACAO"
-					item-text="NOME"
-					:rules="[$rules.required]"
-				/>
-				<v-text-field
-					v-model="form.CONTATO"
-					label="Contato"
-					:rules="[$rules.required]"
-					maxlength="100"
-				/>
-				<v-text-field
-					v-model="form.TELEFONE"
-					v-mask="['(##) ####-####', '(##) #####-####']"
-					label="Telefone"
-					:rules="[$rules.required]"
-					maxlength="100"
-				/>
-				<v-text-field
-					v-model="form.EMAIL"
-					label="E-mail"
-					type="email"
-					:rules="[$rules.required, $rules.email]"
-					maxlength="100"
-				/>
-				<v-textarea
-					v-model="form.JUSTIFICATIVA"
-					label="Justificativa"
-					rows="3"
-					:rules="[$rules.required]"
-					maxlength="500"
-					counter
-				/>
-
-				<v-layout justify-center>
-					<v-btn
-						color="primary"
-						type="submit"
+	<v-row>
+		<v-col
+			cols="6"
+			offset="3"
+		>
+			<v-card>
+				<v-card-title>
+					Solicitação de Prorrogação
+				</v-card-title>
+				<v-card-text>
+					<v-form
+						ref="form"
+						@submit.prevent="enviarSolicitacao"
 					>
-						Enviar Solicitação
-					</v-btn>
-				</v-layout>
-			</v-form>
-		</v-card-text>
-	</v-card>
+						<v-text-field
+							v-model="form.CNPJ"
+							v-mask="'##.###.###/####-##'"
+							label="CNPJ"
+							:rules="[$rules.required, $rules.cnpj]"
+							maxlength="100"
+						/>
+						<v-text-field
+							v-model="form.NOTA_FISCAL"
+							label="Nota Fiscal"
+							:rules="[$rules.required]"
+							maxlength="100"
+						/>
+						<v-select
+							v-model="form.ID_MOTIVO_SOL_PRORROGACAO"
+							label="Motivo da Solicitação"
+							no-data-text="-- carregando opções --"
+							:items="motivosProrrogacao"
+							item-value="ID_MOTIVO_SOL_PRORROGACAO"
+							item-text="NOME"
+							:rules="[$rules.required]"
+						/>
+						<v-text-field
+							v-model="form.CONTATO"
+							label="Contato"
+							:rules="[$rules.required]"
+							maxlength="100"
+						/>
+						<v-text-field
+							v-model="form.TELEFONE"
+							v-mask="['(##) ####-####', '(##) #####-####']"
+							label="Telefone"
+							:rules="[$rules.required]"
+							maxlength="100"
+						/>
+						<v-text-field
+							v-model="form.EMAIL"
+							label="E-mail"
+							type="email"
+							:rules="[$rules.required, $rules.email]"
+							maxlength="100"
+						/>
+						<v-textarea
+							v-model="form.JUSTIFICATIVA"
+							label="Justificativa"
+							rows="3"
+							:rules="[$rules.required]"
+							maxlength="500"
+							counter
+						/>
+
+						<v-layout justify-center>
+							<v-btn
+								color="primary"
+								type="submit"
+							>
+								Enviar Solicitação
+							</v-btn>
+						</v-layout>
+					</v-form>
+				</v-card-text>
+			</v-card>
+		</v-col>
+	</v-row>
 </template>
 
 <script>

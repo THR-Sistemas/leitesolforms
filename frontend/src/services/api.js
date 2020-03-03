@@ -1,9 +1,6 @@
 import axios from 'axios';
 
-const api = axios.create({
-	// baseURL: 'https://gloplus-api.glitch.me'
-	baseURL: 'http://localhost:3000/api'
-});
+const api = axios.create({ baseURL: 'http://localhost:3000/api' });
 
 api.interceptors.request.use(async request => {
 	// const userData = await storage.getUserData();
@@ -36,6 +33,22 @@ export default {
 
 	getMunicipiosByUF(uf) {
 		return api.get(`/municipio/${uf}`);
+	},
+
+	getSolProrrogacao(page = 1) {
+		return api.get('/admin/solprorrogacao', { params: { page } });
+	},
+
+	getSolPagamento(page = 1) {
+		return api.get('/admin/solpagamento', { params: { page } });
+	},
+
+	getSolProtesto(page = 1) {
+		return api.get('/admin/solprotesto', { params: { page } });
+	},
+
+	getRCA(page = 1) {
+		return api.get('/admin/rca', { params: { page } });
 	},
 
 	saveSolProrrogacao(data) {

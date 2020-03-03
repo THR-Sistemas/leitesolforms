@@ -1,30 +1,23 @@
 <template>
 	<v-app>
 		<v-content class="wrapper">
-			<v-container fluid>
-				<v-row>
-					<v-col
-						cols="6"
-						offset="3"
+			<v-container>
+				<v-snackbar
+					v-model="messageData.show"
+					:color="messageData.color"
+					:timeout="messageData.timeout"
+					top
+				>
+					{{ messageData.text }}
+					<v-btn
+						icon
+						color="white"
+						@click="messageData.show = false"
 					>
-						<v-snackbar
-							v-model="messageData.show"
-							:color="messageData.color"
-							:timeout="messageData.timeout"
-							top
-						>
-							{{ messageData.text }}
-							<v-btn
-								icon
-								color="white"
-								@click="messageData.show = false"
-							>
-								<v-icon>mdi-close</v-icon>
-							</v-btn>
-						</v-snackbar>
-						<router-view />
-					</v-col>
-				</v-row>
+						<v-icon>mdi-close</v-icon>
+					</v-btn>
+				</v-snackbar>
+				<router-view />
 			</v-container>
 		</v-content>
 	</v-app>

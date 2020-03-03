@@ -1,99 +1,106 @@
 <template>
-	<v-card>
-		<v-card-title>
-			Solicitação de Pagamento de Devolução
-		</v-card-title>
-		<v-card-text>
-			<v-form
-				ref="form"
-				@submit.prevent="enviarSolicitacao"
-			>
-				<v-text-field
-					v-model="form.NOTA_FISCAL"
-					label="Nota Fiscal"
-					:rules="[$rules.required]"
-					maxlength="100"
-				/>
-				<v-text-field
-					v-model="form.DATA_EMISSAO"
-					v-mask="'##/##/####'"
-					label="Data de Emissão"
-					:rules="[$rules.required, $rules.brazilDate, $rules.brazilDatePast]"
-					maxlength="10"
-				/>
-				<v-text-field
-					v-model="form.VALOR"
-					v-money="money"
-					label="Valor"
-					prefix="R$"
-					:rules="[$rules.required, validateMoney]"
-					validate-on-blur
-					maxlength="100"
-				/>
-				<v-text-field
-					v-model="form.CONTATO"
-					label="Contato"
-					:rules="[$rules.required]"
-					maxlength="100"
-				/>
-				<v-text-field
-					v-model="form.TELEFONE"
-					v-mask="['(##) ####-####', '(##) #####-####']"
-					label="Telefone"
-					:rules="[$rules.required]"
-					maxlength="100"
-				/>
-				<v-text-field
-					v-model="form.EMAIL"
-					label="E-mail"
-					type="email"
-					:rules="[$rules.required, $rules.email]"
-					maxlength="100"
-				/>
-				<v-text-field
-					v-model="form.CNPJ"
-					v-mask="'##.###.###/####-##'"
-					label="CNPJ (igual do do titular da compra)"
-					:rules="[$rules.required, $rules.cnpj]"
-					maxlength="100"
-				/>
-				<v-select
-					v-model="form.BANCO"
-					label="Banco"
-					:rules="[$rules.required]"
-					:items="bancosList"
-				/>
-				<v-text-field
-					v-model="form.AGENCIA"
-					label="Agência"
-					:rules="[$rules.required]"
-					maxlength="100"
-				/>
-				<v-text-field
-					v-model="form.CONTA_CORRENTE"
-					label="Conta Corrente"
-					:rules="[$rules.required]"
-					maxlength="100"
-				/>
-				<v-file-input
-					v-model="form.FILE_NFD"
-					label="Anexo"
-					:prepend-icon="null"
-					show-size
-					:rules="[$rules.required, $rules.fileSize(500)]"
-				/>
-
-				<v-layout justify-center>
-					<v-btn
-						color="primary"
-						type="submit"
+	<v-row>
+		<v-col
+			cols="6"
+			offset="3"
+		>
+			<v-card>
+				<v-card-title>
+					Solicitação de Pagamento de Devolução
+				</v-card-title>
+				<v-card-text>
+					<v-form
+						ref="form"
+						@submit.prevent="enviarSolicitacao"
 					>
-						Enviar Solicitação
-					</v-btn>
-				</v-layout>
-			</v-form>
-		</v-card-text>
-	</v-card>
+						<v-text-field
+							v-model="form.NOTA_FISCAL"
+							label="Nota Fiscal"
+							:rules="[$rules.required]"
+							maxlength="100"
+						/>
+						<v-text-field
+							v-model="form.DATA_EMISSAO"
+							v-mask="'##/##/####'"
+							label="Data de Emissão"
+							:rules="[$rules.required, $rules.brazilDate, $rules.brazilDatePast]"
+							maxlength="10"
+						/>
+						<v-text-field
+							v-model="form.VALOR"
+							v-money="money"
+							label="Valor"
+							prefix="R$"
+							:rules="[$rules.required, validateMoney]"
+							validate-on-blur
+							maxlength="100"
+						/>
+						<v-text-field
+							v-model="form.CONTATO"
+							label="Contato"
+							:rules="[$rules.required]"
+							maxlength="100"
+						/>
+						<v-text-field
+							v-model="form.TELEFONE"
+							v-mask="['(##) ####-####', '(##) #####-####']"
+							label="Telefone"
+							:rules="[$rules.required]"
+							maxlength="100"
+						/>
+						<v-text-field
+							v-model="form.EMAIL"
+							label="E-mail"
+							type="email"
+							:rules="[$rules.required, $rules.email]"
+							maxlength="100"
+						/>
+						<v-text-field
+							v-model="form.CNPJ"
+							v-mask="'##.###.###/####-##'"
+							label="CNPJ (igual do do titular da compra)"
+							:rules="[$rules.required, $rules.cnpj]"
+							maxlength="100"
+						/>
+						<v-select
+							v-model="form.BANCO"
+							label="Banco"
+							:rules="[$rules.required]"
+							:items="bancosList"
+						/>
+						<v-text-field
+							v-model="form.AGENCIA"
+							label="Agência"
+							:rules="[$rules.required]"
+							maxlength="100"
+						/>
+						<v-text-field
+							v-model="form.CONTA_CORRENTE"
+							label="Conta Corrente"
+							:rules="[$rules.required]"
+							maxlength="100"
+						/>
+						<v-file-input
+							v-model="form.FILE_NFD"
+							label="Anexo"
+							:prepend-icon="null"
+							show-size
+							:rules="[$rules.required, $rules.fileSize(500)]"
+						/>
+
+						<v-layout justify-center>
+							<v-btn
+								color="primary"
+								type="submit"
+							>
+								Enviar Solicitação
+							</v-btn>
+						</v-layout>
+					</v-form>
+				</v-card-text>
+			</v-card>
+		</v-col>
+	</v-row>
 </template>
 
 <script>

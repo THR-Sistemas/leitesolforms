@@ -104,7 +104,10 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
 
         // lista as solicitações de prorrogação
         $router->get('/solprorrogacao', function (Request $request) {
-            $data = DB::table('ATENDIMENTO.SOL_PRORROGACAO')->paginate(15);
+            $data = DB::table('ATENDIMENTO.SOL_PRORROGACAO')
+                    ->join('ATENDIMENTO.MOTIVO_SOL_PRORROGACAO', 'ATENDIMENTO.SOL_PRORROGACAO.ID_MOTIVO_SOL_PRORROGACAO', '=', 'ATENDIMENTO.MOTIVO_SOL_PRORROGACAO.ID_MOTIVO_SOL_PRORROGACAO')
+                    ->select('ATENDIMENTO.SOL_PRORROGACAO.*', 'ATENDIMENTO.MOTIVO_SOL_PRORROGACAO.NOME as NOME_MOTIVO_SOL_PRORROGACAO')
+                    ->paginate(15);
 
             return $data;
         });
@@ -118,7 +121,10 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
 
         // lista as solicitações de aviso de protesto
         $router->get('/solprotesto', function (Request $request) {
-            $data = DB::table('ATENDIMENTO.SOL_PROTESTO')->paginate(15);
+            $data = DB::table('ATENDIMENTO.SOL_PROTESTO')
+                    ->join('ATENDIMENTO.MOTIVO_SOL_PROTESTO', 'ATENDIMENTO.SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO', '=', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO')
+                    ->select('ATENDIMENTO.SOL_PROTESTO.*', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.NOME as NOME_MOTIVO_SOL_PROTESTO')
+                    ->paginate(15);
 
             return $data;
         });
