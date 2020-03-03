@@ -11,6 +11,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
+        // usuário admin
+        DB::table('ATENDIMENTO.USUARIO')->insert([
+            'NOME'=> 'Admin',
+            'EMAIL'=> 'admin@teste.com',
+            'SENHA'=> password_hash('A12345678a', PASSWORD_BCRYPT),
+            'CREATED_AT' => \Carbon\Carbon::now(),
+            'UPDATED_AT' => \Carbon\Carbon::now()
+        ]);
+
         // motivos de prorrogação
         DB::table('ATENDIMENTO.MOTIVO_SOL_PRORROGACAO')->insert([
             [

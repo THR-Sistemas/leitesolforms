@@ -14,6 +14,123 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Arr;
+use Firebase\JWT\JWT;
+use Firebase\JWT\ExpiredException;
+use Illuminate\Support\Facades\Hash;
+
+// gera um token jwt
+function generateToken($userId) {
+    $payload = [
+        'iss' => 'lumen-jwt',
+        'sub' => $userId,
+        'iat' => time(),
+        'exp' => time() + 60 * 60
+    ];
+
+    return JWT::encode($payload, env('JWT_SECRET'));
+}
+
+$router->group(['prefix' => 'api/admin'], function ($router) {
+    // login
+    $router->post('login', function (Request $request) {
+        $fields = $request->only([
+            'EMAIL',
+            'SENHA'
+        ]);
+
+        $this->validate($request, [
+            'EMAIL' => 'required|email',
+            'SENHA' => 'required'
+        ]);
+
+        // tenta encontrar o usuário no banco
+        $user = DB::table('ATENDIMENTO.USUARIO')->where('EMAIL', $fields['EMAIL'])->first();
+
+        if (!$user) {
+            return response()->json(['error' => 'E-mail não cadastrado.'], 400);
+        }
+
+        // checa se a senha informada bate com a senha salva no banco, gera o token e retorna o usuário
+        if (Hash::check($fields['SENHA'], $user->SENHA)) {
+            return response()->json([
+                'ID_USUARIO' => $user->ID_USUARIO,
+                'NOME' => $user->NOME,
+                'EMAIL' => $user->EMAIL,
+                'TOKEN' => generateToken($user->ID_USUARIO)
+            ], 200);
+        }
+
+        return response()->json(['error' => 'Os dados de login são inválidos.'], 400);
+    });
+
+    $router->group(['middleware' => 'JWT'], function ($router) {
+        // cadastra um usuário
+        $router->post('/usuario', function (Request $request) {
+            $fields = $request->only([
+                'NOME',
+                'EMAIL',
+                'SENHA'
+            ]);
+
+            $this->validate($request, [
+                'NOME' => 'required',
+                'EMAIL' => 'required|email|unique:USUARIO,EMAIL',
+                'SENHA' => 'required'
+            ]);
+
+            $data = array_merge($fields, [
+                'CREATED_AT' => \Carbon\Carbon::now(),
+                'UPDATED_AT' => \Carbon\Carbon::now(),
+                'SENHA' => Hash::make($fields['SENHA'])
+            ]);
+
+            $id = DB::table('ATENDIMENTO.USUARIO')->insertGetId($data);
+
+            unset($data['SENHA']);
+
+            return array_merge([
+                'ID_USUARIO' => $id,
+                $data,
+                'TOKEN' => generateToken($id)],
+            );
+        });
+
+        // lista os usuários cadastrados
+        $router->get('/usuario', function (Request $request) {
+            $data = DB::table('ATENDIMENTO.USUARIO')->select('ID_USUARIO', 'NOME', 'EMAIL')->get();
+
+            return $data;
+        });
+
+        // lista as solicitações de prorrogação
+        $router->get('/solprorrogacao', function (Request $request) {
+            $data = DB::table('ATENDIMENTO.SOL_PRORROGACAO')->get();
+
+            return $data;
+        });
+
+        // lista as solicitações de devolução de pagamento
+        $router->get('/solpagamento', function (Request $request) {
+            $data = DB::table('ATENDIMENTO.SOL_PAGAMENTO')->get();
+
+            return $data;
+        });
+
+        // lista as solicitações de aviso de protesto
+        $router->get('/solprotesto', function (Request $request) {
+            $data = DB::table('ATENDIMENTO.SOL_PROTESTO')->get();
+
+            return $data;
+        });
+
+        // lista as cadastros de RCA
+        $router->get('/rca', function (Request $request) {
+            $data = DB::table('ATENDIMENTO.RCA')->get();
+
+            return $data;
+        });
+    });
+});
 
 $router->group(['prefix' => 'api'], function ($router) {
     // lista os motivos de prorrogação

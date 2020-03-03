@@ -30,9 +30,11 @@ return [
         'RESPONSAVEL_COMERCIAL' => 'RESPONSAVEL_COMERCIAL',
         'MARCAS_REPRESENTADAS' => 'MARCAS_REPRESENTADAS',
         'REGIAO_ATUACAO' => 'REGIAO_ATUACAO',
-        'FILE_CURRICULUM_APRESENTACAO' => 'FILE_CURRICULUM_APRESENTACAO'
+        'FILE_CURRICULUM_APRESENTACAO' => 'FILE_CURRICULUM_APRESENTACAO',
+        'SENHA' => 'SENHA'
     ),
     'required'     => 'O campo :attribute é obrigatório.',
     'email'        => 'O campo :attribute precisa ser um endereço válido.',
     'date_format'  => 'O campo :attribute precisa estar no formato dd/mm/aaaa.',
+    'unique'       => 'Já existe um registro com o campo :attribute informado.'
 ];

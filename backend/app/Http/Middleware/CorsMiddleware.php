@@ -1,10 +1,10 @@
 <?php
+
 namespace App\Http\Middleware;
 
 use Closure;
 
-class CorsMiddleware
-{
+class CorsMiddleware {
     /**
      * Handle an incoming request.
      *
@@ -12,8 +12,7 @@ class CorsMiddleware
      * @param  \Closure  $next
      * @return mixed
      */
-    public function handle($request, Closure $next)
-    {
+    public function handle($request, Closure $next) {
         $headers = [
             'Access-Control-Allow-Origin'      => '*',
             'Access-Control-Allow-Methods'     => 'POST, GET, OPTIONS, PUT, DELETE',
@@ -22,14 +21,13 @@ class CorsMiddleware
             'Access-Control-Allow-Headers'     => 'Content-Type, Authorization, X-Requested-With'
         ];
 
-        if ($request->isMethod('OPTIONS'))
-        {
+        if ($request->isMethod('OPTIONS')) {
             return response()->json('{"method":"OPTIONS"}', 200, $headers);
         }
 
         $response = $next($request);
-        foreach($headers as $key => $value)
-        {
+
+        foreach($headers as $key => $value) {
             $response->header($key, $value);
         }
 
