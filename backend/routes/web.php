@@ -97,35 +97,35 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
 
         // lista os usuários cadastrados
         $router->get('/usuario', function (Request $request) {
-            $data = DB::table('ATENDIMENTO.USUARIO')->select('ID_USUARIO', 'NOME', 'EMAIL')->get();
+            $data = DB::table('ATENDIMENTO.USUARIO')->select('ID_USUARIO', 'NOME', 'EMAIL')->paginate(15);
 
             return $data;
         });
 
         // lista as solicitações de prorrogação
         $router->get('/solprorrogacao', function (Request $request) {
-            $data = DB::table('ATENDIMENTO.SOL_PRORROGACAO')->get();
+            $data = DB::table('ATENDIMENTO.SOL_PRORROGACAO')->paginate(15);
 
             return $data;
         });
 
         // lista as solicitações de devolução de pagamento
         $router->get('/solpagamento', function (Request $request) {
-            $data = DB::table('ATENDIMENTO.SOL_PAGAMENTO')->get();
+            $data = DB::table('ATENDIMENTO.SOL_PAGAMENTO')->paginate(15);
 
             return $data;
         });
 
         // lista as solicitações de aviso de protesto
         $router->get('/solprotesto', function (Request $request) {
-            $data = DB::table('ATENDIMENTO.SOL_PROTESTO')->get();
+            $data = DB::table('ATENDIMENTO.SOL_PROTESTO')->paginate(15);
 
             return $data;
         });
 
         // lista as cadastros de RCA
         $router->get('/rca', function (Request $request) {
-            $data = DB::table('ATENDIMENTO.RCA')->get();
+            $data = DB::table('ATENDIMENTO.RCA')->paginate(15);
 
             return $data;
         });
