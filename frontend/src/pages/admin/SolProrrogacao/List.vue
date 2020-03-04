@@ -10,11 +10,12 @@
 					align-center
 					justify-space-between
 				>
-					<span class=" primary--text">Avisos de Protestos Recebidos</span>
+					<span class="primary--text">Solicitações de Prorrogação</span>
 				</v-layout>
 			</v-toolbar-title>
 			<v-spacer />
 		</v-toolbar>
+
 		<v-data-table
 			:headers="meta.headers"
 			:items="items"
@@ -27,33 +28,21 @@
 		>
 			<template v-slot:item="{ item }">
 				<tr>
-					<td>{{ item.ID_SOL_PROTESTO }}</td>
+					<td>{{ item.ID_SOL_PRORROGACAO }}</td>
 					<td>{{ item.CNPJ }}</td>
-					<td>{{ item.RAZAO_SOCIAL }}</td>
-					<!-- <td>{{ item.NOTA_FISCAL }}</td> -->
-					<!-- <td>{{ item.DATA_VENCIMENTO }}</td> -->
-					<!-- <td>{{ item.VALOR }}</td> -->
 					<td>{{ item.CONTATO }}</td>
 					<td>{{ item.TELEFONE }}</td>
 					<td>{{ item.EMAIL }}</td>
-					<!-- <td>{{ item.JUSTIFICATIVA }}</td> -->
-					<!-- <td>
-						<a :href="`${$root.config.AVISO_CARTORIO_UPLOAD_PATH}/${item.FILE_AVISO_CARTORIO}`">
-							{{ item.FILE_AVISO_CARTORIO }}
-						</a>
-					</td> -->
-					<td>
-						<v-chip
-							small
-							outlined
-							label
-							color="info"
-							class="text-uppercase"
-						>
-							{{ item.NOME_MOTIVO_SOL_PROTESTO }}
-						</v-chip>
-					</td>
 					<td>{{ new Date(item.CREATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' }) }}</td>
+					<td>
+						<v-btn
+							color="primary"
+							text
+							:to="`/painel-solprorrogacao/${item.ID_SOL_PRORROGACAO}`"
+						>
+							Ver Detalhes
+						</v-btn>
+					</td>
 				</tr>
 			</template>
 			<template v-slot:footer.page-text="{ pageStart, pageStop, itemsLength }">
@@ -66,26 +55,20 @@
 </template>
 
 <script>
-	import api from '../../services/api';
+	import api from '../../../services/api';
 
 	export default {
 		data() {
 			return {
 				meta: {
 					headers: [
-						{ value: 'ID_SOL_PROTESTO', text: 'ID' },
-						{ value: 'CNPJ', text: 'CNPJ' },
-						{ value: 'RAZAO_SOCIAL', text: 'RAZÃO SOCIAL' },
-						// { value: 'NOTA_FISCAL', text: 'NOTA FISCAL' },
-						// { value: 'DATA_VENCIMENTO', text: 'DATA DE VENCIMENTO' },
-						// { value: 'VALOR', text: 'VALOR' },
+						{ value: 'ID_SOL_PRORROGACAO', text: 'ID', width: 1 },
+						{ value: 'CNPJ', text: 'CNPJ', width: 1 },
 						{ value: 'CONTATO', text: 'CONTATO' },
 						{ value: 'TELEFONE', text: 'TELEFONE' },
 						{ value: 'EMAIL', text: 'E-MAIL' },
-						// { value: 'JUSTIFICATIVA', text: 'JUSTIFICATIVA' },
-						// { value: 'FILE_AVISO_CARTORIO', text: 'ANEXO' },
-						{ value: 'NOME_MOTIVO_SOL_PROTESTO', text: 'MOTIVO' },
-						{ value: 'CREATED_AT', text: 'CRIADO EM' }
+						{ value: 'CREATED_AT', text: 'CRIADA EM', width: 1 },
+						{ value: '', text: '', width: 1 }
 					],
 					totalItems: 0,
 					options: {}
@@ -103,7 +86,7 @@
 			async fetchItems() {
 				try {
 					const { page } = this.meta.options;
-					const response = await api.getSolProtesto(page);
+					const response = await api.getSolProrrogacaoList(page);
 					const { data, total } = response.data;
 
 					this.meta.totalItems = total;

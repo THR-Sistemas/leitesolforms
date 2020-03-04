@@ -122,7 +122,7 @@
 
 <script>
 	import { VMoney } from 'v-money';
-	import api from '../services/api';
+	import api from '../../services/api';
 
 	export default {
 		directives: { money: VMoney },

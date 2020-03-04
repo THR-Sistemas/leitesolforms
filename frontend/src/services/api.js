@@ -44,20 +44,36 @@ export default {
 		return api.get(`/municipio/${uf}`);
 	},
 
-	getSolProrrogacao(page = 1) {
+	getSolProrrogacaoList(page = 1) {
 		return api.get('/admin/solprorrogacao', { params: { page } });
 	},
 
-	getSolPagamento(page = 1) {
+	getSolProrrogacaoByID(id) {
+		return api.get(`/admin/solprorrogacao/${id}`);
+	},
+
+	getSolPagamentoList(page = 1) {
 		return api.get('/admin/solpagamento', { params: { page } });
 	},
 
-	getSolProtesto(page = 1) {
+	getSolPagamentoByID(id) {
+		return api.get(`/admin/solpagamento/${id}`);
+	},
+
+	getSolProtestoList(page = 1) {
 		return api.get('/admin/solprotesto', { params: { page } });
 	},
 
-	getRCA(page = 1) {
+	getSolProtestoByID(id) {
+		return api.get(`/admin/solprotesto/${id}`);
+	},
+
+	getRCAList(page = 1) {
 		return api.get('/admin/rca', { params: { page } });
+	},
+
+	getRCAByID(id) {
+		return api.get(`/admin/rca/${id}`);
 	},
 
 	login(data) {

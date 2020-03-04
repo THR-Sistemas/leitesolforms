@@ -10,11 +10,12 @@
 					align-center
 					justify-space-between
 				>
-					<span class=" primary--text">Solicitações de Pagamento de Devolução</span>
+					<span class="primary--text">Avisos de Protesto</span>
 				</v-layout>
 			</v-toolbar-title>
 			<v-spacer />
 		</v-toolbar>
+
 		<v-data-table
 			:headers="meta.headers"
 			:items="items"
@@ -27,23 +28,21 @@
 		>
 			<template v-slot:item="{ item }">
 				<tr>
-					<td>{{ item.ID_SOL_PAGAMENTO }}</td>
-					<!-- <td>{{ item.NOTA_FISCAL }}</td> -->
-					<!-- <td>{{ item.DATA_EMISSAO }}</td> -->
-					<!-- <td>{{ item.VALOR }}</td> -->
+					<td>{{ item.ID_SOL_PROTESTO }}</td>
 					<td>{{ item.CNPJ }}</td>
 					<td>{{ item.CONTATO }}</td>
 					<td>{{ item.TELEFONE }}</td>
 					<td>{{ item.EMAIL }}</td>
-					<!-- <td>{{ item.BANCO }}</td> -->
-					<!-- <td>{{ item.AGENCIA }}</td> -->
-					<!-- <td>{{ item.CONTA_CORRENTE }}</td> -->
-					<!-- <td>
-						<a :href="`${$root.config.NFD_UPLOAD_PATH}/${item.FILE_NFD}`">
-							{{ item.FILE_NFD }}
-						</a>
-					</td> -->
 					<td>{{ new Date(item.CREATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' }) }}</td>
+					<td>
+						<v-btn
+							color="primary"
+							text
+							:to="`/painel-solprotesto/${item.ID_SOL_PROTESTO}`"
+						>
+							Ver Detalhes
+						</v-btn>
+					</td>
 				</tr>
 			</template>
 			<template v-slot:footer.page-text="{ pageStart, pageStop, itemsLength }">
@@ -56,26 +55,20 @@
 </template>
 
 <script>
-	import api from '../../services/api';
+	import api from '../../../services/api';
 
 	export default {
 		data() {
 			return {
 				meta: {
 					headers: [
-						{ value: 'ID_SOL_PAGAMENTO', text: 'ID' },
-						// { value: 'NOTA_FISCAL', text: 'NOTA FISCAL' },
-						// { value: 'DATA_EMISSAO', text: 'DATA DE EMISSÃO' },
-						// { value: 'VALOR', text: 'VALOR' },
-						{ value: 'CNPJ', text: 'CNPJ' },
+						{ value: 'ID_SOL_PROTESTO', text: 'ID', width: 1 },
+						{ value: 'CNPJ', text: 'CNPJ', width: 1 },
 						{ value: 'CONTATO', text: 'CONTATO' },
 						{ value: 'TELEFONE', text: 'TELEFONE' },
 						{ value: 'EMAIL', text: 'E-MAIL' },
-						// { value: 'BANCO', text: 'BANCO' },
-						// { value: 'AGENCIA', text: 'AGÊNCIA' },
-						// { value: 'CONTA_CORRENTE', text: 'CONTA CORRENTE' },
-						// { value: 'FILE_NFD', text: 'ANEXO' },
-						{ value: 'CREATED_AT', text: 'CRIADO EM' }
+						{ value: 'CREATED_AT', text: 'CRIADA EM', width: 1 },
+						{ value: '', text: '', width: 1 }
 					],
 					totalItems: 0,
 					options: {}
@@ -93,7 +86,7 @@
 			async fetchItems() {
 				try {
 					const { page } = this.meta.options;
-					const response = await api.getSolPagamento(page);
+					const response = await api.getSolProtestoList(page);
 					const { data, total } = response.data;
 
 					this.meta.totalItems = total;

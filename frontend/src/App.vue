@@ -52,7 +52,7 @@
 				</v-btn>
 			</v-layout>
 		</v-app-bar>
-		<v-content :class="{'wrapper': $root.user !== null}">
+		<v-content>
 			<v-container fluid>
 				<v-snackbar
 					v-model="messageData.show"
@@ -111,8 +111,7 @@
         background: #e7e7e7;
     }
 
-    .wrapper {
-        /* padding: 80px 0 20px !important; */
-        /* padding: 20px !important; */
+    table th, table td {
+        white-space: nowrap;
     }
 </style>

@@ -43,7 +43,7 @@
 
 <script>
 	import { VMoney } from 'v-money';
-	import api from '../services/api';
+	import api from '../../services/api';
 
 	export default {
 		directives: { money: VMoney },
@@ -66,13 +66,11 @@
 						this.$root.user = response.data;
 
 						this.$router.push('/');
-						// this.$refs.form.reset();
-
-						// this.$root.$emit('message', { text: 'Sua solicitação foi enviada com sucesso!' });
+						this.$refs.form.reset();
 					}
 				} catch (error) {
 					// console.log(error);
-					this.$root.$emit('message', { text: 'Erro ao salvar a solicitação.', color: 'error' });
+					this.$root.$emit('message', { text: 'Erro ao realizar login.', color: 'error' });
 				}
 			}
 		}
