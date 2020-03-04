@@ -34,109 +34,82 @@
 					<v-card-text class="px-2">
 						<v-row class="ma-0 mb-4">
 							<v-col class="pa-0 px-2">
-								<!-- <strong>ID</strong> -->
-								<!-- <div>{{ item.ID_SOL_PRORROGACAO }}</div> -->
 								<v-text-field
-									v-model="item.ID_SOL_PRORROGACAO"
+									:value="item.ID_SOL_PRORROGACAO"
 									label="ID"
-									filled
+									outlined
 									hide-details
-									disabled
+									readonly
 								/>
 							</v-col>
 							<v-col class="pa-0 px-2">
-								<!-- <strong>CNPJ</strong> -->
-								<!-- <div>{{ item.CNPJ }}</div> -->
 								<v-text-field
-									v-model="item.CNPJ"
+									:value="item.CNPJ"
 									label="CNPJ"
-									filled
+									outlined
 									hide-details
-									disabled
+									readonly
 								/>
 							</v-col>
 							<v-col class="pa-0 px-2">
-								<!-- <strong>Nota fiscal</strong> -->
-								<!-- <div>{{ item.NOTA_FISCAL }}</div> -->
 								<v-text-field
-									v-model="item.NOTA_FISCAL"
+									:value="item.NOTA_FISCAL"
 									label="Nota Fiscal"
-									filled
+									outlined
 									hide-details
-									disabled
+									readonly
 								/>
 							</v-col>
 							<v-col class="pa-0 px-2">
-								<!-- <strong>Motivo</strong> -->
-								<!-- <div>
-									<v-chip
-										small
-										outlined
-										label
-										color="info"
-										class="text-uppercase"
-									>
-										{{ item.NOME_MOTIVO_SOL_PRORROGACAO }}
-									</v-chip>
-								</div> -->
 								<v-text-field
-									v-model="item.NOME_MOTIVO_SOL_PRORROGACAO"
+									:value="item.NOME_MOTIVO_SOL_PRORROGACAO"
 									label="Motivo"
-									filled
+									outlined
 									hide-details
-									disabled
+									readonly
 								/>
 							</v-col>
 						</v-row>
 						<v-row class="ma-0 mb-4">
 							<v-col class="pa-0 px-2">
-								<!-- <strong>Contato</strong> -->
-								<!-- <div>{{ item.CONTATO }}</div> -->
 								<v-text-field
-									v-model="item.CONTATO"
+									:value="item.CONTATO"
 									label="Contato"
-									filled
+									outlined
 									hide-details
-									disabled
+									readonly
 								/>
 							</v-col>
 							<v-col class="pa-0 px-2">
-								<!-- <strong>Telefone</strong> -->
-								<!-- <div>{{ item.TELEFONE }}</div> -->
 								<v-text-field
-									v-model="item.TELEFONE"
+									:value="item.TELEFONE"
 									label="Telefone"
-									filled
+									outlined
 									hide-details
-									disabled
+									readonly
 								/>
 							</v-col>
 							<v-col class="pa-0 px-2">
-								<!-- <strong>E-mail</strong> -->
-								<!-- <div>{{ item.EMAIL }}</div> -->
 								<v-text-field
-									v-model="item.EMAIL"
+									:value="item.EMAIL"
 									label="E-mail"
-									filled
+									outlined
 									hide-details
-									disabled
+									readonly
 								/>
 							</v-col>
 							<v-col class="pa-0 px-2">
-								<!-- <strong>Criada em</strong> -->
-								<!-- <div>{{ item.CREATED_AT }}</div> -->
 								<v-text-field
-									v-model="item.CREATED_AT"
+									:value="new Date(item.CREATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
 									label="Criada em"
-									filled
+									outlined
 									hide-details
-									disabled
+									readonly
 								/>
 							</v-col>
 						</v-row>
 						<v-row class="ma-0">
 							<v-col class="pa-0 px-2">
-								<!-- <strong>Observação</strong> -->
 								<v-layout align-center>
 									<v-text-field
 										filled
@@ -148,19 +121,13 @@
 										class="ml-4"
 										color="primary"
 									>
-										Finalizar
+										Finalizar Atendimento
 									</v-btn>
 								</v-layout>
 							</v-col>
 						</v-row>
 					</v-card-text>
 				</v-card>
-			<!-- <v-list-item two-line>
-					<v-list-item-content>
-						<v-list-item-title>Two-line item</v-list-item-title>
-						<v-list-item-subtitle>Secondary text</v-list-item-subtitle>
-					</v-list-item-content>
-				</v-list-item> -->
 			</template>
 
 			<template v-slot:footer.page-text="{ pageStart, pageStop, itemsLength }">
