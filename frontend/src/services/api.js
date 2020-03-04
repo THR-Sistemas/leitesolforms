@@ -19,6 +19,15 @@ api.interceptors.response.use(response => {
 	return response;
 },
 error => {
+	if (error.response && error.response.data) {
+		const message = error.response.data.error;
+
+		if (message === 'Token expirado.') {
+			localStorage.removeItem('USER');
+			location.href = '/login';
+		}
+	}
+
 	return Promise.reject(error.response);
 });
 
