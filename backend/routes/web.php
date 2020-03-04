@@ -22,9 +22,7 @@ use Illuminate\Support\Facades\Hash;
 function generateToken($userId) {
     $payload = [
         'iss' => 'lumen-jwt',
-        'sub' => $userId,
-        'iat' => time(),
-        'exp' => time() + 60 * 60
+        'sub' => $userId
     ];
 
     return JWT::encode($payload, env('JWT_SECRET'));
