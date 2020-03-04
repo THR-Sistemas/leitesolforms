@@ -100,38 +100,86 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
             return $data;
         });
 
-        // lista as solicitações de prorrogação
-        $router->get('/solprorrogacao', function (Request $request) {
-            $data = DB::table('ATENDIMENTO.SOL_PRORROGACAO')
+        // rotas de solicitação de prorrogação
+        $router->group(['prefix' => 'solprorrogacao'], function ($router) {
+            // all
+            $router->get('/', function (Request $request) {
+                $data = DB::table('ATENDIMENTO.SOL_PRORROGACAO')
                     ->join('ATENDIMENTO.MOTIVO_SOL_PRORROGACAO', 'ATENDIMENTO.SOL_PRORROGACAO.ID_MOTIVO_SOL_PRORROGACAO', '=', 'ATENDIMENTO.MOTIVO_SOL_PRORROGACAO.ID_MOTIVO_SOL_PRORROGACAO')
                     ->select('ATENDIMENTO.SOL_PRORROGACAO.*', 'ATENDIMENTO.MOTIVO_SOL_PRORROGACAO.NOME as NOME_MOTIVO_SOL_PRORROGACAO')
                     ->paginate(10);
 
-            return $data;
+                return $data;
+            });
+
+            // by id
+            $router->get('/{id}', function (Request $request, $id) {
+                $data = DB::table('ATENDIMENTO.SOL_PRORROGACAO')
+                    ->join('ATENDIMENTO.MOTIVO_SOL_PRORROGACAO', 'ATENDIMENTO.SOL_PRORROGACAO.ID_MOTIVO_SOL_PRORROGACAO', '=', 'ATENDIMENTO.MOTIVO_SOL_PRORROGACAO.ID_MOTIVO_SOL_PRORROGACAO')
+                    ->select('ATENDIMENTO.SOL_PRORROGACAO.*', 'ATENDIMENTO.MOTIVO_SOL_PRORROGACAO.NOME as NOME_MOTIVO_SOL_PRORROGACAO')
+                    ->where('ID_SOL_PRORROGACAO', $id)
+                    ->first();
+
+                return response()->json($data);
+            });
         });
 
-        // lista as solicitações de devolução de pagamento
-        $router->get('/solpagamento', function (Request $request) {
-            $data = DB::table('ATENDIMENTO.SOL_PAGAMENTO')->paginate(10);
+        // rotas de solicitação de pagamento
+        $router->group(['prefix' => 'solpagamento'], function ($router) {
+            // all
+            $router->get('/', function (Request $request) {
+                $data = DB::table('ATENDIMENTO.SOL_PAGAMENTO')->paginate(10);
 
-            return $data;
+                return $data;
+            });
+
+            // by id
+            $router->get('/{id}', function (Request $request, $id) {
+                $data = DB::table('ATENDIMENTO.SOL_PAGAMENTO')->where('ID_SOL_PAGAMENTO', $id)->first();
+
+                return response()->json($data);
+            });
         });
 
-        // lista as solicitações de aviso de protesto
-        $router->get('/solprotesto', function (Request $request) {
-            $data = DB::table('ATENDIMENTO.SOL_PROTESTO')
-                    ->join('ATENDIMENTO.MOTIVO_SOL_PROTESTO', 'ATENDIMENTO.SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO', '=', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO')
-                    ->select('ATENDIMENTO.SOL_PROTESTO.*', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.NOME as NOME_MOTIVO_SOL_PROTESTO')
-                    ->paginate(10);
+        // rotas de solicitação de protesto
+        $router->group(['prefix' => 'solprotesto'], function ($router) {
+            // all
+            $router->get('/', function (Request $request) {
+                $data = DB::table('ATENDIMENTO.SOL_PROTESTO')
+                        ->join('ATENDIMENTO.MOTIVO_SOL_PROTESTO', 'ATENDIMENTO.SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO', '=', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO')
+                        ->select('ATENDIMENTO.SOL_PROTESTO.*', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.NOME as NOME_MOTIVO_SOL_PROTESTO')
+                        ->paginate(10);
 
-            return $data;
+                return $data;
+            });
+
+            // by id
+            $router->get('/{id}', function (Request $request, $id) {
+                $data = DB::table('ATENDIMENTO.SOL_PROTESTO')
+                        ->join('ATENDIMENTO.MOTIVO_SOL_PROTESTO', 'ATENDIMENTO.SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO', '=', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO')
+                        ->select('ATENDIMENTO.SOL_PROTESTO.*', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.NOME as NOME_MOTIVO_SOL_PROTESTO')
+                        ->where('ID_SOL_PROTESTO', $id)
+                        ->first();
+
+                return response()->json($data);
+            });
         });
 
-        // lista as cadastros de RCA
-        $router->get('/rca', function (Request $request) {
-            $data = DB::table('ATENDIMENTO.RCA')->paginate(10);
+        // rotas de rca
+        $router->group(['prefix' => 'rca'], function ($router) {
+            // all
+            $router->get('/', function (Request $request) {
+                $data = DB::table('ATENDIMENTO.RCA')->paginate(10);
 
-            return $data;
+                return $data;
+            });
+
+            // by id
+            $router->get('/{id}', function (Request $request, $id) {
+                $data = DB::table('ATENDIMENTO.RCA')->where('ID_RCA', $id)->first();
+
+                return response()->json($data);
+            });
         });
     });
 });
