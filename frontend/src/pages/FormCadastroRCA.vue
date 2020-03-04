@@ -5,7 +5,7 @@
 			offset="3"
 		>
 			<v-card>
-				<v-card-title>
+				<v-card-title class="primary--text">
 					Cadastro de RCA
 				</v-card-title>
 				<v-card-text>

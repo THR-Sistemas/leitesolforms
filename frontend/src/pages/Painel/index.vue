@@ -45,9 +45,7 @@
 				<table-sol-protesto />
 			</v-tab-item>
 			<v-tab-item>
-				<v-card flat>
-					<v-card-text>haha</v-card-text>
-				</v-card>
+				<table-r-c-a />
 			</v-tab-item>
 		</v-tabs-items>
 	</v-card>
@@ -57,9 +55,10 @@
 	import TableSolProrrogacao from './TableSolProrrogacao.vue';
 	import TableSolPagamento from './TableSolPagamento.vue';
 	import TableSolProtesto from './TableSolProtesto.vue';
+	import TableRCA from './TableRCA.vue';
 
 	export default {
-		components: { TableSolProrrogacao, TableSolPagamento, TableSolProtesto },
+		components: { TableSolProrrogacao, TableSolPagamento, TableSolProtesto, TableRCA },
 
 		data() {
 			return {

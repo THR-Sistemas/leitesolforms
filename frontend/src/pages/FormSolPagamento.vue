@@ -5,7 +5,7 @@
 			offset="3"
 		>
 			<v-card>
-				<v-card-title>
+				<v-card-title class="primary--text">
 					Solicitação de Pagamento de Devolução
 				</v-card-title>
 				<v-card-text>
@@ -13,73 +13,97 @@
 						ref="form"
 						@submit.prevent="enviarSolicitacao"
 					>
-						<v-text-field
-							v-model="form.NOTA_FISCAL"
-							label="Nota Fiscal"
-							:rules="[$rules.required]"
-							maxlength="100"
-						/>
-						<v-text-field
-							v-model="form.DATA_EMISSAO"
-							v-mask="'##/##/####'"
-							label="Data de Emissão"
-							:rules="[$rules.required, $rules.brazilDate, $rules.brazilDatePast]"
-							maxlength="10"
-						/>
-						<v-text-field
-							v-model="form.VALOR"
-							v-money="money"
-							label="Valor"
-							prefix="R$"
-							:rules="[$rules.required, validateMoney]"
-							validate-on-blur
-							maxlength="100"
-						/>
+						<v-row>
+							<v-col>
+								<v-text-field
+									v-model="form.NOTA_FISCAL"
+									label="Nota Fiscal"
+									:rules="[$rules.required]"
+									maxlength="100"
+								/>
+							</v-col>
+							<v-col>
+								<v-text-field
+									v-model="form.DATA_EMISSAO"
+									v-mask="'##/##/####'"
+									label="Data de Emissão"
+									:rules="[$rules.required, $rules.brazilDate, $rules.brazilDatePast]"
+									maxlength="10"
+								/>
+							</v-col>
+						</v-row>
+						<v-row>
+							<v-col>
+								<v-text-field
+									v-model="form.CNPJ"
+									v-mask="'##.###.###/####-##'"
+									label="CNPJ"
+									:rules="[$rules.required, $rules.cnpj]"
+									maxlength="100"
+								/>
+							</v-col>
+							<v-col>
+								<v-text-field
+									v-model="form.VALOR"
+									v-money="money"
+									label="Valor"
+									prefix="R$"
+									:rules="[$rules.required, validateMoney]"
+									validate-on-blur
+									maxlength="100"
+								/>
+							</v-col>
+						</v-row>
 						<v-text-field
 							v-model="form.CONTATO"
 							label="Contato"
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
-						<v-text-field
-							v-model="form.TELEFONE"
-							v-mask="['(##) ####-####', '(##) #####-####']"
-							label="Telefone"
-							:rules="[$rules.required]"
-							maxlength="100"
-						/>
-						<v-text-field
-							v-model="form.EMAIL"
-							label="E-mail"
-							type="email"
-							:rules="[$rules.required, $rules.email]"
-							maxlength="100"
-						/>
-						<v-text-field
-							v-model="form.CNPJ"
-							v-mask="'##.###.###/####-##'"
-							label="CNPJ (igual do do titular da compra)"
-							:rules="[$rules.required, $rules.cnpj]"
-							maxlength="100"
-						/>
+						<v-row>
+							<v-col>
+								<v-text-field
+									v-model="form.TELEFONE"
+									v-mask="['(##) ####-####', '(##) #####-####']"
+									label="Telefone"
+									:rules="[$rules.required]"
+									maxlength="100"
+								/>
+							</v-col>
+							<v-col>
+								<v-text-field
+									v-model="form.EMAIL"
+									label="E-mail"
+									type="email"
+									:rules="[$rules.required, $rules.email]"
+									maxlength="100"
+								/>
+							</v-col>
+						</v-row>
 						<v-select
 							v-model="form.BANCO"
 							label="Banco"
 							:rules="[$rules.required]"
 							:items="bancosList"
 						/>
-						<v-text-field
-							v-model="form.AGENCIA"
-							label="Agência"
-							:rules="[$rules.required]"
-							maxlength="100"
-						/>
-						<v-text-field
-							v-model="form.CONTA_CORRENTE"
-							label="Conta Corrente"
-							:rules="[$rules.required]"
-							maxlength="100"
-						/>
+						<v-row>
+							<v-col>
+								<v-text-field
+									v-model="form.AGENCIA"
+									label="Agência"
+									:rules="[$rules.required]"
+									maxlength="100"
+								/>
+							</v-col>
+							<v-col>
+								<v-text-field
+									v-model="form.CONTA_CORRENTE"
+									label="Conta Corrente"
+									:rules="[$rules.required]"
+									maxlength="100"
+								/>
+							</v-col>
+						</v-row>
 						<v-file-input
 							v-model="form.FILE_NFD"
 							label="Anexo"

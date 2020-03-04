@@ -97,7 +97,7 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
 
         // lista os usuários cadastrados
         $router->get('/usuario', function (Request $request) {
-            $data = DB::table('ATENDIMENTO.USUARIO')->select('ID_USUARIO', 'NOME', 'EMAIL')->paginate(15);
+            $data = DB::table('ATENDIMENTO.USUARIO')->select('ID_USUARIO', 'NOME', 'EMAIL')->paginate(10);
 
             return $data;
         });
@@ -107,14 +107,14 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
             $data = DB::table('ATENDIMENTO.SOL_PRORROGACAO')
                     ->join('ATENDIMENTO.MOTIVO_SOL_PRORROGACAO', 'ATENDIMENTO.SOL_PRORROGACAO.ID_MOTIVO_SOL_PRORROGACAO', '=', 'ATENDIMENTO.MOTIVO_SOL_PRORROGACAO.ID_MOTIVO_SOL_PRORROGACAO')
                     ->select('ATENDIMENTO.SOL_PRORROGACAO.*', 'ATENDIMENTO.MOTIVO_SOL_PRORROGACAO.NOME as NOME_MOTIVO_SOL_PRORROGACAO')
-                    ->paginate(15);
+                    ->paginate(10);
 
             return $data;
         });
 
         // lista as solicitações de devolução de pagamento
         $router->get('/solpagamento', function (Request $request) {
-            $data = DB::table('ATENDIMENTO.SOL_PAGAMENTO')->paginate(15);
+            $data = DB::table('ATENDIMENTO.SOL_PAGAMENTO')->paginate(10);
 
             return $data;
         });
@@ -124,14 +124,14 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
             $data = DB::table('ATENDIMENTO.SOL_PROTESTO')
                     ->join('ATENDIMENTO.MOTIVO_SOL_PROTESTO', 'ATENDIMENTO.SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO', '=', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO')
                     ->select('ATENDIMENTO.SOL_PROTESTO.*', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.NOME as NOME_MOTIVO_SOL_PROTESTO')
-                    ->paginate(15);
+                    ->paginate(10);
 
             return $data;
         });
 
         // lista as cadastros de RCA
         $router->get('/rca', function (Request $request) {
-            $data = DB::table('ATENDIMENTO.RCA')->paginate(15);
+            $data = DB::table('ATENDIMENTO.RCA')->paginate(10);
 
             return $data;
         });

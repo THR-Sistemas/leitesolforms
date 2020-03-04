@@ -5,7 +5,7 @@
 			offset="3"
 		>
 			<v-card>
-				<v-card-title>
+				<v-card-title class="primary--text">
 					Aviso de Protesto Recebido
 				</v-card-title>
 				<v-card-text>
@@ -32,23 +32,29 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
-						<v-text-field
-							v-model="form.DATA_VENCIMENTO"
-							v-mask="'##/##/####'"
-							label="Data de Vencimento"
-							:rules="[$rules.required, $rules.brazilDate]"
-							maxlength="10"
-						/>
-						<v-text-field
-							ref="inputValor"
-							v-model="form.VALOR"
-							v-money="money"
-							label="Valor"
-							prefix="R$"
-							:rules="[$rules.required, validateMoney]"
-							validate-on-blur
-							maxlength="100"
-						/>
+						<v-row>
+							<v-col>
+								<v-text-field
+									v-model="form.DATA_VENCIMENTO"
+									v-mask="'##/##/####'"
+									label="Data de Vencimento"
+									:rules="[$rules.required, $rules.brazilDate]"
+									maxlength="10"
+								/>
+							</v-col>
+							<v-col>
+								<v-text-field
+									ref="inputValor"
+									v-model="form.VALOR"
+									v-money="money"
+									label="Valor"
+									prefix="R$"
+									:rules="[$rules.required, validateMoney]"
+									validate-on-blur
+									maxlength="100"
+								/>
+							</v-col>
+						</v-row>
 						<v-select
 							v-model="form.ID_MOTIVO_SOL_PROTESTO"
 							label="Motivo da Solicitação"
@@ -63,20 +69,26 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
-						<v-text-field
-							v-model="form.TELEFONE"
-							v-mask="['(##) ####-####', '(##) #####-####']"
-							label="Telefone"
-							:rules="[$rules.required]"
-							maxlength="100"
-						/>
-						<v-text-field
-							v-model="form.EMAIL"
-							label="E-mail"
-							type="email"
-							:rules="[$rules.required, $rules.email]"
-							maxlength="100"
-						/>
+						<v-row>
+							<v-col>
+								<v-text-field
+									v-model="form.TELEFONE"
+									v-mask="['(##) ####-####', '(##) #####-####']"
+									label="Telefone"
+									:rules="[$rules.required]"
+									maxlength="100"
+								/>
+							</v-col>
+							<v-col>
+								<v-text-field
+									v-model="form.EMAIL"
+									label="E-mail"
+									type="email"
+									:rules="[$rules.required, $rules.email]"
+									maxlength="100"
+								/>
+							</v-col>
+						</v-row>
 						<v-textarea
 							v-model="form.JUSTIFICATIVA"
 							label="Justificativa"

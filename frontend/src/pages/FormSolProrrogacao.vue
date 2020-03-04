@@ -5,7 +5,7 @@
 			offset="3"
 		>
 			<v-card>
-				<v-card-title>
+				<v-card-title class="primary--text">
 					Solicitação de Prorrogação
 				</v-card-title>
 				<v-card-text>
@@ -13,19 +13,25 @@
 						ref="form"
 						@submit.prevent="enviarSolicitacao"
 					>
-						<v-text-field
-							v-model="form.CNPJ"
-							v-mask="'##.###.###/####-##'"
-							label="CNPJ"
-							:rules="[$rules.required, $rules.cnpj]"
-							maxlength="100"
-						/>
-						<v-text-field
-							v-model="form.NOTA_FISCAL"
-							label="Nota Fiscal"
-							:rules="[$rules.required]"
-							maxlength="100"
-						/>
+						<v-row>
+							<v-col>
+								<v-text-field
+									v-model="form.CNPJ"
+									v-mask="'##.###.###/####-##'"
+									label="CNPJ"
+									:rules="[$rules.required, $rules.cnpj]"
+									maxlength="100"
+								/>
+							</v-col>
+							<v-col>
+								<v-text-field
+									v-model="form.NOTA_FISCAL"
+									label="Nota Fiscal"
+									:rules="[$rules.required]"
+									maxlength="100"
+								/>
+							</v-col>
+						</v-row>
 						<v-select
 							v-model="form.ID_MOTIVO_SOL_PRORROGACAO"
 							label="Motivo da Solicitação"
@@ -41,20 +47,26 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
-						<v-text-field
-							v-model="form.TELEFONE"
-							v-mask="['(##) ####-####', '(##) #####-####']"
-							label="Telefone"
-							:rules="[$rules.required]"
-							maxlength="100"
-						/>
-						<v-text-field
-							v-model="form.EMAIL"
-							label="E-mail"
-							type="email"
-							:rules="[$rules.required, $rules.email]"
-							maxlength="100"
-						/>
+						<v-row>
+							<v-col>
+								<v-text-field
+									v-model="form.TELEFONE"
+									v-mask="['(##) ####-####', '(##) #####-####']"
+									label="Telefone"
+									:rules="[$rules.required]"
+									maxlength="100"
+								/>
+							</v-col>
+							<v-col>
+								<v-text-field
+									v-model="form.EMAIL"
+									label="E-mail"
+									type="email"
+									:rules="[$rules.required, $rules.email]"
+									maxlength="100"
+								/>
+							</v-col>
+						</v-row>
 						<v-textarea
 							v-model="form.JUSTIFICATIVA"
 							label="Justificativa"

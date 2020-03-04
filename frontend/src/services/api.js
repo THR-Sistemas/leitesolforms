@@ -3,11 +3,11 @@ import axios from 'axios';
 const api = axios.create({ baseURL: 'http://localhost:3000/api' });
 
 api.interceptors.request.use(async request => {
-	// const userData = await storage.getUserData();
+	const userData = localStorage.getItem('USER') ? JSON.parse(localStorage.getItem('USER')) : null;
 
-	// if (userData) {
-	// 	request.headers.Authorization = `Bearer ${userData.token}`;
-	// }
+	if (userData) {
+		request.headers.Authorization = `Bearer ${userData.TOKEN}`;
+	}
 
 	return request;
 },
@@ -49,6 +49,10 @@ export default {
 
 	getRCA(page = 1) {
 		return api.get('/admin/rca', { params: { page } });
+	},
+
+	login(data) {
+		return api.post('/admin/login', data);
 	},
 
 	saveSolProrrogacao(data) {
