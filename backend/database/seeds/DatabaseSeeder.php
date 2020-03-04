@@ -63,6 +63,20 @@ class DatabaseSeeder extends Seeder
             ]
         ]);
 
+        // status das solicitações
+        DB::table('ATENDIMENTO.STATUS_SOLICITACAO')->insert([
+            [
+                'NOME' => 'Pendente',
+                'CREATED_AT' => \Carbon\Carbon::now(),
+                'UPDATED_AT' => \Carbon\Carbon::now()
+            ],
+            [
+                'NOME' => 'Finalizado',
+                'CREATED_AT' => \Carbon\Carbon::now(),
+                'UPDATED_AT' => \Carbon\Carbon::now()
+            ]
+        ]);
+
         // municípios
         DB::table('ATENDIMENTO.MUNICIPIO')->insert([
             'NOME' => 'Afonso Cláudio',
