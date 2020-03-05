@@ -1,4 +1,7 @@
 window.Config = {
+	// url para acessar a api
+	API_URL: 'http://localhost:3000/api',
+
 	// caminho dos arquivos da página TableSolPagamento.vue
 	NFD_UPLOAD_PATH: 'http://localhost:3000/uploads/NFD',
 

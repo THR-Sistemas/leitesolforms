@@ -11,8 +11,8 @@ module.exports = {
 		'eslint:recommended'
 	],
 	rules: {
-		'no-console': process.env.NODE_ENV === 'production' ? 'error' : 'off',
-		'no-debugger': process.env.NODE_ENV === 'production' ? 'error' : 'off',
+		// 'no-console': process.env.NODE_ENV === 'production' ? 'error' : 'off',
+		// 'no-debugger': process.env.NODE_ENV === 'production' ? 'error' : 'off',
 		'indent': ['error', 'tab', { "SwitchCase": 1 }],
 		'semi': ['error', 'always'],
 		'quotes': ['error', 'single'],

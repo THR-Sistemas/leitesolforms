@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const api = axios.create({ baseURL: 'http://localhost:3000/api' });
+const api = axios.create({ baseURL: window.Config.API_URL });
 
 api.interceptors.request.use(async request => {
 	const userData = localStorage.getItem('USER') ? JSON.parse(localStorage.getItem('USER')) : null;
