@@ -13,101 +13,88 @@
 						ref="form"
 						@submit.prevent="enviarSolicitacao"
 					>
-						<v-row>
-							<v-col>
-								<v-text-field
-									v-model="form.NOTA_FISCAL"
-									label="Nota Fiscal"
-									:rules="[$rules.required]"
-									maxlength="100"
-								/>
-							</v-col>
-							<v-col>
-								<v-text-field
-									v-model="form.DATA_EMISSAO"
-									v-mask="'##/##/####'"
-									label="Data de Emissão"
-									:rules="[$rules.required, $rules.brazilDate, $rules.brazilDatePast]"
-									maxlength="10"
-								/>
-							</v-col>
-						</v-row>
-						<v-row>
-							<v-col>
-								<v-text-field
-									v-model="form.CNPJ"
-									v-mask="'##.###.###/####-##'"
-									label="CNPJ"
-									:rules="[$rules.required, $rules.cnpj]"
-									maxlength="100"
-								/>
-							</v-col>
-							<v-col>
-								<v-text-field
-									v-model="form.VALOR"
-									v-money="money"
-									label="Valor"
-									prefix="R$"
-									:rules="[$rules.required, validateMoney]"
-									validate-on-blur
-									maxlength="100"
-								/>
-							</v-col>
-						</v-row>
+						<v-text-field
+							v-model="form.NOTA_FISCAL"
+							outlined
+							label="Nota Fiscal"
+							:rules="[$rules.required]"
+							maxlength="100"
+						/>
+						<v-text-field
+							v-model="form.DATA_EMISSAO"
+							v-mask="'##/##/####'"
+							outlined
+							label="Data de Emissão"
+							:rules="[$rules.required, $rules.brazilDate, $rules.brazilDatePast]"
+							maxlength="10"
+						/>
+						<v-text-field
+							v-model="form.CNPJ"
+							v-mask="'##.###.###/####-##'"
+							outlined
+							label="CNPJ"
+							:rules="[$rules.required, $rules.cnpj]"
+							maxlength="100"
+						/>
+						<v-text-field
+							v-model="form.VALOR"
+							v-money="money"
+							outlined
+							label="Valor"
+							prefix="R$"
+							:rules="[$rules.required, validateMoney]"
+							validate-on-blur
+							maxlength="100"
+						/>
 						<v-text-field
 							v-model="form.CONTATO"
+							outlined
 							label="Contato"
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
-						<v-row>
-							<v-col>
-								<v-text-field
-									v-model="form.TELEFONE"
-									v-mask="['(##) ####-####', '(##) #####-####']"
-									label="Telefone"
-									:rules="[$rules.required]"
-									maxlength="100"
-								/>
-							</v-col>
-							<v-col>
-								<v-text-field
-									v-model="form.EMAIL"
-									label="E-mail"
-									type="email"
-									:rules="[$rules.required, $rules.email]"
-									maxlength="100"
-								/>
-							</v-col>
-						</v-row>
+						<v-text-field
+							v-model="form.TELEFONE"
+							v-mask="['(##) ####-####', '(##) #####-####']"
+							outlined
+							label="Telefone"
+							:rules="[$rules.required]"
+							maxlength="100"
+						/>
+						<v-text-field
+							v-model="form.EMAIL"
+							outlined
+							label="E-mail"
+							type="email"
+							:rules="[$rules.required, $rules.email]"
+							maxlength="100"
+						/>
 						<v-select
 							v-model="form.BANCO"
+							outlined
 							label="Banco"
 							:rules="[$rules.required]"
 							:items="bancosList"
 						/>
-						<v-row>
-							<v-col>
-								<v-text-field
-									v-model="form.AGENCIA"
-									label="Agência"
-									:rules="[$rules.required]"
-									maxlength="100"
-								/>
-							</v-col>
-							<v-col>
-								<v-text-field
-									v-model="form.CONTA_CORRENTE"
-									label="Conta Corrente"
-									:rules="[$rules.required]"
-									maxlength="100"
-								/>
-							</v-col>
-						</v-row>
+						<v-text-field
+							v-model="form.AGENCIA"
+							outlined
+							label="Agência"
+							:rules="[$rules.required]"
+							maxlength="100"
+						/>
+						<v-text-field
+							v-model="form.CONTA_CORRENTE"
+							outlined
+							label="Conta Corrente"
+							:rules="[$rules.required]"
+							maxlength="100"
+						/>
 						<v-file-input
 							v-model="form.FILE_NFD"
+							outlined
 							label="Anexo"
-							:prepend-icon="null"
+							prepend-icon="mdi-file-outline"
 							show-size
 							:rules="[$rules.required, $rules.fileSize(500)]"
 						/>

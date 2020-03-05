@@ -67,7 +67,7 @@
 						{ value: 'REPONSAVEL_COMERCIAL', text: 'RESPONSÁVEL COMERCIAL' },
 						{ value: 'TELEFONE_FIXO', text: 'TELEFONE FIXO' },
 						{ value: 'TELEFONE_CELULAR', text: 'TELEFONE CELULAR' },
-						{ value: 'CREATED_AT', text: 'CRIADA EM', width: 1 },
+						{ value: 'CREATED_AT', text: 'CRIADO EM', width: 1 },
 						{ value: '', text: '', width: 1 }
 					],
 					totalItems: 0,

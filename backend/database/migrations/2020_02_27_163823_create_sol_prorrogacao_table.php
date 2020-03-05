@@ -21,6 +21,7 @@ class CreateSolProrrogacaoTable extends Migration
             $table->string('TELEFONE', 15);
             $table->string('EMAIL', 100);
             $table->string('JUSTIFICATIVA', 500);
+            $table->string('OBSERVACAO', 500)->nullable();
             $table->timestampTz('CREATED_AT');
             $table->timestampTz('UPDATED_AT');
         });

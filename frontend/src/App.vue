@@ -59,6 +59,7 @@
 					:color="messageData.color"
 					:timeout="messageData.timeout"
 					top
+					style="margin-top:80px"
 				>
 					{{ messageData.text }}
 					<v-btn

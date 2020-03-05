@@ -25,6 +25,7 @@ class CreateSolProtestoTable extends Migration
             $table->string('EMAIL', 100);
             $table->string('JUSTIFICATIVA', 500);
             $table->string('FILE_AVISO_CARTORIO');
+            $table->string('OBSERVACAO', 500)->nullable();
             $table->timestampTz('CREATED_AT');
             $table->timestampTz('UPDATED_AT');
         });

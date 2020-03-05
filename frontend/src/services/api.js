@@ -44,28 +44,47 @@ export default {
 		return api.get(`/municipio/${uf}`);
 	},
 
-	getSolProrrogacaoList(page = 1) {
-		return api.get('/admin/solprorrogacao', { params: { page } });
+	getStatusSolicitacao() {
+		return api.get('/admin/statussolicitacao');
+	},
+
+	// solicitação de prorrogação
+	getSolProrrogacaoList(page = 1, status = 0) {
+		return api.get('/admin/solprorrogacao', { params: { page, status } });
 	},
 
 	getSolProrrogacaoByID(id) {
 		return api.get(`/admin/solprorrogacao/${id}`);
 	},
 
-	getSolPagamentoList(page = 1) {
-		return api.get('/admin/solpagamento', { params: { page } });
+	updateSolProrrogacao(id, data) {
+		return api.put(`/admin/solprorrogacao/${id}`, data);
+	},
+
+	// solicitação de pagamento
+	getSolPagamentoList(page = 1, status = 0) {
+		return api.get('/admin/solpagamento', { params: { page, status } });
 	},
 
 	getSolPagamentoByID(id) {
 		return api.get(`/admin/solpagamento/${id}`);
 	},
 
-	getSolProtestoList(page = 1) {
-		return api.get('/admin/solprotesto', { params: { page } });
+	updateSolPagamento(id, data) {
+		return api.put(`/admin/solpagamento/${id}`, data);
+	},
+
+	// solicitação de aviso de protesto
+	getSolProtestoList(page = 1, status = 0) {
+		return api.get('/admin/solprotesto', { params: { page, status } });
 	},
 
 	getSolProtestoByID(id) {
 		return api.get(`/admin/solprotesto/${id}`);
+	},
+
+	updateSolProtesto(id, data) {
+		return api.put(`/admin/solprotesto/${id}`, data);
 	},
 
 	getRCAList(page = 1) {

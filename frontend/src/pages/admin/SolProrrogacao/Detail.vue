@@ -17,7 +17,7 @@
 							<v-col class="pb-0">
 								<v-text-field
 									:value="form.ID_SOL_PRORROGACAO"
-									outlined
+									filled
 									readonly
 									label="ID"
 								/>
@@ -25,69 +25,88 @@
 							<v-col class="pb-0">
 								<v-text-field
 									:value="new Date(form.CREATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
-									outlined
+									filled
 									readonly
-									label="Criado em"
+									label="Criada em"
+								/>
+							</v-col>
+							<v-col class="pb-0">
+								<v-text-field
+									:value="new Date(form.UPDATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
+									filled
+									readonly
+									label="Atualizada em"
 								/>
 							</v-col>
 						</v-row>
 						<v-text-field
 							:value="form.CNPJ"
-							outlined
+							filled
 							readonly
 							label="CNPJ"
 						/>
 						<v-text-field
 							:value="form.NOTA_FISCAL"
-							outlined
+							filled
 							readonly
 							label="Nota fiscal"
 						/>
 						<v-text-field
 							:value="form.CONTATO"
-							outlined
+							filled
 							readonly
 							label="Contato"
 						/>
 						<v-text-field
 							:value="form.TELEFONE"
-							outlined
+							filled
 							readonly
 							label="Telefone"
 						/>
 						<v-text-field
 							:value="form.EMAIL"
-							outlined
+							filled
 							readonly
 							label="E-mail"
 						/>
 						<v-text-field
 							:value="form.NOME_MOTIVO_SOL_PRORROGACAO"
-							outlined
+							filled
 							readonly
 							label="Motivo"
 						/>
 						<v-text-field
 							:value="form.JUSTIFICATIVA"
-							outlined
+							filled
 							readonly
 							label="Justificativa"
 						/>
-						<v-text-field
-							filled
+						<v-select
+							v-model="form.ID_STATUS_SOLICITACAO"
+							:items="statusList"
+							item-value="ID_STATUS_SOLICITACAO"
+							item-text="NOME"
+							label="Status"
+							outlined
+						/>
+						<v-textarea
+							v-model="form.OBSERVACAO"
+							outlined
 							label="Observação"
 							placeholder="digite uma observação para o atendimento"
+							maxlength="500"
+							counter
 						/>
 						<v-layout justify-center>
 							<v-btn
 								large
 								color="primary"
-								type="submit"
+								@click="atualizarSolicitacao"
 							>
 								<v-icon left>
 									mdi-check
 								</v-icon>
-								Finalizar Atendimento
+								Atualizar Solicitação
 							</v-btn>
 						</v-layout>
 					</v-form>
@@ -106,42 +125,56 @@
 				form: {
 					ID_SOL_PRORROGACAO: null,
 					CREATED_AT: null,
+					UPDATED_AT: null,
 					CNPJ: null,
 					NOTA_FISCAL: null,
 					CONTATO: null,
 					TELEFONE: null,
 					EMAIL: null,
 					NOME_MOTIVO_SOL_PRORROGACAO: null,
-					JUSTIFICATIVA: null
-				}
+					JUSTIFICATIVA: null,
+					ID_STATUS_SOLICITACAO: null,
+					OBSERVACAO: null
+				},
+				statusList: []
 			};
 		},
 
-		async created() {
-			try {
-				const response = await api.getSolProrrogacaoByID(this.$route.params.id);
-
-				this.form = response.data;
-			} catch (error) {
-				console.log(error);
-			}
+		created() {
+			this.fetchSolicitacao();
+			this.fetchStatusList();
 		},
 
 		methods: {
-			// async enviarSolicitacao() {
-			// 	try {
-			// 		if (this.$refs.form.validate()) {
-			// 			await api.saveSolPagamento(this.form);
+			async fetchSolicitacao() {
+				try {
+					const response = await api.getSolProrrogacaoByID(this.$route.params.id);
 
-			// 			this.$refs.form.reset();
+					this.form = response.data;
+				} catch (error) {
+					console.log(error);
+				}
+			},
 
-			// 			this.$root.$emit('message', { text: 'Sua solicitação foi enviada com sucesso!' });
-			// 		}
-			// 	} catch (error) {
-			// 		// console.log(error);
-			// 		this.$root.$emit('message', { text: 'Erro ao salvar a solicitação.', color: 'error' });
-			// 	}
-			// }
+			async fetchStatusList() {
+				try {
+					const response = await api.getStatusSolicitacao();
+
+					this.statusList = response.data;
+				} catch (error) {
+					console.log(error);
+				}
+			},
+
+			async atualizarSolicitacao() {
+				try {
+					await api.updateSolProrrogacao(this.form.ID_SOL_PRORROGACAO, this.form);
+
+					this.$root.$emit('message', { text: 'Solicitação atualizada com sucesso!' });
+				} catch (error) {
+					this.$root.$emit('message', { text: 'Erro ao atualizar a solicitação.', color: 'error' });
+				}
+			}
 		}
 	};
 </script>

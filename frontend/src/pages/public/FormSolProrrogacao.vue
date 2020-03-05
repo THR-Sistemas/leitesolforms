@@ -13,27 +13,24 @@
 						ref="form"
 						@submit.prevent="enviarSolicitacao"
 					>
-						<v-row>
-							<v-col>
-								<v-text-field
-									v-model="form.CNPJ"
-									v-mask="'##.###.###/####-##'"
-									label="CNPJ"
-									:rules="[$rules.required, $rules.cnpj]"
-									maxlength="100"
-								/>
-							</v-col>
-							<v-col>
-								<v-text-field
-									v-model="form.NOTA_FISCAL"
-									label="Nota Fiscal"
-									:rules="[$rules.required]"
-									maxlength="100"
-								/>
-							</v-col>
-						</v-row>
+						<v-text-field
+							v-model="form.CNPJ"
+							v-mask="'##.###.###/####-##'"
+							outlined
+							label="CNPJ"
+							:rules="[$rules.required, $rules.cnpj]"
+							maxlength="100"
+						/>
+						<v-text-field
+							v-model="form.NOTA_FISCAL"
+							outlined
+							label="Nota Fiscal"
+							:rules="[$rules.required]"
+							maxlength="100"
+						/>
 						<v-select
 							v-model="form.ID_MOTIVO_SOL_PRORROGACAO"
+							outlined
 							label="Motivo da Solicitação"
 							no-data-text="-- carregando opções --"
 							:items="motivosProrrogacao"
@@ -43,32 +40,30 @@
 						/>
 						<v-text-field
 							v-model="form.CONTATO"
+							outlined
 							label="Contato"
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
-						<v-row>
-							<v-col>
-								<v-text-field
-									v-model="form.TELEFONE"
-									v-mask="['(##) ####-####', '(##) #####-####']"
-									label="Telefone"
-									:rules="[$rules.required]"
-									maxlength="100"
-								/>
-							</v-col>
-							<v-col>
-								<v-text-field
-									v-model="form.EMAIL"
-									label="E-mail"
-									type="email"
-									:rules="[$rules.required, $rules.email]"
-									maxlength="100"
-								/>
-							</v-col>
-						</v-row>
+						<v-text-field
+							v-model="form.TELEFONE"
+							v-mask="['(##) ####-####', '(##) #####-####']"
+							outlined
+							label="Telefone"
+							:rules="[$rules.required]"
+							maxlength="100"
+						/>
+						<v-text-field
+							v-model="form.EMAIL"
+							outlined
+							label="E-mail"
+							type="email"
+							:rules="[$rules.required, $rules.email]"
+							maxlength="100"
+						/>
 						<v-textarea
 							v-model="form.JUSTIFICATIVA"
+							outlined
 							label="Justificativa"
 							rows="3"
 							:rules="[$rules.required]"

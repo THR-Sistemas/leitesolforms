@@ -26,6 +26,7 @@ class CreateSolPagamentoTable extends Migration
             $table->string('AGENCIA', 100);
             $table->string('CONTA_CORRENTE', 100);
             $table->string('FILE_NFD');
+            $table->string('OBSERVACAO', 500)->nullable();
             $table->timestampTz('CREATED_AT');
             $table->timestampTz('UPDATED_AT');
         });

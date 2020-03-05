@@ -100,14 +100,28 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
             return $data;
         });
 
+        // lista os status de solicitação
+        $router->get('/statussolicitacao', function (Request $request) {
+            $data = DB::table('ATENDIMENTO.STATUS_SOLICITACAO')->get();
+
+            return $data;
+        });
+
         // rotas de solicitação de prorrogação
         $router->group(['prefix' => 'solprorrogacao'], function ($router) {
             // all
             $router->get('/', function (Request $request) {
+                $status = $request->get('status');
+                $operator = $status == 0 ? '>' : '=';
                 $data = DB::table('ATENDIMENTO.SOL_PRORROGACAO')
-                    ->join('ATENDIMENTO.MOTIVO_SOL_PRORROGACAO', 'ATENDIMENTO.SOL_PRORROGACAO.ID_MOTIVO_SOL_PRORROGACAO', '=', 'ATENDIMENTO.MOTIVO_SOL_PRORROGACAO.ID_MOTIVO_SOL_PRORROGACAO')
-                    ->select('ATENDIMENTO.SOL_PRORROGACAO.*', 'ATENDIMENTO.MOTIVO_SOL_PRORROGACAO.NOME as NOME_MOTIVO_SOL_PRORROGACAO')
-                    ->paginate(10);
+                            ->join('ATENDIMENTO.MOTIVO_SOL_PRORROGACAO', 'ATENDIMENTO.SOL_PRORROGACAO.ID_MOTIVO_SOL_PRORROGACAO', '=', 'ATENDIMENTO.MOTIVO_SOL_PRORROGACAO.ID_MOTIVO_SOL_PRORROGACAO')
+                            ->join('ATENDIMENTO.STATUS_SOLICITACAO', function ($join) use ($operator, $status) {
+                                $join
+                                    ->on('ATENDIMENTO.SOL_PRORROGACAO.ID_STATUS_SOLICITACAO', '=', 'ATENDIMENTO.STATUS_SOLICITACAO.ID_STATUS_SOLICITACAO')
+                                    ->where('ATENDIMENTO.STATUS_SOLICITACAO.ID_STATUS_SOLICITACAO', $operator, $status);
+                                })
+                            ->select('ATENDIMENTO.SOL_PRORROGACAO.*', 'ATENDIMENTO.MOTIVO_SOL_PRORROGACAO.NOME as NOME_MOTIVO_SOL_PRORROGACAO', 'ATENDIMENTO.STATUS_SOLICITACAO.NOME as NOME_STATUS_SOLICITACAO')
+                            ->paginate(10);
 
                 return $data;
             });
@@ -115,12 +129,34 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
             // by id
             $router->get('/{id}', function (Request $request, $id) {
                 $data = DB::table('ATENDIMENTO.SOL_PRORROGACAO')
-                    ->join('ATENDIMENTO.MOTIVO_SOL_PRORROGACAO', 'ATENDIMENTO.SOL_PRORROGACAO.ID_MOTIVO_SOL_PRORROGACAO', '=', 'ATENDIMENTO.MOTIVO_SOL_PRORROGACAO.ID_MOTIVO_SOL_PRORROGACAO')
-                    ->select('ATENDIMENTO.SOL_PRORROGACAO.*', 'ATENDIMENTO.MOTIVO_SOL_PRORROGACAO.NOME as NOME_MOTIVO_SOL_PRORROGACAO')
-                    ->where('ID_SOL_PRORROGACAO', $id)
-                    ->first();
+                            ->join('ATENDIMENTO.MOTIVO_SOL_PRORROGACAO', 'ATENDIMENTO.SOL_PRORROGACAO.ID_MOTIVO_SOL_PRORROGACAO', '=', 'ATENDIMENTO.MOTIVO_SOL_PRORROGACAO.ID_MOTIVO_SOL_PRORROGACAO')
+                            ->select('ATENDIMENTO.SOL_PRORROGACAO.*', 'ATENDIMENTO.MOTIVO_SOL_PRORROGACAO.NOME as NOME_MOTIVO_SOL_PRORROGACAO')
+                            ->where('ID_SOL_PRORROGACAO', $id)
+                            ->first();
 
                 return response()->json($data);
+            });
+
+            // update
+            $router->put('/{id}', function (Request $request, $id) {
+                $fields = $request->only([
+                    'ID_STATUS_SOLICITACAO',
+                    'OBSERVACAO'
+                ]);
+
+                $this->validate($request, [
+                    'ID_STATUS_SOLICITACAO' => 'required',
+                ]);
+
+                $data = array_merge($fields, [
+                    'UPDATED_AT' => \Carbon\Carbon::now()
+                ]);
+
+                DB::table('ATENDIMENTO.SOL_PRORROGACAO')
+                    ->where('ID_SOL_PRORROGACAO', $id)
+                    ->update($data);
+
+                return $data;
             });
         });
 
@@ -128,7 +164,16 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
         $router->group(['prefix' => 'solpagamento'], function ($router) {
             // all
             $router->get('/', function (Request $request) {
-                $data = DB::table('ATENDIMENTO.SOL_PAGAMENTO')->paginate(10);
+                $status = $request->get('status');
+                $operator = $status == 0 ? '>' : '=';
+                $data = DB::table('ATENDIMENTO.SOL_PAGAMENTO')
+                            ->join('ATENDIMENTO.STATUS_SOLICITACAO', function ($join) use ($operator, $status) {
+                                $join
+                                    ->on('ATENDIMENTO.SOL_PAGAMENTO.ID_STATUS_SOLICITACAO', '=', 'ATENDIMENTO.STATUS_SOLICITACAO.ID_STATUS_SOLICITACAO')
+                                    ->where('ATENDIMENTO.STATUS_SOLICITACAO.ID_STATUS_SOLICITACAO', $operator, $status);
+                                })
+                                ->select('ATENDIMENTO.SOL_PAGAMENTO.*', 'ATENDIMENTO.STATUS_SOLICITACAO.NOME as NOME_STATUS_SOLICITACAO')
+                                ->paginate(10);
 
                 return $data;
             });
@@ -139,16 +184,45 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
 
                 return response()->json($data);
             });
+
+            // update
+            $router->put('/{id}', function (Request $request, $id) {
+                $fields = $request->only([
+                    'ID_STATUS_SOLICITACAO',
+                    'OBSERVACAO'
+                ]);
+
+                $this->validate($request, [
+                    'ID_STATUS_SOLICITACAO' => 'required',
+                ]);
+
+                $data = array_merge($fields, [
+                    'UPDATED_AT' => \Carbon\Carbon::now()
+                ]);
+
+                DB::table('ATENDIMENTO.SOL_PAGAMENTO')
+                    ->where('ID_SOL_PAGAMENTO', $id)
+                    ->update($data);
+
+                return $data;
+            });
         });
 
         // rotas de solicitação de protesto
         $router->group(['prefix' => 'solprotesto'], function ($router) {
             // all
             $router->get('/', function (Request $request) {
+                $status = $request->get('status');
+                $operator = $status == 0 ? '>' : '=';
                 $data = DB::table('ATENDIMENTO.SOL_PROTESTO')
-                        ->join('ATENDIMENTO.MOTIVO_SOL_PROTESTO', 'ATENDIMENTO.SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO', '=', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO')
-                        ->select('ATENDIMENTO.SOL_PROTESTO.*', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.NOME as NOME_MOTIVO_SOL_PROTESTO')
-                        ->paginate(10);
+                            ->join('ATENDIMENTO.MOTIVO_SOL_PROTESTO', 'ATENDIMENTO.SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO', '=', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO')
+                            ->join('ATENDIMENTO.STATUS_SOLICITACAO', function ($join) use ($operator, $status) {
+                                $join
+                                    ->on('ATENDIMENTO.SOL_PROTESTO.ID_STATUS_SOLICITACAO', '=', 'ATENDIMENTO.STATUS_SOLICITACAO.ID_STATUS_SOLICITACAO')
+                                    ->where('ATENDIMENTO.STATUS_SOLICITACAO.ID_STATUS_SOLICITACAO', $operator, $status);
+                                })
+                            ->select('ATENDIMENTO.SOL_PROTESTO.*', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.NOME as NOME_MOTIVO_SOL_PROTESTO', 'ATENDIMENTO.STATUS_SOLICITACAO.NOME as NOME_STATUS_SOLICITACAO')
+                            ->paginate(10);
 
                 return $data;
             });
@@ -156,12 +230,34 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
             // by id
             $router->get('/{id}', function (Request $request, $id) {
                 $data = DB::table('ATENDIMENTO.SOL_PROTESTO')
-                        ->join('ATENDIMENTO.MOTIVO_SOL_PROTESTO', 'ATENDIMENTO.SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO', '=', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO')
-                        ->select('ATENDIMENTO.SOL_PROTESTO.*', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.NOME as NOME_MOTIVO_SOL_PROTESTO')
-                        ->where('ID_SOL_PROTESTO', $id)
-                        ->first();
+                            ->join('ATENDIMENTO.MOTIVO_SOL_PROTESTO', 'ATENDIMENTO.SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO', '=', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO')
+                            ->select('ATENDIMENTO.SOL_PROTESTO.*', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.NOME as NOME_MOTIVO_SOL_PROTESTO')
+                            ->where('ID_SOL_PROTESTO', $id)
+                            ->first();
 
                 return response()->json($data);
+            });
+
+            // update
+            $router->put('/{id}', function (Request $request, $id) {
+                $fields = $request->only([
+                    'ID_STATUS_SOLICITACAO',
+                    'OBSERVACAO'
+                ]);
+
+                $this->validate($request, [
+                    'ID_STATUS_SOLICITACAO' => 'required',
+                ]);
+
+                $data = array_merge($fields, [
+                    'UPDATED_AT' => \Carbon\Carbon::now()
+                ]);
+
+                DB::table('ATENDIMENTO.SOL_PROTESTO')
+                    ->where('ID_SOL_PROTESTO', $id)
+                    ->update($data);
+
+                return $data;
             });
         });
 
@@ -229,6 +325,7 @@ $router->group(['prefix' => 'api'], function ($router) {
         ]);
 
         $data = array_merge($fields, [
+            'ID_STATUS_SOLICITACAO' => 1,
             'CREATED_AT' => \Carbon\Carbon::now(),
             'UPDATED_AT' => \Carbon\Carbon::now()
         ]);
@@ -275,6 +372,7 @@ $router->group(['prefix' => 'api'], function ($router) {
 
         $data = array_merge($fields, [
             'FILE_NFD' => $fileName,
+            'ID_STATUS_SOLICITACAO' => 1,
             'CREATED_AT' => \Carbon\Carbon::now(),
             'UPDATED_AT' => \Carbon\Carbon::now()
         ]);
@@ -321,6 +419,7 @@ $router->group(['prefix' => 'api'], function ($router) {
 
         $data = array_merge($fields, [
             'FILE_AVISO_CARTORIO' => $fileName,
+            'ID_STATUS_SOLICITACAO' => 1,
             'CREATED_AT' => \Carbon\Carbon::now(),
             'UPDATED_AT' => \Carbon\Carbon::now()
         ]);

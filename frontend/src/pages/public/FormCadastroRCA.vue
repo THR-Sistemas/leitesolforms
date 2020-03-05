@@ -15,67 +15,63 @@
 					>
 						<v-text-field
 							v-model="form.EMPRESA"
+							outlined
 							label="Nome da Empresa"
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
 						<v-text-field
 							v-model="form.ENDERECO"
+							outlined
 							label="Endereço"
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
-						<v-row>
-							<v-col cols="6">
-								<v-select
-									v-model="form.ESTADO"
-									label="Estado"
-									:items="estadosList"
-									:rules="[$rules.required]"
-									maxlength="2"
-								/>
-							</v-col>
-							<v-col cols="6">
-								<v-select
-									v-model="form.CIDADE"
-									label="Cidade"
-									:items="municipiosList"
-									item-value="ID_MUNICIPIO"
-									item-text="NOME"
-									:rules="[$rules.required]"
-									no-data-text="Selecione um Estado"
-									maxlength="100"
-								/>
-							</v-col>
-						</v-row>
-						<v-row>
-							<v-col>
-								<v-text-field
-									v-model="form.TELEFONE_FIXO"
-									v-mask="['(##) ####-####', '(##) #####-####']"
-									label="Telefone Fixo"
-									:rules="[$rules.required]"
-									maxlength="15"
-								/>
-							</v-col>
-							<v-col>
-								<v-text-field
-									v-model="form.TELEFONE_CELULAR"
-									v-mask="['(##) ####-####', '(##) #####-####']"
-									label="Telefone Celular"
-									:rules="[$rules.required]"
-									maxlength="15"
-								/>
-							</v-col>
-						</v-row>
+						<v-select
+							v-model="form.ESTADO"
+							outlined
+							label="Estado"
+							:items="estadosList"
+							:rules="[$rules.required]"
+							maxlength="2"
+						/>
+						<v-select
+							v-model="form.CIDADE"
+							outlined
+							label="Cidade"
+							:items="municipiosList"
+							item-value="ID_MUNICIPIO"
+							item-text="NOME"
+							:rules="[$rules.required]"
+							no-data-text="Selecione um Estado"
+							maxlength="100"
+						/>
+						<v-text-field
+							v-model="form.TELEFONE_FIXO"
+							v-mask="['(##) ####-####', '(##) #####-####']"
+							outlined
+							label="Telefone Fixo"
+							:rules="[$rules.required]"
+							maxlength="15"
+						/>
+						<v-text-field
+							v-model="form.TELEFONE_CELULAR"
+							v-mask="['(##) ####-####', '(##) #####-####']"
+							outlined
+							label="Telefone Celular"
+							:rules="[$rules.required]"
+							maxlength="15"
+						/>
 						<v-text-field
 							v-model="form.RESPONSAVEL_COMERCIAL"
+							outlined
 							label="Responsável Comercial"
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
 						<v-textarea
 							v-model="form.MARCAS_REPRESENTADAS"
+							outlined
 							label="Marcas Representadas"
 							:rules="[$rules.required]"
 							rows="3"
@@ -83,14 +79,16 @@
 						/>
 						<v-text-field
 							v-model="form.REGIAO_ATUACAO"
+							outlined
 							label="Região de Atuação"
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
 						<v-file-input
 							v-model="form.FILE_CURRICULUM_APRESENTACAO"
+							outlined
 							label="Currículo / Apresentação"
-							:prepend-icon="null"
+							prepend-icon="mdi-file-outline"
 							show-size
 							:rules="[$rules.required, $rules.fileSize(500)]"
 						/>

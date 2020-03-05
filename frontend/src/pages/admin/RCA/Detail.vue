@@ -17,7 +17,7 @@
 							<v-col class="pb-0">
 								<v-text-field
 									:value="form.ID_RCA"
-									outlined
+									filled
 									readonly
 									label="ID"
 								/>
@@ -25,21 +25,29 @@
 							<v-col class="pb-0">
 								<v-text-field
 									:value="new Date(form.CREATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
-									outlined
+									filled
 									readonly
 									label="Criado em"
+								/>
+							</v-col>
+							<v-col class="pb-0">
+								<v-text-field
+									:value="new Date(form.UPDATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
+									filled
+									readonly
+									label="Atualizado em"
 								/>
 							</v-col>
 						</v-row>
 						<v-text-field
 							:value="form.EMPRESA"
-							outlined
+							filled
 							readonly
 							label="Empresa"
 						/>
 						<v-text-field
 							:value="form.ENDERECO"
-							outlined
+							filled
 							readonly
 							label="Endereço"
 						/>
@@ -50,7 +58,7 @@
 							>
 								<v-text-field
 									:value="form.CIDADE"
-									outlined
+									filled
 									readonly
 									label="Cidade"
 								/>
@@ -58,7 +66,7 @@
 							<v-col class="pb-0">
 								<v-text-field
 									:value="form.ESTADO"
-									outlined
+									filled
 									readonly
 									label="Estado"
 								/>
@@ -68,7 +76,7 @@
 							<v-col class="pb-0">
 								<v-text-field
 									:value="form.TELEFONE_FIXO"
-									outlined
+									filled
 									readonly
 									label="Telefone fixo"
 								/>
@@ -76,7 +84,7 @@
 							<v-col class="pb-0">
 								<v-text-field
 									:value="form.TELEFONE_CELULAR"
-									outlined
+									filled
 									readonly
 									label="Telefone celular"
 								/>
@@ -84,26 +92,21 @@
 						</v-row>
 						<v-text-field
 							:value="form.RESPONSAVEL_COMERCIAL"
-							outlined
+							filled
 							readonly
 							label="Responsável comercial"
 						/>
 						<v-text-field
 							:value="form.MARCAS_REPRESENTADAS"
-							outlined
+							filled
 							readonly
 							label="Marcas representadas"
 						/>
 						<v-text-field
 							:value="form.REGIAO_ATUACAO"
-							outlined
+							filled
 							readonly
 							label="Região de atuação"
-						/>
-						<v-text-field
-							filled
-							label="Observação"
-							placeholder="digite uma observação para o atendimento"
 						/>
 
 						<v-layout justify-space-between>
@@ -118,17 +121,6 @@
 								</v-icon>
 								Baixar anexo
 							</v-btn>
-
-							<!-- <v-btn
-								large
-								color="primary"
-								type="submit"
-							>
-								<v-icon left>
-									mdi-check
-								</v-icon>
-								Finalizar Atendimento
-							</v-btn> -->
 						</v-layout>
 					</v-form>
 				</v-card-text>
@@ -160,31 +152,20 @@
 			};
 		},
 
-		async created() {
-			try {
-				const response = await api.getRCAByID(this.$route.params.id);
-
-				this.form = response.data;
-			} catch (error) {
-				console.log(error);
-			}
+		created() {
+			this.fetchSolicitacao();
 		},
 
 		methods: {
-			// async enviarSolicitacao() {
-			// 	try {
-			// 		if (this.$refs.form.validate()) {
-			// 			await api.saveSolPagamento(this.form);
+			async fetchSolicitacao() {
+				try {
+					const response = await api.getRCAByID(this.$route.params.id);
 
-			// 			this.$refs.form.reset();
-
-			// 			this.$root.$emit('message', { text: 'Sua solicitação foi enviada com sucesso!' });
-			// 		}
-			// 	} catch (error) {
-			// 		// console.log(error);
-			// 		this.$root.$emit('message', { text: 'Erro ao salvar a solicitação.', color: 'error' });
-			// 	}
-			// }
+					this.form = response.data;
+				} catch (error) {
+					console.log(error);
+				}
+			}
 		}
 	};
 </script>

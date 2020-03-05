@@ -14,6 +14,29 @@
 				</v-layout>
 			</v-toolbar-title>
 			<v-spacer />
+			<v-layout
+				align-center
+				justify-end
+			>
+				<v-radio-group
+					v-model="status"
+					row
+					hide-details
+				>
+					<v-radio
+						label="Todas"
+						:value="0"
+					/>
+					<v-radio
+						label="Pendentes"
+						:value="1"
+					/>
+					<v-radio
+						label="Finalizadas"
+						:value="2"
+					/>
+				</v-radio-group>
+			</v-layout>
 		</v-toolbar>
 
 		<v-data-table
@@ -33,7 +56,17 @@
 					<td>{{ item.CONTATO }}</td>
 					<td>{{ item.TELEFONE }}</td>
 					<td>{{ item.EMAIL }}</td>
+					<td>
+						<v-chip
+							small
+							dark
+							:color="item.ID_STATUS_SOLICITACAO === '1' ? 'info lighten-2' : 'green lighten-2'"
+						>
+							{{ item.NOME_STATUS_SOLICITACAO }}
+						</v-chip>
+					</td>
 					<td>{{ new Date(item.CREATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' }) }}</td>
+					<td>{{ new Date(item.UPDATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' }) }}</td>
 					<td>
 						<v-btn
 							color="primary"
@@ -67,26 +100,31 @@
 						{ value: 'CONTATO', text: 'CONTATO' },
 						{ value: 'TELEFONE', text: 'TELEFONE' },
 						{ value: 'EMAIL', text: 'E-MAIL' },
+						{ value: 'NOME_STATUS_SOLICITACAO', text: 'STATUS', width: 1 },
 						{ value: 'CREATED_AT', text: 'CRIADA EM', width: 1 },
+						{ value: 'UPDATED_AT', text: 'ATUALIZADA EM', width: 1 },
 						{ value: '', text: '', width: 1 }
 					],
 					totalItems: 0,
 					options: {}
 				},
 
-				items: []
+				items: [],
+
+				status: 0
 			};
 		},
 
 		watch: {
-			'meta.options': 'fetchItems'
+			'meta.options': 'fetchItems',
+			'status': 'fetchItems'
 		},
 
 		methods: {
 			async fetchItems() {
 				try {
 					const { page } = this.meta.options;
-					const response = await api.getSolProtestoList(page);
+					const response = await api.getSolProtestoList(page, this.status);
 					const { data, total } = response.data;
 
 					this.meta.totalItems = total;

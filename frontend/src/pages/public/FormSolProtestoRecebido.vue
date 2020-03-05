@@ -16,47 +16,47 @@
 						<v-text-field
 							v-model="form.CNPJ"
 							v-mask="'##.###.###/####-##'"
+							outlined
 							label="CNPJ"
 							:rules="[$rules.required, $rules.cnpj]"
 							maxlength="100"
 						/>
 						<v-text-field
 							v-model="form.RAZAO_SOCIAL"
+							outlined
 							label="Razão Social"
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
 						<v-text-field
 							v-model="form.NOTA_FISCAL"
+							outlined
 							label="Nota Fiscal"
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
-						<v-row>
-							<v-col>
-								<v-text-field
-									v-model="form.DATA_VENCIMENTO"
-									v-mask="'##/##/####'"
-									label="Data de Vencimento"
-									:rules="[$rules.required, $rules.brazilDate]"
-									maxlength="10"
-								/>
-							</v-col>
-							<v-col>
-								<v-text-field
-									ref="inputValor"
-									v-model="form.VALOR"
-									v-money="money"
-									label="Valor"
-									prefix="R$"
-									:rules="[$rules.required, validateMoney]"
-									validate-on-blur
-									maxlength="100"
-								/>
-							</v-col>
-						</v-row>
+						<v-text-field
+							v-model="form.DATA_VENCIMENTO"
+							v-mask="'##/##/####'"
+							outlined
+							label="Data de Vencimento"
+							:rules="[$rules.required, $rules.brazilDate]"
+							maxlength="10"
+						/>
+						<v-text-field
+							ref="inputValor"
+							v-model="form.VALOR"
+							v-money="money"
+							outlined
+							label="Valor"
+							prefix="R$"
+							:rules="[$rules.required, validateMoney]"
+							validate-on-blur
+							maxlength="100"
+						/>
 						<v-select
 							v-model="form.ID_MOTIVO_SOL_PROTESTO"
+							outlined
 							label="Motivo da Solicitação"
 							:items="motivosProtesto"
 							item-value="ID_MOTIVO_SOL_PROTESTO"
@@ -65,32 +65,30 @@
 						/>
 						<v-text-field
 							v-model="form.CONTATO"
+							outlined
 							label="Contato"
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
-						<v-row>
-							<v-col>
-								<v-text-field
-									v-model="form.TELEFONE"
-									v-mask="['(##) ####-####', '(##) #####-####']"
-									label="Telefone"
-									:rules="[$rules.required]"
-									maxlength="100"
-								/>
-							</v-col>
-							<v-col>
-								<v-text-field
-									v-model="form.EMAIL"
-									label="E-mail"
-									type="email"
-									:rules="[$rules.required, $rules.email]"
-									maxlength="100"
-								/>
-							</v-col>
-						</v-row>
+						<v-text-field
+							v-model="form.TELEFONE"
+							v-mask="['(##) ####-####', '(##) #####-####']"
+							outlined
+							label="Telefone"
+							:rules="[$rules.required]"
+							maxlength="100"
+						/>
+						<v-text-field
+							v-model="form.EMAIL"
+							outlined
+							label="E-mail"
+							type="email"
+							:rules="[$rules.required, $rules.email]"
+							maxlength="100"
+						/>
 						<v-textarea
 							v-model="form.JUSTIFICATIVA"
+							outlined
 							label="Justificativa"
 							rows="3"
 							:rules="[$rules.required]"
@@ -99,8 +97,9 @@
 						/>
 						<v-file-input
 							v-model="form.FILE_AVISO_CARTORIO"
+							outlined
 							label="Anexo"
-							:prepend-icon="null"
+							prepend-icon="mdi-file-outline"
 							show-size
 							:rules="[$rules.required, $rules.fileSize(500)]"
 						/>
