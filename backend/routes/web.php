@@ -111,7 +111,7 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
         $router->group(['prefix' => 'solprorrogacao'], function ($router) {
             // all
             $router->get('/', function (Request $request) {
-                $status = $request->get('status') || 0;
+                $status = $request->has('status') ? $request->get('status') : 0;
                 $operator = $status == 0 ? '>' : '=';
                 $data = DB::table('ATENDIMENTO.SOL_PRORROGACAO')
                             ->join('ATENDIMENTO.MOTIVO_SOL_PRORROGACAO', 'ATENDIMENTO.SOL_PRORROGACAO.ID_MOTIVO_SOL_PRORROGACAO', '=', 'ATENDIMENTO.MOTIVO_SOL_PRORROGACAO.ID_MOTIVO_SOL_PRORROGACAO')
@@ -164,7 +164,7 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
         $router->group(['prefix' => 'solpagamento'], function ($router) {
             // all
             $router->get('/', function (Request $request) {
-                $status = $request->get('status') || 0;
+                $status = $request->has('status') ? $request->get('status') : 0;
                 $operator = $status == 0 ? '>' : '=';
                 $data = DB::table('ATENDIMENTO.SOL_PAGAMENTO')
                             ->join('ATENDIMENTO.STATUS_SOLICITACAO', function ($join) use ($operator, $status) {
@@ -212,7 +212,7 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
         $router->group(['prefix' => 'solprotesto'], function ($router) {
             // all
             $router->get('/', function (Request $request) {
-                $status = $request->get('status') || 0;
+                $status = $request->has('status') ? $request->get('status') : 0;
                 $operator = $status == 0 ? '>' : '=';
                 $data = DB::table('ATENDIMENTO.SOL_PROTESTO')
                             ->join('ATENDIMENTO.MOTIVO_SOL_PROTESTO', 'ATENDIMENTO.SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO', '=', 'ATENDIMENTO.MOTIVO_SOL_PROTESTO.ID_MOTIVO_SOL_PROTESTO')
