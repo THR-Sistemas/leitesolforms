@@ -1,8 +1,8 @@
 <template>
 	<v-row>
 		<v-col
-			cols="4"
-			offset="4"
+			md="4"
+			offset-md="4"
 		>
 			<v-card>
 				<v-card-title class="primary--text">
