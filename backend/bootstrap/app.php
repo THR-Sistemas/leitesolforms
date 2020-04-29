@@ -83,7 +83,7 @@ $app->middleware([
 ]);
 
 $app->routeMiddleware([
-    'JWT' => App\Http\Middleware\JwtMiddleware::class
+    'JWT' => App\Http\Middleware\JWTMiddleware::class
 ]);
 
 /*

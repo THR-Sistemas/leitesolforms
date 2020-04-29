@@ -13,10 +13,12 @@ class CreateFkIdMotivoSolProrrogacao extends Migration
      */
     public function up()
     {
+        //Schema::disableForeignKeyConstraints();
         Schema::table('ATENDIMENTO.SOL_PRORROGACAO', function (Blueprint $table) {
-            $table->integer('ID_MOTIVO_SOL_PRORROGACAO');
+            $table->unsignedInteger('ID_MOTIVO_SOL_PRORROGACAO');
             $table->foreign('ID_MOTIVO_SOL_PRORROGACAO')->references('ID_MOTIVO_SOL_PRORROGACAO')->on('ATENDIMENTO.MOTIVO_SOL_PRORROGACAO');
         });
+        //Schema::enableForeignKeyConstraints();
     }
 
     /**
@@ -26,9 +28,11 @@ class CreateFkIdMotivoSolProrrogacao extends Migration
      */
     public function down()
     {
+        //Schema::disableForeignKeyConstraints();
         Schema::table('ATENDIMENTO.SOL_PRORROGACAO', function (Blueprint $table) {
-            $table->dropColumn('ID_MOTIVO_SOL_PRORROGACAO');
+            //$table->dropColumn('ID_MOTIVO_SOL_PRORROGACAO');
             $table->dropForeign('atendimento_sol_prorrogacao_id_motivo_sol_prorrogacao_foreign');
         });
+        //Schema::enableForeignKeyConstraints();
     }
 }

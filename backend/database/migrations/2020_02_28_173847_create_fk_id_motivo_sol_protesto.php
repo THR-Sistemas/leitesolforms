@@ -14,7 +14,7 @@ class CreateFkIdMotivoSolProtesto extends Migration
     public function up()
     {
         Schema::table('ATENDIMENTO.SOL_PROTESTO', function (Blueprint $table) {
-            $table->integer('ID_MOTIVO_SOL_PROTESTO');
+            $table->unsignedInteger('ID_MOTIVO_SOL_PROTESTO');
             $table->foreign('ID_MOTIVO_SOL_PROTESTO')->references('ID_MOTIVO_SOL_PROTESTO')->on('ATENDIMENTO.MOTIVO_SOL_PROTESTO');
         });
     }

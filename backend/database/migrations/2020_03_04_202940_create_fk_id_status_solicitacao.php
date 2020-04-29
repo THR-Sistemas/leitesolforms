@@ -14,17 +14,17 @@ class CreateFkIdStatusSolicitacao extends Migration
     public function up()
     {
         Schema::table('ATENDIMENTO.SOL_PRORROGACAO', function (Blueprint $table) {
-            $table->integer('ID_STATUS_SOLICITACAO');
+            $table->unsignedInteger('ID_STATUS_SOLICITACAO');
             $table->foreign('ID_STATUS_SOLICITACAO')->references('ID_STATUS_SOLICITACAO')->on('ATENDIMENTO.STATUS_SOLICITACAO');
         });
 
         Schema::table('ATENDIMENTO.SOL_PAGAMENTO', function (Blueprint $table) {
-            $table->integer('ID_STATUS_SOLICITACAO');
+            $table->unsignedInteger('ID_STATUS_SOLICITACAO');
             $table->foreign('ID_STATUS_SOLICITACAO')->references('ID_STATUS_SOLICITACAO')->on('ATENDIMENTO.STATUS_SOLICITACAO');
         });
 
         Schema::table('ATENDIMENTO.SOL_PROTESTO', function (Blueprint $table) {
-            $table->integer('ID_STATUS_SOLICITACAO');
+            $table->unsignedInteger('ID_STATUS_SOLICITACAO');
             $table->foreign('ID_STATUS_SOLICITACAO')->references('ID_STATUS_SOLICITACAO')->on('ATENDIMENTO.STATUS_SOLICITACAO');
         });
     }

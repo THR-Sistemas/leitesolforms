@@ -89,8 +89,8 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
             return array_merge([
                 'ID_USUARIO' => $id,
                 $data,
-                'TOKEN' => generateToken($id)],
-            );
+                'TOKEN' => generateToken($id)
+            ]);
         });
 
         // lista os usuários cadastrados
