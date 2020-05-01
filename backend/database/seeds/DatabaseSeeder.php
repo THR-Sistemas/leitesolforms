@@ -77,6 +77,20 @@ class DatabaseSeeder extends Seeder
             ]
         ]);
 
+        // status dos rca
+        DB::table('ATENDIMENTO.STATUS_RCA')->insert([
+            [
+                'NOME' => 'Novo',
+                'CREATED_AT' => \Carbon\Carbon::now(),
+                'UPDATED_AT' => \Carbon\Carbon::now()
+            ],
+            [
+                'NOME' => 'Visualizado',
+                'CREATED_AT' => \Carbon\Carbon::now(),
+                'UPDATED_AT' => \Carbon\Carbon::now()
+            ]
+        ]);
+
         // municípios
         DB::table('ATENDIMENTO.MUNICIPIO')->insert([
             'NOME' => 'Afonso Cláudio',

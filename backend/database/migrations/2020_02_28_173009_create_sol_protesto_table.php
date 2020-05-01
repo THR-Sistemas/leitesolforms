@@ -18,7 +18,7 @@ class CreateSolProtestoTable extends Migration
             $table->string('CNPJ', 18);
             $table->string('RAZAO_SOCIAL', 100);
             $table->string('NOTA_FISCAL', 100);
-            $table->string('DATA_VENCIMENTO', 14);
+            $table->string('DATA_VENCIMENTO_ORIGINAL', 10);
             $table->string('VALOR', 100);
             $table->string('CONTATO', 100);
             $table->string('TELEFONE', 15);

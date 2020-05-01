@@ -107,6 +107,13 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
             return $data;
         });
 
+        // lista os status de RCA
+        $router->get('/statusrca', function (Request $request) {
+            $data = DB::table('ATENDIMENTO.STATUS_RCA')->get();
+
+            return $data;
+        });
+
         // rotas de solicitação de prorrogação
         $router->group(['prefix' => 'solprorrogacao'], function ($router) {
             // all
@@ -265,16 +272,50 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
         $router->group(['prefix' => 'rca'], function ($router) {
             // all
             $router->get('/', function (Request $request) {
-                $data = DB::table('ATENDIMENTO.RCA')->paginate(10);
+                $status = $request->has('status') ? $request->get('status') : 0;
+                $operator = $status == 0 ? '>' : '=';
+                $data = DB::table('ATENDIMENTO.RCA')
+                            ->join('ATENDIMENTO.STATUS_RCA', function ($join) use ($operator, $status) {
+                                $join
+                                    ->on('ATENDIMENTO.RCA.ID_STATUS_RCA', '=', 'ATENDIMENTO.STATUS_RCA.ID_STATUS_RCA')
+                                    ->where('ATENDIMENTO.STATUS_RCA.ID_STATUS_RCA', $operator, $status);
+                                })
+                            ->select('ATENDIMENTO.RCA.*', 'ATENDIMENTO.STATUS_RCA.NOME as NOME_STATUS_RCA')
+                            ->paginate(10);
 
                 return $data;
             });
 
-            // by id
+             // by id
             $router->get('/{id}', function (Request $request, $id) {
-                $data = DB::table('ATENDIMENTO.RCA')->where('ID_RCA', $id)->first();
+                $data = DB::table('ATENDIMENTO.RCA')
+                            ->select('ATENDIMENTO.RCA.*')
+                            ->where('ID_RCA', $id)
+                            ->first();
 
                 return response()->json($data);
+            });
+
+            // update
+            $router->put('/{id}', function (Request $request, $id) {
+                $fields = $request->only([
+                    'ID_STATUS_RCA',
+                    'OBSERVACAO'
+                ]);
+
+                $this->validate($request, [
+                    'ID_STATUS_RCA' => 'required',
+                ]);
+
+                $data = array_merge($fields, [
+                    'UPDATED_AT' => \Carbon\Carbon::now()
+                ]);
+
+                DB::table('ATENDIMENTO.RCA')
+                    ->where('ID_RCA', $id)
+                    ->update($data);
+
+                return $data;
             });
         });
     });
@@ -307,6 +348,7 @@ $router->group(['prefix' => 'api'], function ($router) {
         $fields = $request->only([
             'CNPJ',
             'NOTA_FISCAL',
+            'DATA_VENCIMENTO_ORIGINAL',
             'ID_MOTIVO_SOL_PRORROGACAO',
             'CONTATO',
             'TELEFONE',
@@ -317,6 +359,7 @@ $router->group(['prefix' => 'api'], function ($router) {
         $this->validate($request, [
             'CNPJ' => 'required',
             'NOTA_FISCAL' => 'required',
+            'DATA_VENCIMENTO_ORIGINAL' => 'required|date_format:d/m/Y|after:today',
             'CONTATO' => 'required',
             'TELEFONE' => 'required',
             'EMAIL' => 'required|email',
@@ -388,7 +431,7 @@ $router->group(['prefix' => 'api'], function ($router) {
             'CNPJ',
             'RAZAO_SOCIAL',
             'NOTA_FISCAL',
-            'DATA_VENCIMENTO',
+            'DATA_VENCIMENTO_ORIGINAL',
             'VALOR',
             'CONTATO',
             'TELEFONE',
@@ -402,7 +445,7 @@ $router->group(['prefix' => 'api'], function ($router) {
             'CNPJ' => 'required',
             'RAZAO_SOCIAL' => 'required',
             'NOTA_FISCAL' => 'required',
-            'DATA_VENCIMENTO' => 'required|date_format:d/m/Y',
+            'DATA_VENCIMENTO_ORIGINAL' => 'required|date_format:d/m/Y|before:-5 days',
             'VALOR' => 'required',
             'CONTATO' => 'required',
             'TELEFONE' => 'required',
@@ -456,6 +499,7 @@ $router->group(['prefix' => 'api'], function ($router) {
         ]);
 
         $data = array_merge($fields, [
+            'ID_STATUS_RCA' => 1,
             'CREATED_AT' => \Carbon\Carbon::now(),
             'UPDATED_AT' => \Carbon\Carbon::now()
         ]);

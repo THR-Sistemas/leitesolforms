@@ -25,6 +25,7 @@ class CreateRcaTable extends Migration
             $table->string('MARCAS_REPRESENTADAS', 200);
             $table->string('REGIAO_ATUACAO', 200);
             $table->string('FILE_CURRICULUM_APRESENTACAO')->nullable();
+            $table->string('OBSERVACAO', 500)->nullable();
             $table->timestampTz('CREATED_AT');
             $table->timestampTz('UPDATED_AT');
         });

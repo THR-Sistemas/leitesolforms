@@ -17,6 +17,7 @@ class CreateSolProrrogacaoTable extends Migration
             $table->increments('ID_SOL_PRORROGACAO');
             $table->string('CNPJ', 18);
             $table->string('NOTA_FISCAL', 100);
+            $table->string('DATA_VENCIMENTO_ORIGINAL', 10);
             $table->string('CONTATO', 100);
             $table->string('TELEFONE', 15);
             $table->string('EMAIL', 100);

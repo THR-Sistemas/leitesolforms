@@ -2,8 +2,15 @@
 
 
 return [
+    'values' => [
+        'DATA_VENCIMENTO_ORIGINAL' => [
+            'today' => 'hoje',
+            '-5 days' => '5 dias'
+        ]
+    ],
+
     'attributes' => array(
-        'DATA_VENCIMENTO' => 'DATA_VENCIMENTO',
+        'DATA_VENCIMENTO_ORIGINAL' => 'DATA_VENCIMENTO_ORIGINAL',
         'CNPJ' => 'CNPJ',
         'NOTA_FISCAL' => 'NOTA_FISCAL',
         'ID_MOTIVO_SOL_PRORROGACAO' => 'ID_MOTIVO_SOL_PRORROGACAO',
@@ -36,5 +43,7 @@ return [
     'required'     => 'O campo :attribute é obrigatório.',
     'email'        => 'O campo :attribute precisa ser um endereço válido.',
     'date_format'  => 'O campo :attribute precisa estar no formato dd/mm/aaaa.',
+    'before'       => 'O campo :attribute deve ser ao menos :date anterior ao dia atual.',
+    'after'        => 'O campo :attribute deve ser uma data posterior a :date.',
     'unique'       => 'Já existe um registro com o campo :attribute informado.'
 ];
