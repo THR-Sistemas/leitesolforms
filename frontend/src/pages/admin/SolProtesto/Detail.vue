@@ -58,7 +58,7 @@
 							label="Nota fiscal"
 						/>
 						<v-text-field
-							:value="form.DATA_VENCIMENTO"
+							:value="form.DATA_VENCIMENTO_ORIGINAL"
 							filled
 							readonly
 							label="Data de vencimento"
@@ -159,7 +159,7 @@
 					CNPJ: null,
 					RAZAO_SOCIAL: null,
 					NOTA_FISCAL: null,
-					DATA_VENCIMENTO: null,
+					DATA_VENCIMENTO_ORIGINAL: null,
 					VALOR: null,
 					CONTATO: null,
 					TELEFONE: null,

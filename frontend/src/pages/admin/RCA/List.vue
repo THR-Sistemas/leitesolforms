@@ -14,6 +14,36 @@
 				</v-layout>
 			</v-toolbar-title>
 			<v-spacer />
+			<v-radio-group
+				v-model="status"
+				row
+				hide-details
+			>
+				<v-radio
+					label="Todos"
+					:value="0"
+				/>
+				<v-radio
+					label="Novos"
+					:value="1"
+				/>
+				<v-radio
+					label="Visualizados"
+					:value="2"
+				/>
+			</v-radio-group>
+			<v-spacer />
+			<v-btn
+				text
+				outlined
+				color="primary"
+				@click="refreshList"
+			>
+				<v-icon left>
+					mdi-table-sync
+				</v-icon>
+				Atualizar
+			</v-btn>
 		</v-toolbar>
 
 		<v-data-table
@@ -34,6 +64,15 @@
 					<td>{{ item.TELEFONE_FIXO }}</td>
 					<td>{{ item.TELEFONE_CELULAR }}</td>
 					<td>{{ new Date(item.CREATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' }) }}</td>
+					<td>
+						<v-chip
+							small
+							dark
+							:color="item.ID_STATUS_RCA === '1' ? 'red lighten-2' : 'green lighten-2'"
+						>
+							{{ item.NOME_STATUS_RCA }}
+						</v-chip>
+					</td>
 					<td>
 						<v-btn
 							color="primary"
@@ -68,25 +107,29 @@
 						{ value: 'TELEFONE_FIXO', text: 'TELEFONE FIXO' },
 						{ value: 'TELEFONE_CELULAR', text: 'TELEFONE CELULAR' },
 						{ value: 'CREATED_AT', text: 'CRIADO EM', width: 1 },
+						{ value: 'NOME_STATUS_RCA', text: 'STATUS', width: 1 },
 						{ value: '', text: '', width: 1 }
 					],
 					totalItems: 0,
 					options: {}
 				},
 
-				items: []
+				items: [],
+
+				status: 0
 			};
 		},
 
 		watch: {
-			'meta.options': 'fetchItems'
+			'meta.options': 'fetchItems',
+			'status': 'fetchItems'
 		},
 
 		methods: {
 			async fetchItems() {
 				try {
 					const { page } = this.meta.options;
-					const response = await api.getRCAList(page);
+					const response = await api.getRCAList(page, this.status);
 					const { data, total } = response.data;
 
 					this.meta.totalItems = total;
@@ -94,6 +137,14 @@
 				} catch (error) {
 					console.log(error);
 				}
+			},
+
+			refreshList() {
+				if (this.status === 0) {
+					this.fetchItems();
+				}
+
+				this.status = 0;
 			}
 		}
 	};

@@ -28,6 +28,14 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
+						<v-text-field
+							v-model="form.DATA_VENCIMENTO_ORIGINAL"
+							v-mask="'##/##/####'"
+							outlined
+							label="Data de Vencimento Original"
+							:rules="[$rules.required, $rules.brazilDate, $rules.brazilDateFuture(undefined, 'O dia de vencimento deve ser posterior ao dia atual')]"
+							maxlength="10"
+						/>
 						<v-select
 							v-model="form.ID_MOTIVO_SOL_PRORROGACAO"
 							outlined

@@ -51,7 +51,6 @@
 							v-mask="['(##) ####-####', '(##) #####-####']"
 							outlined
 							label="Telefone Fixo"
-							:rules="[$rules.required]"
 							maxlength="15"
 						/>
 						<v-text-field
@@ -72,7 +71,7 @@
 						<v-textarea
 							v-model="form.MARCAS_REPRESENTADAS"
 							outlined
-							label="Marcas Representadas"
+							label="Marcas Representadas (separadas por vírgula)"
 							:rules="[$rules.required]"
 							rows="3"
 							maxlength="100"

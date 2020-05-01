@@ -1,4 +1,4 @@
-import { parse, isValid, isPast } from 'date-fns';
+import { parse, isValid, isBefore, isAfter } from 'date-fns';
 
 function validaCNPJ(s) {
 	let cnpj = s.replace(/[^\d]+/g, '');
@@ -97,18 +97,36 @@ export default {
 		return true;
 	},
 
-	brazilDatePast: value => {
-		if (value) {
-			if (value.length < 10) {
-				return 'Data inválida';
+	brazilDatePast: (compareDate = new Date(), message = 'Data inválida') => {
+		return value => {
+			if (value) {
+				if (value.length < 10) {
+					return 'Data inválida';
+				}
+
+				const d = parse(value, 'dd/MM/yyyy', new Date());
+
+				return isBefore(d, compareDate) || message;
 			}
 
-			const d = parse(value, 'dd/MM/yyyy', new Date());
+			return true;
+		};
+	},
 
-			return isPast(d) || 'Data inválida';
-		}
+	brazilDateFuture: (compareDate = new Date(), message = 'Data inválida') => {
+		return value => {
+			if (value) {
+				if (value.length < 10) {
+					return 'Data inválida';
+				}
 
-		return true;
+				const d = parse(value, 'dd/MM/yyyy', new Date());
+
+				return isAfter(d, compareDate) || message;
+			}
+
+			return true;
+		};
 	},
 
 	fileSize: (size = 500) => {

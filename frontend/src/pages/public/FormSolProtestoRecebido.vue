@@ -36,11 +36,11 @@
 							maxlength="100"
 						/>
 						<v-text-field
-							v-model="form.DATA_VENCIMENTO"
+							v-model="form.DATA_VENCIMENTO_ORIGINAL"
 							v-mask="'##/##/####'"
 							outlined
-							label="Data de Vencimento"
-							:rules="[$rules.required, $rules.brazilDate]"
+							label="Data de Vencimento Original"
+							:rules="[$rules.required, $rules.brazilDate, $rules.brazilDatePast(fiveDaysAgo, 'O dia de vencimento deve ser ao menos 5 dias anterior ao dia atual')]"
 							maxlength="10"
 						/>
 						<v-text-field
@@ -91,14 +91,14 @@
 							outlined
 							label="Justificativa"
 							rows="3"
-							:rules="[$rules.required]"
+							:rules="[$rules.required, $rules.min(15)]"
 							maxlength="500"
 							counter
 						/>
 						<v-file-input
 							v-model="form.FILE_AVISO_CARTORIO"
 							outlined
-							label="Anexo"
+							label="Anexar aviso de cartório ou comprovante de pagamento"
 							prepend-icon="mdi-file-outline"
 							show-size
 							:rules="[$rules.required, $rules.fileSize(500)]"
@@ -121,6 +121,7 @@
 
 <script>
 	import { VMoney } from 'v-money';
+	import { subDays } from 'date-fns';
 	import api from '../../services/api';
 
 	export default {
@@ -131,7 +132,7 @@
 					CNPJ: null,
 					RAZAO_SOCIAL: null,
 					NOTA_FISCAL: null,
-					DATA_VENCIMENTO: null,
+					DATA_VENCIMENTO_ORIGINAL: null,
 					VALOR: null,
 					ID_MOTIVO_SOL_PROTESTO: null,
 					CONTATO: null,
@@ -149,6 +150,12 @@
 					masked: false
 				}
 			};
+		},
+
+		computed: {
+			fiveDaysAgo() {
+				return subDays(new Date(), 5);
+			}
 		},
 
 		async created() {

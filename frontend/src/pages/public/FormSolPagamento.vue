@@ -25,7 +25,7 @@
 							v-mask="'##/##/####'"
 							outlined
 							label="Data de Emissão"
-							:rules="[$rules.required, $rules.brazilDate, $rules.brazilDatePast]"
+							:rules="[$rules.required, $rules.brazilDate, $rules.brazilDatePast()]"
 							maxlength="10"
 						/>
 						<v-text-field
@@ -86,7 +86,7 @@
 						<v-text-field
 							v-model="form.CONTA_CORRENTE"
 							outlined
-							label="Conta Corrente"
+							label="Conta Corrente da Empresa"
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>

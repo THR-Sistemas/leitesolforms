@@ -48,6 +48,10 @@ export default {
 		return api.get('/admin/statussolicitacao');
 	},
 
+	getStatusRCA() {
+		return api.get('/admin/statusrca');
+	},
+
 	// solicitação de prorrogação
 	getSolProrrogacaoList(page = 1, status = 0) {
 		return api.get('/admin/solprorrogacao', { params: { page, status } });
@@ -87,12 +91,17 @@ export default {
 		return api.put(`/admin/solprotesto/${id}`, data);
 	},
 
-	getRCAList(page = 1) {
-		return api.get('/admin/rca', { params: { page } });
+	// rca
+	getRCAList(page = 1, status = 0) {
+		return api.get('/admin/rca', { params: { page, status } });
 	},
 
 	getRCAByID(id) {
 		return api.get(`/admin/rca/${id}`);
+	},
+
+	updateRCA(id, data) {
+		return api.put(`/admin/rca/${id}`, data);
 	},
 
 	login(data) {
@@ -127,7 +136,7 @@ export default {
 		fd.append('CNPJ', data.CNPJ);
 		fd.append('RAZAO_SOCIAL', data.RAZAO_SOCIAL);
 		fd.append('NOTA_FISCAL', data.NOTA_FISCAL);
-		fd.append('DATA_VENCIMENTO', data.DATA_VENCIMENTO);
+		fd.append('DATA_VENCIMENTO_ORIGINAL', data.DATA_VENCIMENTO_ORIGINAL);
 		fd.append('VALOR', data.VALOR);
 		fd.append('ID_MOTIVO_SOL_PROTESTO', data.ID_MOTIVO_SOL_PROTESTO);
 		fd.append('CONTATO', data.CONTATO);

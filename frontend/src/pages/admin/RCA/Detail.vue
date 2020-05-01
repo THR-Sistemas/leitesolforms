@@ -96,17 +96,37 @@
 							readonly
 							label="Responsável comercial"
 						/>
-						<v-text-field
-							:value="form.MARCAS_REPRESENTADAS"
+						<v-select
+							v-model="listMarcasRepresentadas"
+							:items="listMarcasRepresentadas"
 							filled
+							small-chips
+							multiple
 							readonly
 							label="Marcas representadas"
+							class="select-marcas-representadas"
 						/>
 						<v-text-field
 							:value="form.REGIAO_ATUACAO"
 							filled
 							readonly
 							label="Região de atuação"
+						/>
+						<v-select
+							v-model="form.ID_STATUS_RCA"
+							:items="statusList"
+							item-value="ID_STATUS_RCA"
+							item-text="NOME"
+							outlined
+							label="Status"
+						/>
+						<v-textarea
+							v-model="form.OBSERVACAO"
+							outlined
+							label="Observação"
+							placeholder="digite uma observação"
+							maxlength="500"
+							counter
 						/>
 
 						<v-layout justify-space-between>
@@ -120,6 +140,17 @@
 									mdi-file-download-outline
 								</v-icon>
 								Baixar anexo
+							</v-btn>
+
+							<v-btn
+								large
+								color="primary"
+								@click="atualizarRCA"
+							>
+								<v-icon left>
+									mdi-check
+								</v-icon>
+								Atualizar Dados
 							</v-btn>
 						</v-layout>
 					</v-form>
@@ -147,13 +178,31 @@
 					RESPONSAVEL_COMERCIAL: null,
 					MARCAS_REPRESENTADAS: null,
 					REGIAO_ATUACAO: null,
-					FILE_CURRICULUM_APRESENTACAO: null
-				}
+					FILE_CURRICULUM_APRESENTACAO: null,
+					ID_STATUS_RCA: null,
+					OBSERVACAO: null
+				},
+				statusList: []
 			};
+		},
+
+		computed: {
+			listMarcasRepresentadas() {
+				if (this.form.MARCAS_REPRESENTADAS) {
+					const list = this.form.MARCAS_REPRESENTADAS.split(',');
+
+					list.forEach(item => item = item.toString().trim());
+
+					return list;
+				}
+
+				return [];
+			}
 		},
 
 		created() {
 			this.fetchSolicitacao();
+			this.fetchStatusList();
 		},
 
 		methods: {
@@ -165,7 +214,41 @@
 				} catch (error) {
 					console.log(error);
 				}
+			},
+
+			async fetchStatusList() {
+				try {
+					const response = await api.getStatusRCA();
+
+					this.statusList = response.data;
+				} catch (error) {
+					console.log(error);
+				}
+			},
+
+			async atualizarRCA() {
+				try {
+					await api.updateRCA(this.form.ID_RCA, this.form);
+
+					this.$root.$emit('message', { text: 'Dados atualizados com sucesso!' });
+				} catch (error) {
+					this.$root.$emit('message', { text: 'Erro ao salvar os dados.', color: 'error' });
+				}
 			}
 		}
 	};
 </script>
+
+<style scoped>
+    .select-marcas-representadas >>> .v-chip--select.v-chip.v-chip--disabled.v-chip--no-color.theme--light.v-size--small {
+        border: 1px solid #388e3c !important;
+        color: #388e3c !important;
+        background: transparent !important;
+        opacity: 1 !important;
+        margin: 0 5px 0 0 !important;
+    }
+
+    .select-marcas-representadas >>> .v-input__append-inner {
+        display: none !important;
+    }
+</style>
