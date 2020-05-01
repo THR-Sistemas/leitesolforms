@@ -13,7 +13,7 @@ class CreateSolPagamentoTable extends Migration
      */
     public function up()
     {
-        Schema::create('ATENDIMENTO.SOL_PAGAMENTO', function (Blueprint $table) {
+        Schema::create('SOL_PAGAMENTO', function (Blueprint $table) {
             $table->increments('ID_SOL_PAGAMENTO');
             $table->string('NOTA_FISCAL', 100);
             $table->string('DATA_EMISSAO', 10);
@@ -29,6 +29,9 @@ class CreateSolPagamentoTable extends Migration
             $table->string('OBSERVACAO', 500)->nullable();
             $table->timestampTz('CREATED_AT');
             $table->timestampTz('UPDATED_AT');
+
+            $table->unsignedInteger('ID_STATUS_SOLICITACAO');
+            $table->foreign('ID_STATUS_SOLICITACAO')->references('ID_STATUS_SOLICITACAO')->on('STATUS_SOLICITACAO');
         });
     }
 
@@ -39,6 +42,9 @@ class CreateSolPagamentoTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('ATENDIMENTO.SOL_PAGAMENTO');
+        Schema::dropIfExists('SOL_PAGAMENTO');
+        Schema::table('SOL_PAGAMENTO', function (Blueprint $table) {
+            $table->dropForeign('atendimento_sol_pagamento_id_status_solicitacao_foreign');
+        });
     }
 }

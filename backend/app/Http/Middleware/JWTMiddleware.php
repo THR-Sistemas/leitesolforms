@@ -24,7 +24,7 @@ class JWTMiddleware {
             return response()->json(['error' => 'Erro ao validar o Token.'], 400);
         }
 
-        $user = DB::table('ATENDIMENTO.USUARIO')->where('ID_USUARIO', $credentials->sub)->first();
+        $user = DB::table('USUARIO')->where('ID_USUARIO', $credentials->sub)->first();
 
         $request->auth = $user;
 

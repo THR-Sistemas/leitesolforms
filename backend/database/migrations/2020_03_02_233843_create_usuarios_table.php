@@ -13,7 +13,7 @@ class CreateUsuariosTable extends Migration
      */
     public function up()
     {
-        Schema::create('ATENDIMENTO.USUARIO', function (Blueprint $table) {
+        Schema::create('USUARIO', function (Blueprint $table) {
             $table->increments('ID_USUARIO');
             $table->string('NOME');
             $table->string('EMAIL')->unique();
@@ -30,6 +30,6 @@ class CreateUsuariosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('ATENDIMENTO.USUARIO');
+        Schema::dropIfExists('USUARIO');
     }
 }

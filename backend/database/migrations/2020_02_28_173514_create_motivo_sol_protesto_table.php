@@ -13,7 +13,7 @@ class CreateMotivoSolProtestoTable extends Migration
      */
     public function up()
     {
-        Schema::create('ATENDIMENTO.MOTIVO_SOL_PROTESTO', function (Blueprint $table) {
+        Schema::create('MOTIVO_SOL_PROTESTO', function (Blueprint $table) {
             $table->increments('ID_MOTIVO_SOL_PROTESTO');
             $table->string('NOME', 100);
             $table->timestampTz('CREATED_AT');
@@ -28,6 +28,6 @@ class CreateMotivoSolProtestoTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('ATENDIMENTO.MOTIVO_SOL_PROTESTO');
+        Schema::dropIfExists('MOTIVO_SOL_PROTESTO');
     }
 }

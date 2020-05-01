@@ -13,7 +13,7 @@ class CreateMunicipioTable extends Migration
      */
     public function up()
     {
-        Schema::create('ATENDIMENTO.MUNICIPIO', function (Blueprint $table) {
+        Schema::create('MUNICIPIO', function (Blueprint $table) {
             $table->increments('ID_MUNICIPIO');
             $table->string('NOME');
             $table->string('UF', 2);
@@ -29,6 +29,6 @@ class CreateMunicipioTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('ATENDIMENTO.MUNICIPIO');
+        Schema::dropIfExists('MUNICIPIO');
     }
 }

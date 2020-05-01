@@ -13,7 +13,7 @@ class CreateStatusRcaTable extends Migration
      */
     public function up()
     {
-        Schema::create('ATENDIMENTO.STATUS_RCA', function (Blueprint $table) {
+        Schema::create('STATUS_RCA', function (Blueprint $table) {
             $table->increments('ID_STATUS_RCA');
             $table->string('NOME');
             $table->timestampTz('CREATED_AT');
@@ -28,6 +28,6 @@ class CreateStatusRcaTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('ATENDIMENTO.STATUS_RCA');
+        Schema::dropIfExists('STATUS_RCA');
     }
 }

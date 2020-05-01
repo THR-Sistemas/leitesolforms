@@ -13,7 +13,7 @@ class CreateStatusSolicitacaoTable extends Migration
      */
     public function up()
     {
-        Schema::create('ATENDIMENTO.STATUS_SOLICITACAO', function (Blueprint $table) {
+        Schema::create('STATUS_SOLICITACAO', function (Blueprint $table) {
             $table->increments('ID_STATUS_SOLICITACAO');
             $table->string('NOME');
             $table->timestampTz('CREATED_AT');
@@ -28,6 +28,6 @@ class CreateStatusSolicitacaoTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('ATENDIMENTO.STATUS_SOLICITACAO');
+        Schema::dropIfExists('STATUS_SOLICITACAO');
     }
 }
