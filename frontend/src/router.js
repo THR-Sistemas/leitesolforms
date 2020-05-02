@@ -9,7 +9,6 @@ function pageGuard(to, from, next) {
 	if (!user) {
 		next('/login');
 	} else {
-		console.log(to);
 		next();
 	}
 }
