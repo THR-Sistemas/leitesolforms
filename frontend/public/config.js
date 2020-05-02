@@ -1,4 +1,8 @@
 window.Config = {
+	ROUTER_MODE: 'history',
+
+	ROUTER_BASE: '/leitesolforms',
+
 	// url para acessar a api
 	API_URL: 'http://localhost:3000/api',
 

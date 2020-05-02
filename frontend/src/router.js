@@ -9,12 +9,14 @@ function pageGuard(to, from, next) {
 	if (!user) {
 		next('/login');
 	} else {
+		console.log(to);
 		next();
 	}
 }
 
 export default new VueRouter({
-	mode: 'history',
+	mode: window.Config.ROUTER_MODE,
+	base: window.Config.ROUTER_BASE,
 	routes: [
 		// admin routes
 		{
