@@ -104,3 +104,4 @@ dist
 .tern-port
 
 backend/public/uploads
+backend/database/database.sqlite
