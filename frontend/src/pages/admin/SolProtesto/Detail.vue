@@ -10,7 +10,7 @@
 		>
 			<v-card>
 				<v-card-title class="primary--text">
-					Aviso de Protesto
+					AVISO DE PROTESTO
 				</v-card-title>
 				<v-card-text>
 					<v-form
@@ -31,7 +31,7 @@
 									:value="new Date(form.CREATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
 									filled
 									readonly
-									label="Criada em"
+									label="CRIADA EM"
 								/>
 							</v-col>
 							<v-col class="py-0">
@@ -39,7 +39,7 @@
 									:value="new Date(form.UPDATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
 									filled
 									readonly
-									label="Atualizada em"
+									label="ATUALIZADA EM"
 								/>
 							</v-col>
 						</v-row>
@@ -61,7 +61,7 @@
 									:value="form.RAZAO_SOCIAL"
 									filled
 									readonly
-									label="Razão social"
+									label="RAZÃO SOCIAL"
 								/>
 							</v-col>
 						</v-row>
@@ -72,7 +72,7 @@
 									:value="form.NOTA_FISCAL"
 									filled
 									readonly
-									label="Nota fiscal"
+									label="NOTA FISCAL"
 								/>
 							</v-col>
 							<v-col class="py-0">
@@ -80,7 +80,7 @@
 									:value="form.DATA_VENCIMENTO_ORIGINAL"
 									filled
 									readonly
-									label="Data de vencimento"
+									label="DATA DE VENCIMENTO"
 								/>
 							</v-col>
 							<v-col class="py-0">
@@ -88,7 +88,7 @@
 									:value="form.VALOR"
 									filled
 									readonly
-									label="Valor"
+									label="VALOR"
 								/>
 							</v-col>
 						</v-row>
@@ -97,35 +97,35 @@
 							:value="form.CONTATO"
 							filled
 							readonly
-							label="Contato"
+							label="CONTATO"
 						/>
 
 						<v-text-field
 							:value="form.TELEFONE"
 							filled
 							readonly
-							label="Telefone"
+							label="TELEFONE"
 						/>
 
 						<v-text-field
 							:value="form.EMAIL"
 							filled
 							readonly
-							label="E-mail"
+							label="E-MAIL"
 						/>
 
 						<v-text-field
 							:value="form.NOME_MOTIVO_SOL_PROTESTO"
 							filled
 							readonly
-							label="Motivo"
+							label="MOTIVO"
 						/>
 
 						<v-text-field
 							:value="form.JUSTIFICATIVA"
 							filled
 							readonly
-							label="Justificativa"
+							label="JUSTIFICATIVA"
 						/>
 
 						<v-select
@@ -134,13 +134,13 @@
 							item-value="ID_STATUS_SOLICITACAO"
 							item-text="NOME"
 							outlined
-							label="Status"
+							label="STATUS"
 						/>
 
 						<v-textarea
 							v-model="form.OBSERVACAO"
 							outlined
-							label="Observação"
+							label="OBSERVAÇÃO"
 							placeholder="digite uma observação para o atendimento"
 							rows="3"
 							maxlength="500"
@@ -214,6 +214,7 @@
 					ID_STATUS_SOLICITACAO: null,
 					OBSERVACAO: null
 				},
+
 				statusList: []
 			};
 		},
@@ -255,9 +256,7 @@
 					const response = await api.getStatusSolicitacao();
 
 					this.statusList = response.data;
-				} catch (error) {
-					console.log(error);
-				}
+				} catch (error) {}
 			},
 
 			async atualizarSolicitacao() {

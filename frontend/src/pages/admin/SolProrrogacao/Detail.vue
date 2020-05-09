@@ -10,7 +10,7 @@
 		>
 			<v-card>
 				<v-card-title class="primary--text">
-					Solicitação de Prorrogação
+					SOLICITAÇÃO DE PRORROGAÇÃO
 				</v-card-title>
 				<v-card-text>
 					<v-form
@@ -31,7 +31,7 @@
 									:value="new Date(form.CREATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
 									filled
 									readonly
-									label="Criada em"
+									label="CRIADA EM"
 								/>
 							</v-col>
 							<v-col class="py-0">
@@ -39,7 +39,7 @@
 									:value="new Date(form.UPDATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
 									filled
 									readonly
-									label="Atualizada em"
+									label="ATUALIZADA EM"
 								/>
 							</v-col>
 						</v-row>
@@ -50,55 +50,64 @@
 								class="py-0"
 							>
 								<v-text-field
-									:value="form.NOTA_FISCAL"
-									filled
-									readonly
-									label="Nota fiscal"
-								/>
-							</v-col>
-							<v-col class="py-0">
-								<v-text-field
 									:value="form.CNPJ"
 									filled
 									readonly
 									label="CNPJ"
 								/>
 							</v-col>
+							<v-col
+								class="py-0"
+							>
+								<v-text-field
+									:value="form.RAZAO_SOCIAL"
+									filled
+									readonly
+									label="RAZÃO SOCIAL"
+								/>
+							</v-col>
 						</v-row>
+
+						<v-text-field
+							:value="form.NOTA_FISCAL"
+							filled
+							readonly
+							label="NOTA FISCAL"
+						/>
 
 						<v-text-field
 							:value="form.CONTATO"
 							filled
 							readonly
-							label="Contato"
+							label="CONTATO"
 						/>
 
 						<v-text-field
 							:value="form.TELEFONE"
 							filled
 							readonly
-							label="Telefone"
+							label="TELEFONE"
 						/>
 
 						<v-text-field
 							:value="form.EMAIL"
 							filled
 							readonly
-							label="E-mail"
+							label="E-MAIL"
 						/>
 
 						<v-text-field
 							:value="form.NOME_MOTIVO_SOL_PRORROGACAO"
 							filled
 							readonly
-							label="Motivo"
+							label="MOTIVO"
 						/>
 
 						<v-text-field
 							:value="form.JUSTIFICATIVA"
 							filled
 							readonly
-							label="Justificativa"
+							label="JUSTIFICATIVA"
 						/>
 
 						<v-select
@@ -106,14 +115,14 @@
 							:items="statusList"
 							item-value="ID_STATUS_SOLICITACAO"
 							item-text="NOME"
-							label="Status"
+							label="STATUS"
 							outlined
 						/>
 
 						<v-textarea
 							v-model="form.OBSERVACAO"
 							outlined
-							label="Observação"
+							label="OBSERVAÇÃO"
 							placeholder="digite uma observação para o atendimento"
 							rows="3"
 							maxlength="500"
@@ -162,6 +171,7 @@
 					CREATED_AT: null,
 					UPDATED_AT: null,
 					CNPJ: null,
+					RAZAO_SOCIAL: null,
 					NOTA_FISCAL: null,
 					CONTATO: null,
 					TELEFONE: null,
@@ -171,6 +181,7 @@
 					ID_STATUS_SOLICITACAO: null,
 					OBSERVACAO: null
 				},
+
 				statusList: []
 			};
 		},
@@ -198,9 +209,7 @@
 					const response = await api.getStatusSolicitacao();
 
 					this.statusList = response.data;
-				} catch (error) {
-					console.log(error);
-				}
+				} catch (error) {}
 			},
 
 			async atualizarSolicitacao() {

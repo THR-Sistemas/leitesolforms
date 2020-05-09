@@ -10,7 +10,7 @@
 		>
 			<v-card>
 				<v-card-title class="primary--text">
-					Solicitação de Pagamento de Devolução
+					SOLICITAÇÃO DE PAGAMENTO DE DEVOLUÇÃO
 				</v-card-title>
 				<v-card-text>
 					<v-form
@@ -31,7 +31,7 @@
 									:value="new Date(form.CREATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
 									filled
 									readonly
-									label="Criada em"
+									label="CRIADA EM"
 								/>
 							</v-col>
 							<v-col class="py-0">
@@ -39,7 +39,29 @@
 									:value="new Date(form.UPDATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
 									filled
 									readonly
-									label="Atualizada em"
+									label="ATUALIZADA EM"
+								/>
+							</v-col>
+						</v-row>
+
+						<v-row>
+							<v-col
+								cols="4"
+								class="py-0"
+							>
+								<v-text-field
+									:value="form.CNPJ"
+									filled
+									readonly
+									label="CNPJ"
+								/>
+							</v-col>
+							<v-col class="py-0">
+								<v-text-field
+									:value="form.RAZAO_SOCIAL"
+									filled
+									readonly
+									label="RAZÃO SOCIAL"
 								/>
 							</v-col>
 						</v-row>
@@ -50,7 +72,7 @@
 									:value="form.NOTA_FISCAL"
 									filled
 									readonly
-									label="Nota fiscal"
+									label="NOTA FISCAL"
 								/>
 							</v-col>
 							<v-col class="py-0">
@@ -58,7 +80,7 @@
 									:value="form.DATA_EMISSAO"
 									filled
 									readonly
-									label="Data de emissão"
+									label="DATA DE EMISSÃO"
 								/>
 							</v-col>
 							<v-col class="py-0">
@@ -66,38 +88,31 @@
 									:value="form.VALOR"
 									filled
 									readonly
-									label="Valor"
+									label="VALOR"
 									prefix="R$"
 								/>
 							</v-col>
 						</v-row>
 
 						<v-text-field
-							:value="form.CNPJ"
-							filled
-							readonly
-							label="CNPJ"
-						/>
-
-						<v-text-field
 							:value="form.CONTATO"
 							filled
 							readonly
-							label="Contato"
+							label="CONTATO"
 						/>
 
 						<v-text-field
 							:value="form.TELEFONE"
 							filled
 							readonly
-							label="Telefone"
+							label="TELEFONE"
 						/>
 
 						<v-text-field
 							:value="form.EMAIL"
 							filled
 							readonly
-							label="E-mail"
+							label="E-MAIL"
 						/>
 
 						<v-row>
@@ -106,7 +121,7 @@
 									:value="form.BANCO"
 									filled
 									readonly
-									label="Banco"
+									label="BANCO"
 								/>
 							</v-col>
 							<v-col class="py-0">
@@ -114,7 +129,7 @@
 									:value="form.AGENCIA"
 									filled
 									readonly
-									label="Agência"
+									label="AGÊNCIA"
 								/>
 							</v-col>
 							<v-col class="py-0">
@@ -122,7 +137,7 @@
 									:value="form.CONTA_CORRENTE"
 									filled
 									readonly
-									label="Conta corrente"
+									label="CONTA CORRENTE"
 								/>
 							</v-col>
 						</v-row>
@@ -133,13 +148,13 @@
 							item-value="ID_STATUS_SOLICITACAO"
 							item-text="NOME"
 							outlined
-							label="Status"
+							label="STATUS"
 						/>
 
 						<v-textarea
 							v-model="form.OBSERVACAO"
 							outlined
-							label="Observação"
+							label="OBSERVAÇÃO"
 							placeholder="digite uma observação para o atendimento"
 							rows="3"
 							maxlength="500"
@@ -199,13 +214,14 @@
 				form: {
 					ID_SOL_PAGAMENTO: null,
 					CREATED_AT: null,
+					CNPJ: null,
+					RAZAO_SOCIAL: null,
 					NOTA_FISCAL: null,
 					DATA_EMISSAO: null,
 					VALOR: null,
 					CONTATO: null,
 					TELEFONE: null,
 					EMAIL: null,
-					CNPJ: null,
 					BANCO: null,
 					AGENCIA: null,
 					CONTA_CORRENTE: null,
@@ -213,6 +229,7 @@
 					ID_STATUS_SOLICITACAO: null,
 					OBSERVACAO: null
 				},
+
 				statusList: []
 			};
 		},
@@ -254,9 +271,7 @@
 					const response = await api.getStatusSolicitacao();
 
 					this.statusList = response.data;
-				} catch (error) {
-					console.log(error);
-				}
+				} catch (error) {}
 			},
 
 			async atualizarSolicitacao() {

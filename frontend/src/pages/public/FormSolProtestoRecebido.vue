@@ -21,6 +21,7 @@
 							:rules="[$rules.required, $rules.cnpj]"
 							maxlength="100"
 						/>
+
 						<v-text-field
 							v-model="form.RAZAO_SOCIAL"
 							outlined
@@ -28,6 +29,7 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
+
 						<v-text-field
 							v-model="form.NOTA_FISCAL"
 							outlined
@@ -35,6 +37,7 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
+
 						<v-text-field
 							v-model="form.DATA_VENCIMENTO_ORIGINAL"
 							v-mask="'##/##/####'"
@@ -43,6 +46,7 @@
 							:rules="[$rules.required, $rules.brazilDate, $rules.brazilDatePast(fiveDaysAgo, 'O dia de vencimento deve ser ao menos 5 dias anterior ao dia atual')]"
 							maxlength="10"
 						/>
+
 						<v-text-field
 							ref="inputValor"
 							v-model="form.VALOR"
@@ -54,6 +58,7 @@
 							validate-on-blur
 							maxlength="100"
 						/>
+
 						<v-select
 							v-model="form.ID_MOTIVO_SOL_PROTESTO"
 							outlined
@@ -63,6 +68,7 @@
 							item-text="NOME"
 							:rules="[$rules.required]"
 						/>
+
 						<v-text-field
 							v-model="form.CONTATO"
 							outlined
@@ -70,6 +76,7 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
+
 						<v-text-field
 							v-model="form.TELEFONE"
 							v-mask="['(##) ####-####', '(##) #####-####']"
@@ -78,6 +85,7 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
+
 						<v-text-field
 							v-model="form.EMAIL"
 							outlined
@@ -86,6 +94,7 @@
 							:rules="[$rules.required, $rules.email]"
 							maxlength="100"
 						/>
+
 						<v-textarea
 							v-model="form.JUSTIFICATIVA"
 							outlined
@@ -95,6 +104,7 @@
 							maxlength="500"
 							counter
 						/>
+
 						<v-file-input
 							v-model="form.FILE_AVISO_CARTORIO"
 							outlined
@@ -126,6 +136,7 @@
 
 	export default {
 		directives: { money: VMoney },
+
 		data() {
 			return {
 				form: {
@@ -141,7 +152,9 @@
 					JUSTIFICATIVA: null,
 					FILE_AVISO_CARTORIO: null
 				},
+
 				motivosProtesto: [],
+
 				money: {
 					precision: 2,
 					decimal: ',',
@@ -163,9 +176,7 @@
 				const response = await api.getMotivosProtesto();
 
 				this.motivosProtesto = response.data;
-			} catch (error) {
-				// console.log(error);
-			}
+			} catch (error) {}
 		},
 
 		methods: {
@@ -187,7 +198,6 @@
 						this.$root.$emit('message', { text: 'Sua solicitação foi enviada com sucesso!' });
 					}
 				} catch (error) {
-					// console.log(error);
 					this.$root.$emit('message', { text: 'Erro ao salvar a solicitação.', color: 'error' });
 				}
 			}

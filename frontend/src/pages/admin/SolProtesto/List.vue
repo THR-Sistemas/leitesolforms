@@ -112,7 +112,9 @@
 						{ value: 'NOME_STATUS_SOLICITACAO', text: 'STATUS', width: 1 },
 						{ value: '', text: '', width: 1 }
 					],
+
 					totalItems: 0,
+
 					options: {}
 				},
 
@@ -136,9 +138,7 @@
 
 					this.meta.totalItems = total;
 					this.items = data;
-				} catch (error) {
-					console.log(error);
-				}
+				} catch (error) {}
 			},
 
 			refreshList() {

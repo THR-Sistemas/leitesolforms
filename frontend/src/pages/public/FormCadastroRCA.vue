@@ -20,6 +20,7 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
+
 						<v-text-field
 							v-model="form.ENDERECO"
 							outlined
@@ -27,6 +28,7 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
+
 						<v-select
 							v-model="form.ESTADO"
 							outlined
@@ -35,6 +37,7 @@
 							:rules="[$rules.required]"
 							maxlength="2"
 						/>
+
 						<v-select
 							v-model="form.CIDADE"
 							outlined
@@ -46,6 +49,7 @@
 							no-data-text="Selecione um Estado"
 							maxlength="100"
 						/>
+
 						<v-text-field
 							v-model="form.TELEFONE_CELULAR"
 							v-mask="['(##) ####-####', '(##) #####-####']"
@@ -54,6 +58,7 @@
 							:rules="[$rules.required]"
 							maxlength="15"
 						/>
+
 						<v-text-field
 							v-model="form.TELEFONE_FIXO"
 							v-mask="['(##) ####-####', '(##) #####-####']"
@@ -61,6 +66,7 @@
 							label="Telefone Fixo"
 							maxlength="15"
 						/>
+
 						<v-text-field
 							v-model="form.RESPONSAVEL_COMERCIAL"
 							outlined
@@ -68,6 +74,7 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
+
 						<v-textarea
 							v-model="form.MARCAS_REPRESENTADAS"
 							outlined
@@ -76,6 +83,7 @@
 							rows="3"
 							maxlength="100"
 						/>
+
 						<v-text-field
 							v-model="form.REGIAO_ATUACAO"
 							outlined
@@ -83,6 +91,7 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
+
 						<v-file-input
 							v-model="form.FILE_CURRICULUM_APRESENTACAO"
 							outlined
@@ -125,6 +134,7 @@
 					REGIAO_ATUACAO: null,
 					FILE_CURRICULUM_APRESENTACAO: null
 				},
+
 				estadosList: [
 					{ text: 'Acre (AC)', value: 'AC' },
 					{ text: 'Alagoas (AL)', value: 'AL' },
@@ -154,6 +164,7 @@
 					{ text: 'Sergipe (SE)', value: 'SE' },
 					{ text: 'Tocantins (TO)', value: 'TO' }
 				],
+
 				municipiosList: []
 			};
 		},
@@ -174,9 +185,7 @@
 					const response = await api.getMunicipiosByUF(this.form.ESTADO);
 
 					this.municipiosList = response.data;
-				} catch (error) {
-					// console.log(error);
-				}
+				} catch (error) {}
 			},
 
 			async enviarSolicitacao() {
@@ -189,7 +198,6 @@
 						this.$root.$emit('message', { text: 'Cadastro realizado com sucesso!' });
 					}
 				} catch (error) {
-					// console.log(error);
 					this.$root.$emit('message', { text: 'Erro ao salvar o cadastro.', color: 'error' });
 				}
 			}

@@ -14,12 +14,30 @@
 						@submit.prevent="enviarSolicitacao"
 					>
 						<v-text-field
+							v-model="form.CNPJ"
+							v-mask="'##.###.###/####-##'"
+							outlined
+							label="CNPJ"
+							:rules="[$rules.required, $rules.cnpj]"
+							maxlength="100"
+						/>
+
+						<v-text-field
+							v-model="form.RAZAO_SOCIAL"
+							outlined
+							label="Razão Social"
+							:rules="[$rules.required]"
+							maxlength="100"
+						/>
+
+						<v-text-field
 							v-model="form.NOTA_FISCAL"
 							outlined
 							label="Nota Fiscal"
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
+
 						<v-text-field
 							v-model="form.DATA_EMISSAO"
 							v-mask="'##/##/####'"
@@ -28,14 +46,7 @@
 							:rules="[$rules.required, $rules.brazilDate, $rules.brazilDatePast()]"
 							maxlength="10"
 						/>
-						<v-text-field
-							v-model="form.CNPJ"
-							v-mask="'##.###.###/####-##'"
-							outlined
-							label="CNPJ"
-							:rules="[$rules.required, $rules.cnpj]"
-							maxlength="100"
-						/>
+
 						<v-text-field
 							v-model="form.VALOR"
 							v-money="money"
@@ -46,6 +57,7 @@
 							validate-on-blur
 							maxlength="100"
 						/>
+
 						<v-text-field
 							v-model="form.CONTATO"
 							outlined
@@ -53,6 +65,7 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
+
 						<v-text-field
 							v-model="form.TELEFONE"
 							v-mask="['(##) ####-####', '(##) #####-####']"
@@ -61,6 +74,7 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
+
 						<v-text-field
 							v-model="form.EMAIL"
 							outlined
@@ -69,6 +83,7 @@
 							:rules="[$rules.required, $rules.email]"
 							maxlength="100"
 						/>
+
 						<v-select
 							v-model="form.BANCO"
 							outlined
@@ -76,6 +91,7 @@
 							:rules="[$rules.required]"
 							:items="bancosList"
 						/>
+
 						<v-text-field
 							v-model="form.AGENCIA"
 							outlined
@@ -83,6 +99,7 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
+
 						<v-text-field
 							v-model="form.CONTA_CORRENTE"
 							outlined
@@ -90,6 +107,7 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
+
 						<v-file-input
 							v-model="form.FILE_NFD"
 							outlined
@@ -121,21 +139,24 @@
 
 	export default {
 		directives: { money: VMoney },
+
 		data() {
 			return {
 				form: {
+					CNPJ: null,
+					RAZAO_SOCIAL: null,
 					NOTA_FISCAL: null,
 					DATA_EMISSAO: null,
 					VALOR: null,
 					CONTATO: null,
 					TELEFONE: null,
 					EMAIL: null,
-					CNPJ: null,
 					BANCO: null,
 					AGENCIA: null,
 					CONTA_CORRENTE: null,
 					FILE_NFD: null
 				},
+
 				money: {
 					precision: 2,
 					decimal: ',',
@@ -171,7 +192,6 @@
 						this.$root.$emit('message', { text: 'Sua solicitação foi enviada com sucesso!' });
 					}
 				} catch (error) {
-					// console.log(error);
 					this.$root.$emit('message', { text: 'Erro ao salvar a solicitação.', color: 'error' });
 				}
 			}

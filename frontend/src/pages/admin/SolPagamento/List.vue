@@ -111,7 +111,9 @@
 						{ value: 'NOME_STATUS_SOLICITACAO', text: 'STATUS', width: 1 },
 						{ value: '', text: '', width: 1 }
 					],
+
 					totalItems: 0,
+
 					options: {}
 				},
 

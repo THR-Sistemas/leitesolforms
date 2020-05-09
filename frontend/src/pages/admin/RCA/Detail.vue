@@ -31,7 +31,7 @@
 									:value="new Date(form.CREATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
 									filled
 									readonly
-									label="Criado em"
+									label="CRIADO EM"
 								/>
 							</v-col>
 							<v-col class="py-0">
@@ -39,7 +39,7 @@
 									:value="new Date(form.UPDATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
 									filled
 									readonly
-									label="Atualizado em"
+									label="ATUALIZADO EM"
 								/>
 							</v-col>
 						</v-row>
@@ -48,14 +48,14 @@
 							:value="form.EMPRESA"
 							filled
 							readonly
-							label="Empresa"
+							label="EMPRESA"
 						/>
 
 						<v-text-field
 							:value="form.ENDERECO"
 							filled
 							readonly
-							label="Endereço"
+							label="ENDEREÇO"
 						/>
 
 						<v-row>
@@ -67,7 +67,7 @@
 									:value="form.CIDADE"
 									filled
 									readonly
-									label="Cidade"
+									label="CIDADE"
 								/>
 							</v-col>
 							<v-col class="py-0">
@@ -75,7 +75,7 @@
 									:value="form.ESTADO"
 									filled
 									readonly
-									label="Estado"
+									label="ESTADO"
 								/>
 							</v-col>
 						</v-row>
@@ -86,7 +86,7 @@
 									:value="form.TELEFONE_CELULAR"
 									filled
 									readonly
-									label="Telefone celular"
+									label="TELEFONE CELULAR"
 								/>
 							</v-col>
 							<v-col class="py-0">
@@ -94,7 +94,7 @@
 									:value="form.TELEFONE_FIXO"
 									filled
 									readonly
-									label="Telefone fixo"
+									label="TELEFONE FIXO"
 								/>
 							</v-col>
 						</v-row>
@@ -103,7 +103,7 @@
 							:value="form.RESPONSAVEL_COMERCIAL"
 							filled
 							readonly
-							label="Responsável comercial"
+							label="RESPONSÁVEL COMERCIAL"
 						/>
 
 						<v-select
@@ -113,7 +113,7 @@
 							small-chips
 							multiple
 							readonly
-							label="Marcas representadas"
+							label="MARCAS REPRESENTADAS"
 							class="select-marcas-representadas"
 						/>
 
@@ -121,7 +121,7 @@
 							:value="form.REGIAO_ATUACAO"
 							filled
 							readonly
-							label="Região de atuação"
+							label="REGIÃO DE ATUAÇÃO"
 						/>
 
 						<v-select
@@ -130,13 +130,13 @@
 							item-value="ID_STATUS_RCA"
 							item-text="NOME"
 							outlined
-							label="Status"
+							label="STATUS"
 						/>
 
 						<v-textarea
 							v-model="form.OBSERVACAO"
 							outlined
-							label="Observação"
+							label="OBSERVAÇÃO"
 							placeholder="digite uma observação"
 							rows="3"
 							maxlength="500"
@@ -210,6 +210,7 @@
 					ID_STATUS_RCA: null,
 					OBSERVACAO: null
 				},
+
 				statusList: []
 			};
 		},
@@ -263,9 +264,7 @@
 					const response = await api.getStatusRCA();
 
 					this.statusList = response.data;
-				} catch (error) {
-					console.log(error);
-				}
+				} catch (error) {}
 			},
 
 			async atualizarRCA() {

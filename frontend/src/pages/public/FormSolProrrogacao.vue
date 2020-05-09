@@ -21,6 +21,15 @@
 							:rules="[$rules.required, $rules.cnpj]"
 							maxlength="100"
 						/>
+
+						<v-text-field
+							v-model="form.RAZAO_SOCIAL"
+							outlined
+							label="Razão Social"
+							:rules="[$rules.required]"
+							maxlength="100"
+						/>
+
 						<v-text-field
 							v-model="form.NOTA_FISCAL"
 							outlined
@@ -28,6 +37,7 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
+
 						<v-text-field
 							v-model="form.DATA_VENCIMENTO_ORIGINAL"
 							v-mask="'##/##/####'"
@@ -36,6 +46,7 @@
 							:rules="[$rules.required, $rules.brazilDate, $rules.brazilDateFuture(undefined, 'O dia de vencimento deve ser posterior ao dia atual')]"
 							maxlength="10"
 						/>
+
 						<v-select
 							v-model="form.ID_MOTIVO_SOL_PRORROGACAO"
 							outlined
@@ -46,6 +57,7 @@
 							item-text="NOME"
 							:rules="[$rules.required]"
 						/>
+
 						<v-text-field
 							v-model="form.CONTATO"
 							outlined
@@ -53,6 +65,7 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
+
 						<v-text-field
 							v-model="form.TELEFONE"
 							v-mask="['(##) ####-####', '(##) #####-####']"
@@ -61,6 +74,7 @@
 							:rules="[$rules.required]"
 							maxlength="100"
 						/>
+
 						<v-text-field
 							v-model="form.EMAIL"
 							outlined
@@ -69,6 +83,7 @@
 							:rules="[$rules.required, $rules.email]"
 							maxlength="100"
 						/>
+
 						<v-textarea
 							v-model="form.JUSTIFICATIVA"
 							outlined
@@ -102,6 +117,7 @@
 			return {
 				form: {
 					CNPJ: null,
+					RAZAO_SOCIAL: null,
 					NOTA_FISCAL: null,
 					ID_MOTIVO_SOL_PRORROGACAO: null,
 					CONTATO: null,
@@ -109,6 +125,7 @@
 					EMAIL: null,
 					JUSTIFICATIVA: null
 				},
+
 				motivosProrrogacao: []
 			};
 		},
@@ -118,9 +135,7 @@
 				const response = await api.getMotivosProrrogacao();
 
 				this.motivosProrrogacao = response.data;
-			} catch (error) {
-				// console.log(error);
-			}
+			} catch (error) {}
 		},
 
 		methods: {
@@ -134,7 +149,6 @@
 						this.$root.$emit('message', { text: 'Sua solicitação foi enviada com sucesso!' });
 					}
 				} catch (error) {
-					// console.log(error);
 					this.$root.$emit('message', { text: 'Erro ao salvar a solicitação.', color: 'error' });
 				}
 			}
