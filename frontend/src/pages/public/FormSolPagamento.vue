@@ -189,7 +189,7 @@
 
 						this.$refs.form.reset();
 
-						this.$root.$emit('message', { text: 'Sua solicitação foi enviada com sucesso!' });
+						this.$root.$emit('message', { text: 'Sua solicitação foi enviada com sucesso!', color: 'success' });
 					}
 				} catch (error) {
 					this.$root.$emit('message', { text: 'Erro ao salvar a solicitação.', color: 'error' });

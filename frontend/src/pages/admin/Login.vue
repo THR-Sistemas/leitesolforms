@@ -63,6 +63,7 @@
 						const response = await api.login(this.form);
 
 						localStorage.setItem('USER', JSON.stringify(response.data));
+
 						this.$root.user = response.data;
 
 						this.$router.push('/');

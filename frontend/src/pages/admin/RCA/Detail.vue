@@ -271,7 +271,7 @@
 				try {
 					await api.updateRCA(this.form.ID_RCA, this.form);
 
-					this.$root.$emit('message', { text: 'Dados atualizados com sucesso!' });
+					this.$root.$emit('message', { text: 'Dados atualizados com sucesso!', color: 'success' });
 				} catch (error) {
 					this.$root.$emit('message', { text: 'Erro ao salvar os dados.', color: 'error' });
 				}

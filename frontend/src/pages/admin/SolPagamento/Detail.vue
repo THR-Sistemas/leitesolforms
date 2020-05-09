@@ -278,7 +278,7 @@
 				try {
 					await api.updateSolPagamento(this.form.ID_SOL_PAGAMENTO, this.form);
 
-					this.$root.$emit('message', { text: 'Solicitação atualizada com sucesso!' });
+					this.$root.$emit('message', { text: 'Solicitação atualizada com sucesso!', color: 'success' });
 				} catch (error) {
 					this.$root.$emit('message', { text: 'Erro ao salvar a solicitação.', color: 'error' });
 				}

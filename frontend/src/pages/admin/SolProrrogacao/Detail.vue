@@ -216,7 +216,7 @@
 				try {
 					await api.updateSolProrrogacao(this.form.ID_SOL_PRORROGACAO, this.form);
 
-					this.$root.$emit('message', { text: 'Solicitação atualizada com sucesso!' });
+					this.$root.$emit('message', { text: 'Solicitação atualizada com sucesso!', color: 'success' });
 				} catch (error) {
 					this.$root.$emit('message', { text: 'Erro ao atualizar a solicitação.', color: 'error' });
 				}
