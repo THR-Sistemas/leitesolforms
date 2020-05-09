@@ -122,7 +122,7 @@
 								large
 								outlined
 								color="primary"
-								:href="`${$root.config.NFD_UPLOAD_PATH}/${form.FILE_NFD}`"
+								:href="fileDownloadLink"
 							>
 								<v-icon left>
 									mdi-file-download-outline
@@ -173,6 +173,20 @@
 				},
 				statusList: []
 			};
+		},
+
+		computed: {
+			fileDownloadLink() {
+				const folder = this.$root.config.NFD_UPLOAD_FOLDER;
+				const filename = this.form.FILE_NFD;
+				const userData = localStorage.getItem('USER') && JSON.parse(localStorage.getItem('USER'));
+
+				if (folder && filename && userData) {
+					return `${this.$root.config.API_URL}/admin/files?folder=${folder}&filename=${filename}&token=${userData.TOKEN}`;
+				}
+
+				return null;
+			}
 		},
 
 		created() {

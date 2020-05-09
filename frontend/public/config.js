@@ -6,12 +6,15 @@ window.Config = {
 	// url para acessar a api
 	API_URL: 'http://localhost:3000/api',
 
-	// caminho dos arquivos da página TableSolPagamento.vue
-	NFD_UPLOAD_PATH: 'http://localhost:3000/uploads/NFD',
+	// caminho dos arquivos da página admin/SolPagamento/Detail.vue
+	// caminho completo no servidor: public/uploads/NFD
+	NFD_UPLOAD_FOLDER: 'NFD',
 
-	// caminho dos arquivos da página TableSolProtesto.vue
-	AVISO_CARTORIO_UPLOAD_PATH: 'http://localhost:3000/uploads/AVISO_CARTORIO',
+	// caminho dos arquivos da página admin/SolProtesto/Detail.vue
+	// caminho completo no servidor: public/uploads/AVISO_CARTORIO
+	AVISO_CARTORIO_UPLOAD_FOLDER: 'AVISO_CARTORIO',
 
-	// caminho dos arquivos da página TableRCA.vue
-	CURRICULUM_APRESENTACAO_UPLOAD_PATH: 'http://localhost:3000/uploads/CURRICULUM_APRESENTACAO'
+	// caminho dos arquivos da página admin/RCA/Detail.vue
+	// caminho completo no servidor: public/uploads/CURRICULUM_APRESENTACAO
+	CURRICULUM_APRESENTACAO_UPLOAD_FOLDER: 'CURRICULUM_APRESENTACAO'
 };

@@ -121,7 +121,7 @@
 								large
 								outlined
 								color="primary"
-								:href="`${$root.config.AVISO_CARTORIO_UPLOAD_PATH}/${form.FILE_AVISO_CARTORIO}`"
+								:href="fileDownloadLink"
 							>
 								<v-icon left>
 									mdi-file-download-outline
@@ -172,6 +172,20 @@
 				},
 				statusList: []
 			};
+		},
+
+		computed: {
+			fileDownloadLink() {
+				const folder = this.$root.config.AVISO_CARTORIO_UPLOAD_FOLDER;
+				const filename = this.form.FILE_AVISO_CARTORIO;
+				const userData = localStorage.getItem('USER') && JSON.parse(localStorage.getItem('USER'));
+
+				if (folder && filename && userData) {
+					return `${this.$root.config.API_URL}/admin/files?folder=${folder}&filename=${filename}&token=${userData.TOKEN}`;
+				}
+
+				return null;
+			}
 		},
 
 		created() {

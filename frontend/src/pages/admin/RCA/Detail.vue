@@ -75,18 +75,18 @@
 						<v-row>
 							<v-col class="pb-0">
 								<v-text-field
-									:value="form.TELEFONE_FIXO"
-									filled
-									readonly
-									label="Telefone fixo"
-								/>
-							</v-col>
-							<v-col class="pb-0">
-								<v-text-field
 									:value="form.TELEFONE_CELULAR"
 									filled
 									readonly
 									label="Telefone celular"
+								/>
+							</v-col>
+							<v-col class="pb-0">
+								<v-text-field
+									:value="form.TELEFONE_FIXO"
+									filled
+									readonly
+									label="Telefone fixo"
 								/>
 							</v-col>
 						</v-row>
@@ -134,7 +134,7 @@
 								large
 								outlined
 								color="primary"
-								:href="`${$root.config.CURRICULUM_APRESENTACAO_UPLOAD_PATH}/${form.FILE_CURRICULUM_APRESENTACAO}`"
+								:href="fileDownloadLink"
 							>
 								<v-icon left>
 									mdi-file-download-outline
@@ -197,6 +197,18 @@
 				}
 
 				return [];
+			},
+
+			fileDownloadLink() {
+				const folder = this.$root.config.CURRICULUM_APRESENTACAO_UPLOAD_FOLDER;
+				const filename = this.form.FILE_CURRICULUM_APRESENTACAO;
+				const userData = localStorage.getItem('USER') && JSON.parse(localStorage.getItem('USER'));
+
+				if (folder && filename && userData) {
+					return `${this.$root.config.API_URL}/admin/files?folder=${folder}&filename=${filename}&token=${userData.TOKEN}`;
+				}
+
+				return null;
 			}
 		},
 
