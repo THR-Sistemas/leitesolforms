@@ -76,10 +76,10 @@
 					<td>
 						<v-btn
 							color="primary"
-							text
+							icon
 							:to="`/painel-solpagamento/${item.ID_SOL_PAGAMENTO}`"
 						>
-							Ver Detalhes
+							<v-icon>mdi-magnify</v-icon>
 						</v-btn>
 					</td>
 				</tr>

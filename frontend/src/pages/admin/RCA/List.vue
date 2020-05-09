@@ -76,10 +76,10 @@
 					<td>
 						<v-btn
 							color="primary"
-							text
+							icon
 							:to="`/painel-rca/${item.ID_RCA}`"
 						>
-							Ver Detalhes
+							<v-icon>mdi-magnify</v-icon>
 						</v-btn>
 					</td>
 				</tr>

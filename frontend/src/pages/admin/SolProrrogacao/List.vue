@@ -77,10 +77,10 @@
 					<td>
 						<v-btn
 							color="primary"
-							text
+							icon
 							:to="`/painel-solprorrogacao/${item.ID_SOL_PRORROGACAO}`"
 						>
-							Ver Detalhes
+							<v-icon>mdi-magnify</v-icon>
 						</v-btn>
 					</td>
 				</tr>
