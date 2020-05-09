@@ -60,10 +60,10 @@
 				<tr>
 					<td>{{ item.ID_SOL_PROTESTO }}</td>
 					<td>{{ item.CNPJ }}</td>
+					<td>{{ item.RAZAO_SOCIAL }}</td>
 					<td>{{ item.CONTATO }}</td>
 					<td>{{ item.TELEFONE }}</td>
 					<td>{{ item.EMAIL }}</td>
-					<td>{{ new Date(item.CREATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' }) }}</td>
 					<td>{{ new Date(item.UPDATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' }) }}</td>
 					<td>
 						<v-chip
@@ -104,11 +104,11 @@
 					headers: [
 						{ value: 'ID_SOL_PROTESTO', text: 'ID', width: 1 },
 						{ value: 'CNPJ', text: 'CNPJ', width: 1 },
+						{ value: 'RAZAO_SOCIAL', text: 'RAZÃO SOCIAL', width: 1 },
 						{ value: 'CONTATO', text: 'CONTATO' },
 						{ value: 'TELEFONE', text: 'TELEFONE' },
 						{ value: 'EMAIL', text: 'E-MAIL' },
-						{ value: 'CREATED_AT', text: 'CRIADA EM', width: 1 },
-						{ value: 'UPDATED_AT', text: 'ATUALIZADA EM', width: 1 },
+						{ value: 'UPDATED_AT', text: 'CRIADA/ATUALIZADA EM', width: 1 },
 						{ value: 'NOME_STATUS_SOLICITACAO', text: 'STATUS', width: 1 },
 						{ value: '', text: '', width: 1 }
 					],

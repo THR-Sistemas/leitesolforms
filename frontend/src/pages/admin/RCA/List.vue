@@ -106,7 +106,7 @@
 						{ value: 'REPONSAVEL_COMERCIAL', text: 'RESPONSÁVEL COMERCIAL' },
 						{ value: 'ESTADO', text: 'ESTADO' },
 						{ value: 'TELEFONE_CELULAR', text: 'TELEFONE CELULAR' },
-						{ value: 'CREATED_AT', text: 'CRIADO EM', width: 1 },
+						{ value: 'UPDATED_AT', text: 'CRIADO/ATUALIZADO EM', width: 1 },
 						{ value: 'NOME_STATUS_RCA', text: 'STATUS', width: 1 },
 						{ value: '', text: '', width: 1 }
 					],
