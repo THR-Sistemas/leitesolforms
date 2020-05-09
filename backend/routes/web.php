@@ -114,6 +114,19 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
             return $data;
         });
 
+        // file download
+        $router->get('/files', function (Request $request) {
+            $folder = $request->get('folder');
+            $filename = $request->get('filename');
+            $filepath = 'uploads' . DIRECTORY_SEPARATOR . $folder . DIRECTORY_SEPARATOR . $filename;
+            $headers = [
+                'Content-Type' => 'application/octet-stream',
+                'Content-Disposition' => 'attachment; filename='. $filename,
+            ];
+
+            return response()->download($filepath, $filename, $headers);
+        });
+
         // rotas de solicitação de prorrogação
         $router->group(['prefix' => 'solprorrogacao'], function ($router) {
             // all

@@ -10,7 +10,12 @@ use Illuminate\Support\Facades\DB;
 
 class JWTMiddleware {
     public function handle($request, Closure $next, $guard = null) {
+        $queryToken = $request->get('token');
         $token = str_replace('Bearer ', '', $request->header('authorization'));
+
+        if($queryToken) {
+            $token = $queryToken;
+        }
 
         if(!$token) {
             return response()->json(['error' => 'Token não informado.'], 401);
