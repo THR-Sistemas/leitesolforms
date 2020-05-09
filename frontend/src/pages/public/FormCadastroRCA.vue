@@ -47,18 +47,18 @@
 							maxlength="100"
 						/>
 						<v-text-field
-							v-model="form.TELEFONE_FIXO"
-							v-mask="['(##) ####-####', '(##) #####-####']"
-							outlined
-							label="Telefone Fixo"
-							maxlength="15"
-						/>
-						<v-text-field
 							v-model="form.TELEFONE_CELULAR"
 							v-mask="['(##) ####-####', '(##) #####-####']"
 							outlined
 							label="Telefone Celular"
 							:rules="[$rules.required]"
+							maxlength="15"
+						/>
+						<v-text-field
+							v-model="form.TELEFONE_FIXO"
+							v-mask="['(##) ####-####', '(##) #####-####']"
+							outlined
+							label="Telefone Fixo"
 							maxlength="15"
 						/>
 						<v-text-field

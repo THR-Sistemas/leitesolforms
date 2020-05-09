@@ -61,7 +61,7 @@
 					<td>{{ item.ID_RCA }}</td>
 					<td>{{ item.EMPRESA }}</td>
 					<td>{{ item.RESPONSAVEL_COMERCIAL }}</td>
-					<td>{{ item.TELEFONE_FIXO }}</td>
+					<td>{{ item.ESTADO }}</td>
 					<td>{{ item.TELEFONE_CELULAR }}</td>
 					<td>{{ new Date(item.CREATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' }) }}</td>
 					<td>
@@ -104,7 +104,7 @@
 						{ value: 'ID_RCA', text: 'ID', width: 1 },
 						{ value: 'EMPRESA', text: 'EMPRESA' },
 						{ value: 'REPONSAVEL_COMERCIAL', text: 'RESPONSÁVEL COMERCIAL' },
-						{ value: 'TELEFONE_FIXO', text: 'TELEFONE FIXO' },
+						{ value: 'ESTADO', text: 'ESTADO' },
 						{ value: 'TELEFONE_CELULAR', text: 'TELEFONE CELULAR' },
 						{ value: 'CREATED_AT', text: 'CRIADO EM', width: 1 },
 						{ value: 'NOME_STATUS_RCA', text: 'STATUS', width: 1 },
