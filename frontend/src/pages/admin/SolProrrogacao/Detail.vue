@@ -1,8 +1,11 @@
 <template>
-	<v-row>
+	<v-row class="wrapper">
 		<v-col
-			cols="6"
-			offset="3"
+			sm="12"
+			md="8"
+			lg="6"
+			offset-md="2"
+			offset-lg="3"
 		>
 			<v-card>
 				<v-card-title class="primary--text">
@@ -14,7 +17,7 @@
 						@submit.prevent="enviarSolicitacao"
 					>
 						<v-row>
-							<v-col class="pb-0">
+							<v-col class="py-0">
 								<v-text-field
 									:value="form.ID_SOL_PRORROGACAO"
 									filled
@@ -22,7 +25,7 @@
 									label="ID"
 								/>
 							</v-col>
-							<v-col class="pb-0">
+							<v-col class="py-0">
 								<v-text-field
 									:value="new Date(form.CREATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
 									filled
@@ -30,7 +33,7 @@
 									label="Criada em"
 								/>
 							</v-col>
-							<v-col class="pb-0">
+							<v-col class="py-0">
 								<v-text-field
 									:value="new Date(form.UPDATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
 									filled
@@ -39,48 +42,64 @@
 								/>
 							</v-col>
 						</v-row>
-						<v-text-field
-							:value="form.CNPJ"
-							filled
-							readonly
-							label="CNPJ"
-						/>
-						<v-text-field
-							:value="form.NOTA_FISCAL"
-							filled
-							readonly
-							label="Nota fiscal"
-						/>
+
+						<v-row>
+							<v-col
+								cols="4"
+								class="py-0"
+							>
+								<v-text-field
+									:value="form.NOTA_FISCAL"
+									filled
+									readonly
+									label="Nota fiscal"
+								/>
+							</v-col>
+							<v-col class="py-0">
+								<v-text-field
+									:value="form.CNPJ"
+									filled
+									readonly
+									label="CNPJ"
+								/>
+							</v-col>
+						</v-row>
+
 						<v-text-field
 							:value="form.CONTATO"
 							filled
 							readonly
 							label="Contato"
 						/>
+
 						<v-text-field
 							:value="form.TELEFONE"
 							filled
 							readonly
 							label="Telefone"
 						/>
+
 						<v-text-field
 							:value="form.EMAIL"
 							filled
 							readonly
 							label="E-mail"
 						/>
+
 						<v-text-field
 							:value="form.NOME_MOTIVO_SOL_PRORROGACAO"
 							filled
 							readonly
 							label="Motivo"
 						/>
+
 						<v-text-field
 							:value="form.JUSTIFICATIVA"
 							filled
 							readonly
 							label="Justificativa"
 						/>
+
 						<v-select
 							v-model="form.ID_STATUS_SOLICITACAO"
 							:items="statusList"
@@ -89,15 +108,30 @@
 							label="Status"
 							outlined
 						/>
+
 						<v-textarea
 							v-model="form.OBSERVACAO"
 							outlined
 							label="Observação"
 							placeholder="digite uma observação para o atendimento"
+							rows="3"
 							maxlength="500"
 							counter
 						/>
-						<v-layout justify-center>
+
+						<v-layout justify-space-between>
+							<v-btn
+								large
+								text
+								color="primary"
+								@click="() => printDocument()"
+							>
+								<v-icon left>
+									mdi-printer
+								</v-icon>
+								Imprimir
+							</v-btn>
+
 							<v-btn
 								large
 								color="primary"
@@ -174,6 +208,10 @@
 				} catch (error) {
 					this.$root.$emit('message', { text: 'Erro ao atualizar a solicitação.', color: 'error' });
 				}
+			},
+
+			printDocument() {
+				window.print();
 			}
 		}
 	};

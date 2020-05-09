@@ -5,6 +5,7 @@ import VueTheMask from 'vue-the-mask';
 import vuetify from './plugins/vuetify';
 import router from './router';
 import validation from './helpers/validation';
+import './assets/css/print.css';
 
 Vue.use(VueTheMask);
 

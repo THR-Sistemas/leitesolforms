@@ -1,8 +1,11 @@
 <template>
-	<v-row>
+	<v-row class="wrapper">
 		<v-col
-			cols="6"
-			offset="3"
+			sm="12"
+			md="8"
+			lg="6"
+			offset-md="2"
+			offset-lg="3"
 		>
 			<v-card>
 				<v-card-title class="primary--text">
@@ -14,7 +17,7 @@
 						@submit.prevent="enviarSolicitacao"
 					>
 						<v-row>
-							<v-col class="pb-0">
+							<v-col class="py-0">
 								<v-text-field
 									:value="form.ID_RCA"
 									filled
@@ -22,7 +25,7 @@
 									label="ID"
 								/>
 							</v-col>
-							<v-col class="pb-0">
+							<v-col class="py-0">
 								<v-text-field
 									:value="new Date(form.CREATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
 									filled
@@ -30,7 +33,7 @@
 									label="Criado em"
 								/>
 							</v-col>
-							<v-col class="pb-0">
+							<v-col class="py-0">
 								<v-text-field
 									:value="new Date(form.UPDATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
 									filled
@@ -39,22 +42,25 @@
 								/>
 							</v-col>
 						</v-row>
+
 						<v-text-field
 							:value="form.EMPRESA"
 							filled
 							readonly
 							label="Empresa"
 						/>
+
 						<v-text-field
 							:value="form.ENDERECO"
 							filled
 							readonly
 							label="Endereço"
 						/>
+
 						<v-row>
 							<v-col
 								cols="10"
-								class="pb-0"
+								class="py-0"
 							>
 								<v-text-field
 									:value="form.CIDADE"
@@ -63,7 +69,7 @@
 									label="Cidade"
 								/>
 							</v-col>
-							<v-col class="pb-0">
+							<v-col class="py-0">
 								<v-text-field
 									:value="form.ESTADO"
 									filled
@@ -72,8 +78,9 @@
 								/>
 							</v-col>
 						</v-row>
+
 						<v-row>
-							<v-col class="pb-0">
+							<v-col class="py-0">
 								<v-text-field
 									:value="form.TELEFONE_CELULAR"
 									filled
@@ -81,7 +88,7 @@
 									label="Telefone celular"
 								/>
 							</v-col>
-							<v-col class="pb-0">
+							<v-col class="py-0">
 								<v-text-field
 									:value="form.TELEFONE_FIXO"
 									filled
@@ -90,12 +97,14 @@
 								/>
 							</v-col>
 						</v-row>
+
 						<v-text-field
 							:value="form.RESPONSAVEL_COMERCIAL"
 							filled
 							readonly
 							label="Responsável comercial"
 						/>
+
 						<v-select
 							v-model="listMarcasRepresentadas"
 							:items="listMarcasRepresentadas"
@@ -106,12 +115,14 @@
 							label="Marcas representadas"
 							class="select-marcas-representadas"
 						/>
+
 						<v-text-field
 							:value="form.REGIAO_ATUACAO"
 							filled
 							readonly
 							label="Região de atuação"
 						/>
+
 						<v-select
 							v-model="form.ID_STATUS_RCA"
 							:items="statusList"
@@ -120,27 +131,43 @@
 							outlined
 							label="Status"
 						/>
+
 						<v-textarea
 							v-model="form.OBSERVACAO"
 							outlined
 							label="Observação"
 							placeholder="digite uma observação"
+							rows="3"
 							maxlength="500"
 							counter
 						/>
 
 						<v-layout justify-space-between>
-							<v-btn
-								large
-								outlined
-								color="primary"
-								:href="fileDownloadLink"
-							>
-								<v-icon left>
-									mdi-file-download-outline
-								</v-icon>
-								Baixar anexo
-							</v-btn>
+							<div>
+								<v-btn
+									large
+									text
+									color="primary"
+									@click="() => printDocument()"
+								>
+									<v-icon left>
+										mdi-printer
+									</v-icon>
+									Imprimir
+								</v-btn>
+
+								<v-btn
+									large
+									text
+									color="primary"
+									:href="fileDownloadLink"
+								>
+									<v-icon left>
+										mdi-file-download-outline
+									</v-icon>
+									Baixar anexo
+								</v-btn>
+							</div>
 
 							<v-btn
 								large
@@ -246,6 +273,10 @@
 				} catch (error) {
 					this.$root.$emit('message', { text: 'Erro ao salvar os dados.', color: 'error' });
 				}
+			},
+
+			printDocument() {
+				window.print();
 			}
 		}
 	};

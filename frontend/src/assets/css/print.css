@@ -1,0 +1,51 @@
+@media print {
+    main, .container {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    header,
+    .wrapper .v-btn,
+    .wrapper .v-select__slot .v-input__append-inner,
+    .wrapper .v-textarea .v-text-field__details {
+        display: none !important;
+    }
+
+    .wrapper .v-text-field--outlined .v-input__control .v-input__slot {
+        border-bottom: solid thin rgba(0, 0, 0, 0.42) !important;
+        border-radius: 0 !important;
+    }
+
+    .wrapper .v-input {
+        page-break-inside: avoid !important;
+    }
+
+    .wrapper > .col {
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .wrapper .v-card,
+    .wrapper fieldset {
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .wrapper ::-webkit-input-placeholder,
+    .wrapper :-moz-placeholder,
+    .wrapper ::-moz-placeholder,
+    .wrapper :-ms-input-placeholder,
+    .wrapper ::placeholder {
+        color: transparent !important;
+        text-shadow: none !important;
+    }
+
+    .wrapper textarea {
+        resize: none !important;
+    }
+}
