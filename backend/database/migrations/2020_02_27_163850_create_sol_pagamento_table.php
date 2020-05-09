@@ -22,6 +22,7 @@ class CreateSolPagamentoTable extends Migration
             $table->string('TELEFONE', 15);
             $table->string('EMAIL', 100);
             $table->string('CNPJ', 18);
+            $table->string('RAZAO_SOCIAL', 100);
             $table->string('BANCO', 100);
             $table->string('AGENCIA', 100);
             $table->string('CONTA_CORRENTE', 100);

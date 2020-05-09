@@ -13,11 +13,11 @@ class JWTMiddleware {
         $queryToken = $request->get('token');
         $token = str_replace('Bearer ', '', $request->header('authorization'));
 
-        if($queryToken) {
+        if ($queryToken) {
             $token = $queryToken;
         }
 
-        if(!$token) {
+        if (!$token) {
             return response()->json(['error' => 'Token não informado.'], 401);
         }
 

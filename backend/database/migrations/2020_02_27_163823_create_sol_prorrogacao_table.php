@@ -16,6 +16,7 @@ class CreateSolProrrogacaoTable extends Migration
         Schema::create('SOL_PRORROGACAO', function (Blueprint $table) {
             $table->increments('ID_SOL_PRORROGACAO');
             $table->string('CNPJ', 18);
+            $table->string('RAZAO_SOCIAL', 100);
             $table->string('NOTA_FISCAL', 100);
             $table->string('DATA_VENCIMENTO_ORIGINAL', 10);
             $table->string('CONTATO', 100);
