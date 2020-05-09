@@ -105,3 +105,4 @@ dist
 
 backend/public/uploads
 backend/database/database.sqlite
+!frontend/dist

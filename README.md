@@ -15,6 +15,5 @@
 
 ## Frontend
 
-- Copie o arquivo `.htaccess` para a pasta `dist`;
 - Copie a pasta `dist` para o servidor;
 - Altere o valor da propriedade `API_URL` no arquivo `config.js` para o endereço do backend;
