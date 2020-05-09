@@ -1,6 +1,7 @@
 <template>
 	<v-row class="wrapper">
 		<v-col
+			v-show="form.ID_SOL_PRORROGACAO"
 			sm="12"
 			md="8"
 			lg="6"
@@ -186,7 +187,9 @@
 
 					this.form = response.data;
 				} catch (error) {
-					console.log(error);
+					if (error.status === 404) {
+						this.$router.push('/painel-solprorrogacao');
+					}
 				}
 			},
 
