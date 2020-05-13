@@ -115,13 +115,14 @@ export default {
 	saveSolPagamento(data) {
 		const fd = new FormData();
 
+		fd.append('CNPJ', data.CNPJ);
+		fd.append('RAZAO_SOCIAL', data.RAZAO_SOCIAL);
 		fd.append('NOTA_FISCAL', data.NOTA_FISCAL);
 		fd.append('DATA_EMISSAO', data.DATA_EMISSAO);
 		fd.append('VALOR', data.VALOR);
 		fd.append('CONTATO', data.CONTATO);
 		fd.append('TELEFONE', data.TELEFONE);
 		fd.append('EMAIL', data.EMAIL);
-		fd.append('CNPJ', data.CNPJ);
 		fd.append('BANCO', data.BANCO);
 		fd.append('AGENCIA', data.AGENCIA);
 		fd.append('CONTA_CORRENTE', data.CONTA_CORRENTE);
