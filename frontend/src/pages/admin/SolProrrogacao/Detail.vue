@@ -4,9 +4,7 @@
 			v-show="form.ID_SOL_PRORROGACAO"
 			sm="12"
 			md="8"
-			lg="6"
 			offset-md="2"
-			offset-lg="3"
 		>
 			<v-card>
 				<v-card-title class="primary--text">
@@ -68,12 +66,30 @@
 							</v-col>
 						</v-row>
 
-						<v-text-field
-							:value="form.NOTA_FISCAL"
-							filled
-							readonly
-							label="NOTA FISCAL"
-						/>
+						<v-row>
+							<v-col
+								cols="4"
+								class="py-0"
+							>
+								<v-text-field
+									:value="form.NOTA_FISCAL"
+									filled
+									readonly
+									label="NOTA FISCAL"
+								/>
+							</v-col>
+							<v-col
+								cols="8"
+								class="py-0"
+							>
+								<v-text-field
+									:value="form.NOTA_FISCAL_SERIE"
+									filled
+									readonly
+									label="NOTA FISCAL - SÉRIE"
+								/>
+							</v-col>
+						</v-row>
 
 						<v-text-field
 							:value="form.CONTATO"
@@ -82,19 +98,27 @@
 							label="CONTATO"
 						/>
 
-						<v-text-field
-							:value="form.TELEFONE"
-							filled
-							readonly
-							label="TELEFONE"
-						/>
-
-						<v-text-field
-							:value="form.EMAIL"
-							filled
-							readonly
-							label="E-MAIL"
-						/>
+						<v-row>
+							<v-col
+								cols="4"
+								class="py-0"
+							>
+								<v-text-field
+									:value="form.TELEFONE"
+									filled
+									readonly
+									label="TELEFONE"
+								/>
+							</v-col>
+							<v-col class="py-0">
+								<v-text-field
+									:value="form.EMAIL"
+									filled
+									readonly
+									label="E-MAIL"
+								/>
+							</v-col>
+						</v-row>
 
 						<v-text-field
 							:value="form.NOME_MOTIVO_SOL_PRORROGACAO"
@@ -173,6 +197,7 @@
 					CNPJ: null,
 					RAZAO_SOCIAL: null,
 					NOTA_FISCAL: null,
+					NOTA_FISCAL_SERIE: null,
 					CONTATO: null,
 					TELEFONE: null,
 					EMAIL: null,

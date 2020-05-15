@@ -1,8 +1,9 @@
 <template>
 	<v-row>
 		<v-col
-			md="6"
-			offset-md="3"
+			sm="12"
+			md="8"
+			offset-md="2"
 		>
 			<v-card>
 				<v-card-title class="primary--text">
@@ -50,22 +51,35 @@
 							maxlength="100"
 						/>
 
-						<v-text-field
-							v-model="form.TELEFONE_CELULAR"
-							v-mask="['(##) ####-####', '(##) #####-####']"
-							outlined
-							label="Telefone Celular"
-							:rules="[$rules.required]"
-							maxlength="15"
-						/>
-
-						<v-text-field
-							v-model="form.TELEFONE_FIXO"
-							v-mask="['(##) ####-####', '(##) #####-####']"
-							outlined
-							label="Telefone Fixo"
-							maxlength="15"
-						/>
+						<v-row>
+							<v-col
+								class="py-0"
+								cols="12"
+								sm="6"
+							>
+								<v-text-field
+									v-model="form.TELEFONE_CELULAR"
+									v-mask="['(##) ####-####', '(##) #####-####']"
+									outlined
+									label="Telefone Celular"
+									:rules="[$rules.required]"
+									maxlength="15"
+								/>
+							</v-col>
+							<v-col
+								class="py-0"
+								cols="12"
+								sm="6"
+							>
+								<v-text-field
+									v-model="form.TELEFONE_FIXO"
+									v-mask="['(##) ####-####', '(##) #####-####']"
+									outlined
+									label="Telefone Fixo"
+									maxlength="15"
+								/>
+							</v-col>
+						</v-row>
 
 						<v-text-field
 							v-model="form.RESPONSAVEL_COMERCIAL"

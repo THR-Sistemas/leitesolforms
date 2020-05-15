@@ -4,9 +4,7 @@
 			v-show="form.ID_RCA"
 			sm="12"
 			md="8"
-			lg="6"
 			offset-md="2"
-			offset-lg="3"
 		>
 			<v-card>
 				<v-card-title class="primary--text">

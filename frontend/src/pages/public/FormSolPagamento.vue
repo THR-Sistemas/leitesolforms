@@ -1,8 +1,9 @@
 <template>
 	<v-row>
 		<v-col
-			md="6"
-			offset-md="3"
+			sm="12"
+			md="8"
+			offset-md="2"
 		>
 			<v-card>
 				<v-card-title class="primary--text">
@@ -30,33 +31,66 @@
 							maxlength="100"
 						/>
 
-						<v-text-field
-							v-model="form.NOTA_FISCAL"
-							outlined
-							label="Nota Fiscal"
-							:rules="[$rules.required]"
-							maxlength="100"
-						/>
+						<v-row>
+							<v-col
+								class="py-0"
+								cols="12"
+								sm="6"
+							>
+								<v-text-field
+									v-model="form.NOTA_FISCAL"
+									outlined
+									label="Nota Fiscal"
+									:rules="[$rules.required]"
+									maxlength="10"
+								/>
+							</v-col>
+							<v-col
+								class="py-0"
+								cols="12"
+								sm="6"
+							>
+								<v-text-field
+									v-model="form.NOTA_FISCAL_SERIE"
+									outlined
+									label="Nota Fiscal - Série"
+									maxlength="10"
+								/>
+							</v-col>
+						</v-row>
 
-						<v-text-field
-							v-model="form.DATA_EMISSAO"
-							v-mask="'##/##/####'"
-							outlined
-							label="Data de Emissão"
-							:rules="[$rules.required, $rules.brazilDate, $rules.brazilDatePast()]"
-							maxlength="10"
-						/>
-
-						<v-text-field
-							v-model="form.VALOR"
-							v-money="money"
-							outlined
-							label="Valor"
-							prefix="R$"
-							:rules="[$rules.required, validateMoney]"
-							validate-on-blur
-							maxlength="100"
-						/>
+						<v-row>
+							<v-col
+								class="py-0"
+								cols="12"
+								sm="6"
+							>
+								<v-text-field
+									v-model="form.DATA_EMISSAO"
+									v-mask="'##/##/####'"
+									outlined
+									label="Data de Emissão"
+									:rules="[$rules.required, $rules.brazilDate, $rules.brazilDatePast()]"
+									maxlength="10"
+								/>
+							</v-col>
+							<v-col
+								class="py-0"
+								cols="12"
+								sm="6"
+							>
+								<v-text-field
+									v-model="form.VALOR"
+									v-money="money"
+									outlined
+									label="Valor"
+									prefix="R$"
+									:rules="[$rules.required, validateMoney]"
+									validate-on-blur
+									maxlength="100"
+								/>
+							</v-col>
+						</v-row>
 
 						<v-text-field
 							v-model="form.CONTATO"
@@ -92,21 +126,34 @@
 							:items="bancosList"
 						/>
 
-						<v-text-field
-							v-model="form.AGENCIA"
-							outlined
-							label="Agência"
-							:rules="[$rules.required]"
-							maxlength="100"
-						/>
-
-						<v-text-field
-							v-model="form.CONTA_CORRENTE"
-							outlined
-							label="Conta Corrente da Empresa"
-							:rules="[$rules.required]"
-							maxlength="100"
-						/>
+						<v-row>
+							<v-col
+								class="py-0"
+								cols="12"
+								sm="6"
+							>
+								<v-text-field
+									v-model="form.AGENCIA"
+									outlined
+									label="Agência"
+									:rules="[$rules.required]"
+									maxlength="100"
+								/>
+							</v-col>
+							<v-col
+								class="py-0"
+								cols="12"
+								sm="6"
+							>
+								<v-text-field
+									v-model="form.CONTA_CORRENTE"
+									outlined
+									label="Conta Corrente da Empresa"
+									:rules="[$rules.required]"
+									maxlength="100"
+								/>
+							</v-col>
+						</v-row>
 
 						<v-file-input
 							v-model="form.FILE_NFD"
@@ -146,6 +193,7 @@
 					CNPJ: null,
 					RAZAO_SOCIAL: null,
 					NOTA_FISCAL: null,
+					NOTA_FISCAL_SERIE: null,
 					DATA_EMISSAO: null,
 					VALOR: null,
 					CONTATO: null,

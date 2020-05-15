@@ -4,9 +4,7 @@
 			v-show="form.ID_SOL_PAGAMENTO"
 			sm="12"
 			md="8"
-			lg="6"
 			offset-md="2"
-			offset-lg="3"
 		>
 			<v-card>
 				<v-card-title class="primary--text">
@@ -67,7 +65,10 @@
 						</v-row>
 
 						<v-row>
-							<v-col class="py-0">
+							<v-col
+								cols="4"
+								class="py-0"
+							>
 								<v-text-field
 									:value="form.NOTA_FISCAL"
 									filled
@@ -76,6 +77,20 @@
 								/>
 							</v-col>
 							<v-col class="py-0">
+								<v-text-field
+									:value="form.NOTA_FISCAL_SERIE"
+									filled
+									readonly
+									label="NOTA FISCAL - SÉRIE"
+								/>
+							</v-col>
+						</v-row>
+
+						<v-row>
+							<v-col
+								cols="4"
+								class="py-0"
+							>
 								<v-text-field
 									:value="form.DATA_EMISSAO"
 									filled
@@ -101,19 +116,27 @@
 							label="CONTATO"
 						/>
 
-						<v-text-field
-							:value="form.TELEFONE"
-							filled
-							readonly
-							label="TELEFONE"
-						/>
-
-						<v-text-field
-							:value="form.EMAIL"
-							filled
-							readonly
-							label="E-MAIL"
-						/>
+						<v-row>
+							<v-col
+								cols="4"
+								class="py-0"
+							>
+								<v-text-field
+									:value="form.TELEFONE"
+									filled
+									readonly
+									label="TELEFONE"
+								/>
+							</v-col>
+							<v-col class="py-0">
+								<v-text-field
+									:value="form.EMAIL"
+									filled
+									readonly
+									label="E-MAIL"
+								/>
+							</v-col>
+						</v-row>
 
 						<v-row>
 							<v-col class="py-0">
@@ -217,6 +240,7 @@
 					CNPJ: null,
 					RAZAO_SOCIAL: null,
 					NOTA_FISCAL: null,
+					NOTA_FISCAL_SERIE: null,
 					DATA_EMISSAO: null,
 					VALOR: null,
 					CONTATO: null,

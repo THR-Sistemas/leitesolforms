@@ -118,6 +118,7 @@ export default {
 		fd.append('CNPJ', data.CNPJ);
 		fd.append('RAZAO_SOCIAL', data.RAZAO_SOCIAL);
 		fd.append('NOTA_FISCAL', data.NOTA_FISCAL);
+		fd.append('NOTA_FISCAL_SERIE', data.NOTA_FISCAL_SERIE);
 		fd.append('DATA_EMISSAO', data.DATA_EMISSAO);
 		fd.append('VALOR', data.VALOR);
 		fd.append('CONTATO', data.CONTATO);
@@ -137,6 +138,8 @@ export default {
 		fd.append('CNPJ', data.CNPJ);
 		fd.append('RAZAO_SOCIAL', data.RAZAO_SOCIAL);
 		fd.append('NOTA_FISCAL', data.NOTA_FISCAL);
+		fd.append('NOTA_FISCAL_SERIE', data.NOTA_FISCAL_SERIE);
+		fd.append('PARCELA', data.PARCELA);
 		fd.append('DATA_VENCIMENTO_ORIGINAL', data.DATA_VENCIMENTO_ORIGINAL);
 		fd.append('VALOR', data.VALOR);
 		fd.append('ID_MOTIVO_SOL_PROTESTO', data.ID_MOTIVO_SOL_PROTESTO);
