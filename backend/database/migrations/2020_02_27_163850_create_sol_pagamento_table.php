@@ -31,9 +31,6 @@ class CreateSolPagamentoTable extends Migration
             $table->string('OBSERVACAO', 500)->nullable();
             $table->timestampTz('CREATED_AT');
             $table->timestampTz('UPDATED_AT');
-
-            $table->unsignedInteger('ID_STATUS_SOLICITACAO');
-            $table->foreign('ID_STATUS_SOLICITACAO')->references('ID_STATUS_SOLICITACAO')->on('STATUS_SOLICITACAO');
         });
     }
 
@@ -45,8 +42,5 @@ class CreateSolPagamentoTable extends Migration
     public function down()
     {
         Schema::dropIfExists('SOL_PAGAMENTO');
-        Schema::table('SOL_PAGAMENTO', function (Blueprint $table) {
-            $table->dropForeign('atendimento_sol_pagamento_id_status_solicitacao_foreign');
-        });
     }
 }

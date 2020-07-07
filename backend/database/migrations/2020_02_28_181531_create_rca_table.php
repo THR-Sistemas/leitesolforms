@@ -28,9 +28,6 @@ class CreateRcaTable extends Migration
             $table->string('OBSERVACAO', 500)->nullable();
             $table->timestampTz('CREATED_AT');
             $table->timestampTz('UPDATED_AT');
-
-            $table->unsignedInteger('ID_STATUS_RCA');
-            $table->foreign('ID_STATUS_RCA')->references('ID_STATUS_RCA')->on('STATUS_RCA');
         });
     }
 
@@ -42,8 +39,5 @@ class CreateRcaTable extends Migration
     public function down()
     {
         Schema::dropIfExists('RCA');
-        Schema::table('RCA', function (Blueprint $table) {
-            $table->dropForeign('atendimento_sol_prorrogacao_id_status_rca_foreign');
-        });
     }
 }

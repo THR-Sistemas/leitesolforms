@@ -30,12 +30,6 @@ class CreateSolProtestoTable extends Migration
             $table->string('OBSERVACAO', 500)->nullable();
             $table->timestampTz('CREATED_AT');
             $table->timestampTz('UPDATED_AT');
-
-            $table->unsignedInteger('ID_MOTIVO_SOL_PROTESTO');
-            $table->foreign('ID_MOTIVO_SOL_PROTESTO')->references('ID_MOTIVO_SOL_PROTESTO')->on('MOTIVO_SOL_PROTESTO');
-
-            $table->unsignedInteger('ID_STATUS_SOLICITACAO');
-            $table->foreign('ID_STATUS_SOLICITACAO')->references('ID_STATUS_SOLICITACAO')->on('STATUS_SOLICITACAO');
         });
     }
 
@@ -47,9 +41,5 @@ class CreateSolProtestoTable extends Migration
     public function down()
     {
         Schema::dropIfExists('SOL_PROTESTO');
-        Schema::table('SOL_PROTESTO', function (Blueprint $table) {
-            $table->dropForeign('atendimento_sol_protesto_id_motivo_sol_protesto_foreign');
-            $table->dropForeign('atendimento_sol_protesto_id_status_solicitacao_foreign');
-        });
     }
 }
