@@ -16,6 +16,9 @@ class CreateSolProrrogacaoFks extends Migration
         Schema::table('SOL_PRORROGACAO', function (Blueprint $table) {
             $table->unsignedInteger('ID_MOTIVO_SOL_PRORROGACAO');
             $table->foreign('ID_MOTIVO_SOL_PRORROGACAO')->references('ID_MOTIVO_SOL_PRORROGACAO')->on('MOTIVO_SOL_PRORROGACAO');
+
+            $table->unsignedInteger('ID_STATUS_SOLICITACAO');
+            $table->foreign('ID_STATUS_SOLICITACAO')->references('ID_STATUS_SOLICITACAO')->on('STATUS_SOLICITACAO');
         });
     }
 
