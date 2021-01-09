@@ -16,5 +16,11 @@ window.Config = {
 
 	// caminho dos arquivos da página admin/RCA/Detail.vue
 	// caminho completo no servidor: public/uploads/CURRICULUM_APRESENTACAO
-	CURRICULUM_APRESENTACAO_UPLOAD_FOLDER: 'CURRICULUM_APRESENTACAO'
+	CURRICULUM_APRESENTACAO_UPLOAD_FOLDER: 'CURRICULUM_APRESENTACAO',
+
+	// tamanho máximo para upload de arquivo em KB
+	FILE_MAX_SIZE: 800,
+
+	// extensões de arquivo permitidas para upload
+	FILE_ALLOWED_EXTENSIONS: ['.jpg', '.png', '.pdf', '.doc', '.docx', '.odt', '.txt', '.ppt', '.pptx']
 };

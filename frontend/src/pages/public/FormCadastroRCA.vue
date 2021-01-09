@@ -112,7 +112,8 @@
 							label="Currículo / Apresentação"
 							prepend-icon="mdi-file-outline"
 							show-size
-							:rules="[$rules.required, $rules.fileSize(500)]"
+							:accept="$root.config.FILE_ALLOWED_EXTENSIONS"
+							:rules="[$rules.required, $rules.fileSize($root.config.FILE_MAX_SIZE), $rules.fileExtension($root.config.FILE_ALLOWED_EXTENSIONS)]"
 						/>
 
 						<v-layout justify-center>

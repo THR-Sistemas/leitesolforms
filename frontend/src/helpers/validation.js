@@ -138,5 +138,17 @@ export default {
 
 			return true;
 		};
+	},
+
+	fileExtension: (extensions = []) => {
+		return file => {
+			if (file) {
+				const fileExtension = `.${file.name.split('.').pop().toLowerCase()}`;
+
+				return extensions.includes(fileExtension) || `Apenas estes arquivos são permitidos: ${extensions.join(', ')}.`;
+			}
+
+			return true;
+		};
 	}
 };
