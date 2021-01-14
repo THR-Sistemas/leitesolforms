@@ -1,9 +1,10 @@
 window.Config = {
 	ROUTER_MODE: 'history',
 
-	ROUTER_BASE: '/leitesolforms',
+	ROUTER_BASE: '/forms',
 
 	// url para acessar a api
+	// API_URL: '/api-forms/public/api',
 	API_URL: 'http://localhost:3000/api',
 
 	// caminho dos arquivos da página admin/SolPagamento/Detail.vue
