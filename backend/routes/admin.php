@@ -66,8 +66,8 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
             ]);
 
             $data = array_merge($fields, [
-                'CREATED_AT' => \Carbon\Carbon::now(),
-                'UPDATED_AT' => \Carbon\Carbon::now(),
+                'CREATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo')),
+                'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo')),
                 'SENHA' => Hash::make($fields['SENHA'])
             ]);
 
@@ -162,7 +162,7 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
                 ]);
 
                 $data = array_merge($fields, [
-                    'UPDATED_AT' => \Carbon\Carbon::now()
+                    'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo'))
                 ]);
 
                 DB::table('SOL_PRORROGACAO')
@@ -214,7 +214,7 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
                 ]);
 
                 $data = array_merge($fields, [
-                    'UPDATED_AT' => \Carbon\Carbon::now()
+                    'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo'))
                 ]);
 
                 DB::table('SOL_PAGAMENTO')
@@ -271,7 +271,7 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
                 ]);
 
                 $data = array_merge($fields, [
-                    'UPDATED_AT' => \Carbon\Carbon::now()
+                    'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo'))
                 ]);
 
                 DB::table('SOL_PROTESTO')
@@ -326,7 +326,7 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
                 ]);
 
                 $data = array_merge($fields, [
-                    'UPDATED_AT' => \Carbon\Carbon::now()
+                    'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo'))
                 ]);
 
                 DB::table('RCA')

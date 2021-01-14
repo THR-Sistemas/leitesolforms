@@ -55,8 +55,8 @@ $router->group(['prefix' => 'api'], function ($router) {
 
         $data = array_merge($fields, [
             'ID_STATUS_SOLICITACAO' => 1,
-            'CREATED_AT' => \Carbon\Carbon::now(),
-            'UPDATED_AT' => \Carbon\Carbon::now()
+            'CREATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo')),
+            'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo'))
         ]);
 
         $id = DB::table('SOL_PRORROGACAO')->insertGetId($data);
@@ -105,8 +105,8 @@ $router->group(['prefix' => 'api'], function ($router) {
         $data = array_merge($fields, [
             'FILE_NFD' => $fileName,
             'ID_STATUS_SOLICITACAO' => 1,
-            'CREATED_AT' => \Carbon\Carbon::now(),
-            'UPDATED_AT' => \Carbon\Carbon::now()
+            'CREATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo')),
+            'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo'))
         ]);
 
         $id = DB::table('SOL_PAGAMENTO')->insertGetId($data);
@@ -154,8 +154,8 @@ $router->group(['prefix' => 'api'], function ($router) {
         $data = array_merge($fields, [
             'FILE_AVISO_CARTORIO' => $fileName,
             'ID_STATUS_SOLICITACAO' => 1,
-            'CREATED_AT' => \Carbon\Carbon::now(),
-            'UPDATED_AT' => \Carbon\Carbon::now()
+            'CREATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo')),
+            'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo'))
         ]);
 
         $id = DB::table('SOL_PROTESTO')->insertGetId($data);
@@ -191,8 +191,8 @@ $router->group(['prefix' => 'api'], function ($router) {
 
         $data = array_merge($fields, [
             'ID_STATUS_RCA' => 1,
-            'CREATED_AT' => \Carbon\Carbon::now(),
-            'UPDATED_AT' => \Carbon\Carbon::now()
+            'CREATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo')),
+            'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo'))
         ]);
 
         if ($request->hasFile('FILE_CURRICULUM_APRESENTACAO')) {
