@@ -26,7 +26,7 @@
 							</v-col>
 							<v-col class="py-0">
 								<v-text-field
-									:value="new Date(form.CREATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
+									:value="new Date(form.CREATED_AT.split('.')[0]).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
 									filled
 									readonly
 									label="CRIADA EM"
@@ -34,7 +34,7 @@
 							</v-col>
 							<v-col class="py-0">
 								<v-text-field
-									:value="new Date(form.UPDATED_AT).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
+									:value="new Date(form.UPDATED_AT.split('.')[0]).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' })"
 									filled
 									readonly
 									label="ATUALIZADA EM"
