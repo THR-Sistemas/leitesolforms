@@ -62,7 +62,17 @@ $router->group(['prefix' => 'api'], function ($router) {
 
         $id = DB::table('SOL_PRORROGACAO')->insertGetId($data);
 
-        return array_merge(['ID_SOL_PRORROGACAO' => $id], $data);
+        $data = array_merge(['ID_SOL_PRORROGACAO' => $id], $data);
+
+        $mail_to_name = env('MAIL_SOLPRORROGACAO_TO_NAME');
+        $mail_to_address = env('MAIL_SOLPRORROGACAO_TO_ADDRESS');
+        $mail_subject = env('MAIL_SOLPRORROGACAO_SUBJECT');
+
+        Mail::send('mail-solprorrogacao', $data, function($message) use ($mail_to_name, $mail_to_address, $mail_subject) {
+            $message->to($mail_to_address, $mail_to_name)->subject($mail_subject);
+        });
+
+        return $data;
     });
 
     // cria uma solicitação de pagamento
@@ -112,7 +122,17 @@ $router->group(['prefix' => 'api'], function ($router) {
 
         $id = DB::table('SOL_PAGAMENTO')->insertGetId($data);
 
-        return array_merge(['ID_SOL_PAGAMENTO' => $id], $data);
+        $data = array_merge(['ID_SOL_PAGAMENTO' => $id], $data);
+
+        $mail_to_name = env('MAIL_SOLPAGAMENTO_TO_NAME');
+        $mail_to_address = env('MAIL_SOLPAGAMENTO_TO_ADDRESS');
+        $mail_subject = env('MAIL_SOLPAGAMENTO_SUBJECT');
+
+        Mail::send('mail-solpagamento', $data, function($message) use ($mail_to_name, $mail_to_address, $mail_subject) {
+            $message->to($mail_to_address, $mail_to_name)->subject($mail_subject);
+        });
+
+        return $data;
     });
 
     // cria uma solicitação de protesto
@@ -161,7 +181,17 @@ $router->group(['prefix' => 'api'], function ($router) {
 
         $id = DB::table('SOL_PROTESTO')->insertGetId($data);
 
-        return array_merge(['ID_SOL_PROTESTO' => $id], $data);
+        $data = array_merge(['ID_SOL_PROTESTO' => $id], $data);
+
+        $mail_to_name = env('MAIL_SOLPROTESTO_TO_NAME');
+        $mail_to_address = env('MAIL_SOLPROTESTO_TO_ADDRESS');
+        $mail_subject = env('MAIL_SOLPROTESTO_SUBJECT');
+
+        Mail::send('mail-solprotesto', $data, function($message) use ($mail_to_name, $mail_to_address, $mail_subject) {
+            $message->to($mail_to_address, $mail_to_name)->subject($mail_subject);
+        });
+
+        return $data;
     });
 
     // cria um representante comercial (RCA)
@@ -209,15 +239,16 @@ $router->group(['prefix' => 'api'], function ($router) {
 
         $id = DB::table('RCA')->insertGetId($data);
 
-        $mail_rca_to_name = env('MAIL_RCA_TO_NAME');
-        $mail_rca_to_address = env('MAIL_RCA_TO_ADDRESS');
-        $data = ['nome' => 'Teste'];
+        $data = array_merge(['ID_RCA' => $id], $data);
 
-        Mail::send('mail-rca', $data, function($message) use ($mail_rca_to_name, $mail_rca_to_address) {
-            // $message->from($mail_from_address, $mail_from_name);
-            $message->to($mail_rca_to_address, $mail_rca_to_name)->subject('Leitesol - Novo Cadastro RCA');
+        $mail_to_name = env('MAIL_RCA_TO_NAME');
+        $mail_to_address = env('MAIL_RCA_TO_ADDRESS');
+        $mail_subject = env('MAIL_RCA_SUBJECT');
+
+        Mail::send('mail-rca', $data, function($message) use ($mail_to_name, $mail_to_address, $mail_subject) {
+            $message->to($mail_to_address, $mail_to_name)->subject($mail_subject);
         });
 
-        return array_merge(['ID_RCA' => $id], $data);
+        return $data;
     });
 });
