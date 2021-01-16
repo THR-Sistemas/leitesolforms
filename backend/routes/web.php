@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 
 // rotas públicas
 $router->group(['prefix' => 'api'], function ($router) {
@@ -207,6 +208,15 @@ $router->group(['prefix' => 'api'], function ($router) {
         }
 
         $id = DB::table('RCA')->insertGetId($data);
+
+        $mail_rca_to_name = env('MAIL_RCA_TO_NAME');
+        $mail_rca_to_address = env('MAIL_RCA_TO_ADDRESS');
+        $data = ['nome' => 'Teste'];
+
+        Mail::send('mail-rca', $data, function($message) use ($mail_rca_to_name, $mail_rca_to_address) {
+            // $message->from($mail_from_address, $mail_from_name);
+            $message->to($mail_rca_to_address, $mail_rca_to_name)->subject('Leitesol - Novo Cadastro RCA');
+        });
 
         return array_merge(['ID_RCA' => $id], $data);
     });
