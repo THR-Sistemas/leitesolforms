@@ -14,7 +14,9 @@ class CreateSolPagamentoFks extends Migration
     public function up()
     {
         Schema::table('SOL_PAGAMENTO', function (Blueprint $table) {
-            $table->unsignedInteger('ID_STATUS_SOLICITACAO');
+            $isDevelopment = app()->environment() == 'development';
+
+            $table->unsignedInteger('ID_STATUS_SOLICITACAO')->nullable($isDevelopment ? true : false);
             $table->foreign('ID_STATUS_SOLICITACAO')->references('ID_STATUS_SOLICITACAO')->on('STATUS_SOLICITACAO');
         });
     }

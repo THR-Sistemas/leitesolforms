@@ -14,7 +14,9 @@ class CreateRcaFks extends Migration
     public function up()
     {
         Schema::table('RCA', function (Blueprint $table) {
-            $table->unsignedInteger('ID_STATUS_RCA');
+            $isDevelopment = app()->environment() == 'development';
+
+            $table->unsignedInteger('ID_STATUS_RCA')->nullable($isDevelopment ? true : false);
             $table->foreign('ID_STATUS_RCA')->references('ID_STATUS_RCA')->on('STATUS_RCA');
         });
     }
