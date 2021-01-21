@@ -44,7 +44,7 @@
 							outlined
 							label="Cidade"
 							:items="municipiosList"
-							item-value="ID_MUNICIPIO"
+							item-value="NOME"
 							item-text="NOME"
 							:rules="[$rules.required]"
 							no-data-text="Selecione um Estado"
