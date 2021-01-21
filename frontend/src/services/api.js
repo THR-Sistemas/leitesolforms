@@ -169,3 +169,5 @@ export default {
 		return api.post('/rca', fd);
 	}
 };
+
+export { api };

@@ -72,12 +72,31 @@
 				</v-snackbar>
 
 				<router-view />
+
+				<v-dialog
+					v-model="showLoader"
+					persistent
+					width="300"
+				>
+					<v-alert
+						class="mb-0"
+					>
+						Processando requisição...
+						<v-progress-linear
+							indeterminate
+							color="primary"
+							class="mb-0"
+						/>
+					</v-alert>
+				</v-dialog>
 			</v-container>
 		</v-content>
 	</v-app>
 </template>
 
 <script>
+	import { api } from './services/api';
+
 	export default {
 		data() {
 			return {
@@ -86,13 +105,26 @@
 					timeout: 5000,
 					color: 'success',
 					show: false
-				}
+				},
+				showLoader: false
 			};
 		},
 
 		created() {
 			this.$root.$on('message', data => {
 				this.messageData = Object.assign({}, this.messageData, data, { show: true });
+			});
+
+			api.interceptors.request.use(async request => {
+				this.showLoader = true;
+
+				return request;
+			});
+
+			api.interceptors.response.use(response => {
+				this.showLoader = false;
+
+				return response;
 			});
 		},
 
@@ -107,12 +139,12 @@
 </script>
 
 <style>
-    html, body, #app {
-        height: 100%;
-        background: #e7e7e7;
-    }
+	html, body, #app {
+		height: 100%;
+		background: #e7e7e7;
+	}
 
-    table th, table td {
-        white-space: nowrap;
-    }
+	table th, table td {
+		white-space: nowrap;
+	}
 </style>
