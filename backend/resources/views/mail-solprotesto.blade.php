@@ -29,13 +29,17 @@
         <tr>
             <td><strong>NOTA_FISCAL_SERIE</strong></td>
             <td>
-                {{ $NOTA_FISCAL_SERIE }}
+                @isset($NOTA_FISCAL_SERIE)
+                    {{ $NOTA_FISCAL_SERIE }}
+                @endisset
             </td>
         </tr>
         <tr>
             <td><strong>PARCELA</strong></td>
             <td>
-                {{ $PARCELA }}
+                @isset($PARCELA)
+                    {{ $PARCELA }}
+                @endisset
             </td>
         </tr>
         <tr>
