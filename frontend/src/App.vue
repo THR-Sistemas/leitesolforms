@@ -122,7 +122,7 @@
 			}, error => {
 				this.showLoader = false;
 
-				return error;
+				return Promise.reject(error);
 			});
 
 			api.interceptors.response.use(response => {
@@ -132,7 +132,7 @@
 			}, error => {
 				this.showLoader = false;
 
-				return error;
+				return Promise.reject(error);
 			});
 		},
 
