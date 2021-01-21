@@ -253,7 +253,7 @@ $router->group(['prefix' => 'api'], function ($router) {
 
         $mail_to_name = env('MAIL_RCA_TO_NAME');
         $mail_to_address = env('MAIL_RCA_TO_ADDRESS');
-        $mail_subject = env('MAIL_RCA_SUBJECT');
+        $mail_subject = env('MAIL_RCA_SUBJECT') . ' - ' . $data['ESTADO'];
         $mail_attachment = $destinationPath . DIRECTORY_SEPARATOR . $fileName;
 
         Mail::send('mail-rca', $data, function($message) use ($mail_to_name, $mail_to_address, $mail_subject, $mail_attachment) {
