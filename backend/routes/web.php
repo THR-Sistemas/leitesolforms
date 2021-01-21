@@ -69,7 +69,8 @@ $router->group(['prefix' => 'api'], function ($router) {
         $mail_subject = env('MAIL_SOLPRORROGACAO_SUBJECT');
 
         Mail::send('mail-solprorrogacao', $data, function($message) use ($mail_to_name, $mail_to_address, $mail_subject) {
-            $message->to($mail_to_address, $mail_to_name)->subject($mail_subject);
+            $message->to($mail_to_address, $mail_to_name);
+            $message->subject($mail_subject);
         });
 
         return $data;
@@ -127,9 +128,12 @@ $router->group(['prefix' => 'api'], function ($router) {
         $mail_to_name = env('MAIL_SOLPAGAMENTO_TO_NAME');
         $mail_to_address = env('MAIL_SOLPAGAMENTO_TO_ADDRESS');
         $mail_subject = env('MAIL_SOLPAGAMENTO_SUBJECT');
+        $mail_attachment = $destinationPath . DIRECTORY_SEPARATOR . $fileName;
 
-        Mail::send('mail-solpagamento', $data, function($message) use ($mail_to_name, $mail_to_address, $mail_subject) {
-            $message->to($mail_to_address, $mail_to_name)->subject($mail_subject);
+        Mail::send('mail-solpagamento', $data, function($message) use ($mail_to_name, $mail_to_address, $mail_subject, $mail_attachment) {
+            $message->to($mail_to_address, $mail_to_name);
+            $message->subject($mail_subject);
+            $message->attach($mail_attachment);
         });
 
         return $data;
@@ -186,9 +190,12 @@ $router->group(['prefix' => 'api'], function ($router) {
         $mail_to_name = env('MAIL_SOLPROTESTO_TO_NAME');
         $mail_to_address = env('MAIL_SOLPROTESTO_TO_ADDRESS');
         $mail_subject = env('MAIL_SOLPROTESTO_SUBJECT');
+        $mail_attachment = $destinationPath . DIRECTORY_SEPARATOR . $fileName;
 
-        Mail::send('mail-solprotesto', $data, function($message) use ($mail_to_name, $mail_to_address, $mail_subject) {
-            $message->to($mail_to_address, $mail_to_name)->subject($mail_subject);
+        Mail::send('mail-solprotesto', $data, function($message) use ($mail_to_name, $mail_to_address, $mail_subject, $mail_attachment) {
+            $message->to($mail_to_address, $mail_to_name);
+            $message->subject($mail_subject);
+            $message->attach($mail_attachment);
         });
 
         return $data;
@@ -226,6 +233,9 @@ $router->group(['prefix' => 'api'], function ($router) {
             'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo'))
         ]);
 
+        $fileName = '';
+        $destinationPath = '';
+
         if ($request->hasFile('FILE_CURRICULUM_APRESENTACAO')) {
             $file = $request->file('FILE_CURRICULUM_APRESENTACAO');
             $fileName = uniqid() . '_' . $file->getClientOriginalName();
@@ -244,9 +254,12 @@ $router->group(['prefix' => 'api'], function ($router) {
         $mail_to_name = env('MAIL_RCA_TO_NAME');
         $mail_to_address = env('MAIL_RCA_TO_ADDRESS');
         $mail_subject = env('MAIL_RCA_SUBJECT');
+        $mail_attachment = $destinationPath . DIRECTORY_SEPARATOR . $fileName;
 
-        Mail::send('mail-rca', $data, function($message) use ($mail_to_name, $mail_to_address, $mail_subject) {
-            $message->to($mail_to_address, $mail_to_name)->subject($mail_subject);
+        Mail::send('mail-rca', $data, function($message) use ($mail_to_name, $mail_to_address, $mail_subject, $mail_attachment) {
+            $message->to($mail_to_address, $mail_to_name);
+            $message->subject($mail_subject);
+            $message->attach($mail_attachment);
         });
 
         return $data;
