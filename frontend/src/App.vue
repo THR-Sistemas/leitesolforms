@@ -119,12 +119,20 @@
 				this.showLoader = true;
 
 				return request;
+			}, error => {
+				this.showLoader = false;
+
+				return error;
 			});
 
 			api.interceptors.response.use(response => {
 				this.showLoader = false;
 
 				return response;
+			}, error => {
+				this.showLoader = false;
+
+				return error;
 			});
 		},
 
