@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Carbon\Carbon;
 
 // rotas públicas
 $router->group(['prefix' => 'api'], function ($router) {
@@ -56,8 +57,8 @@ $router->group(['prefix' => 'api'], function ($router) {
 
         $data = array_merge($fields, [
             'ID_STATUS_SOLICITACAO' => 1,
-            'CREATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo')),
-            'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo'))
+            'CREATED_AT' => Carbon::now('America/Sao_Paulo'),
+            'UPDATED_AT' => Carbon::now('America/Sao_Paulo')
         ]);
 
         $id = DB::table('SOL_PRORROGACAO')->insertGetId($data);
@@ -117,8 +118,8 @@ $router->group(['prefix' => 'api'], function ($router) {
         $data = array_merge($fields, [
             'FILE_NFD' => $fileName,
             'ID_STATUS_SOLICITACAO' => 1,
-            'CREATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo')),
-            'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo'))
+            'CREATED_AT' => Carbon::now('America/Sao_Paulo'),
+            'UPDATED_AT' => Carbon::now('America/Sao_Paulo')
         ]);
 
         $id = DB::table('SOL_PAGAMENTO')->insertGetId($data);
@@ -179,8 +180,8 @@ $router->group(['prefix' => 'api'], function ($router) {
         $data = array_merge($fields, [
             'FILE_AVISO_CARTORIO' => $fileName,
             'ID_STATUS_SOLICITACAO' => 1,
-            'CREATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo')),
-            'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo'))
+            'CREATED_AT' => Carbon::now('America/Sao_Paulo'),
+            'UPDATED_AT' => Carbon::now('America/Sao_Paulo')
         ]);
 
         $id = DB::table('SOL_PROTESTO')->insertGetId($data);
@@ -229,8 +230,8 @@ $router->group(['prefix' => 'api'], function ($router) {
 
         $data = array_merge($fields, [
             'ID_STATUS_RCA' => 1,
-            'CREATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo')),
-            'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo'))
+            'CREATED_AT' => Carbon::now('America/Sao_Paulo'),
+            'UPDATED_AT' => Carbon::now('America/Sao_Paulo')
         ]);
 
         $fileName = '';

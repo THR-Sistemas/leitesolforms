@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\DB;
 use Firebase\JWT\JWT;
 use Firebase\JWT\ExpiredException;
 use Illuminate\Support\Facades\Hash;
+use Carbon\Carbon;
 
 // gera um token jwt
 function generateToken($userId) {
@@ -66,8 +67,8 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
             ]);
 
             $data = array_merge($fields, [
-                'CREATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo')),
-                'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo')),
+                'CREATED_AT' => Carbon::now('America/Sao_Paulo'),
+                'UPDATED_AT' => Carbon::now('America/Sao_Paulo'),
                 'SENHA' => Hash::make($fields['SENHA'])
             ]);
 
@@ -162,7 +163,7 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
                 ]);
 
                 $data = array_merge($fields, [
-                    'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo'))
+                    'UPDATED_AT' => Carbon::now('America/Sao_Paulo')
                 ]);
 
                 DB::table('SOL_PRORROGACAO')
@@ -214,7 +215,7 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
                 ]);
 
                 $data = array_merge($fields, [
-                    'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo'))
+                    'UPDATED_AT' => Carbon::now('America/Sao_Paulo')
                 ]);
 
                 DB::table('SOL_PAGAMENTO')
@@ -271,7 +272,7 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
                 ]);
 
                 $data = array_merge($fields, [
-                    'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo'))
+                    'UPDATED_AT' => Carbon::now('America/Sao_Paulo')
                 ]);
 
                 DB::table('SOL_PROTESTO')
@@ -326,7 +327,7 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
                 ]);
 
                 $data = array_merge($fields, [
-                    'UPDATED_AT' => \Carbon\Carbon::now(new DateTimeZone('America/Sao_Paulo'))
+                    'UPDATED_AT' => Carbon::now('America/Sao_Paulo')
                 ]);
 
                 DB::table('RCA')
