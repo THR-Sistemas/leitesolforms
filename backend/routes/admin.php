@@ -172,6 +172,16 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
 
                 return $data;
             });
+
+            // send email
+            $router->post('/{id}/sendmail', function (Request $request, $id) {
+                $data = DB::table('SOL_PRORROGACAO')->where('ID_SOL_PRORROGACAO', $id)->first();
+                $data = json_decode(json_encode($data), true);
+
+                sendMailToUser('mail-solprorrogacao', $data);
+
+                return response(204);
+            });
         });
 
         // rotas de solicitação de pagamento
@@ -223,6 +233,19 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
                     ->update($data);
 
                 return $data;
+            });
+
+            // send email
+            $router->post('/{id}/sendmail', function (Request $request, $id) {
+                $data = DB::table('SOL_PAGAMENTO')->where('ID_SOL_PAGAMENTO', $id)->first();
+                $data = json_decode(json_encode($data), true);
+
+                $destinationPath = 'uploads' . DIRECTORY_SEPARATOR . 'NFD';
+                $mail_attachment = $destinationPath . DIRECTORY_SEPARATOR . $data['FILE_NFD'];
+
+                sendMailToUser('mail-solpagamento', $data, $mail_attachment);
+
+                return response(204);
             });
         });
 
@@ -281,6 +304,19 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
 
                 return $data;
             });
+
+            // send email
+            $router->post('/{id}/sendmail', function (Request $request, $id) {
+                $data = DB::table('SOL_PROTESTO')->where('ID_SOL_PROTESTO', $id)->first();
+                $data = json_decode(json_encode($data), true);
+
+                $destinationPath = 'uploads' . DIRECTORY_SEPARATOR . 'AVISO_CARTORIO';
+                $mail_attachment = $destinationPath . DIRECTORY_SEPARATOR . $data['FILE_AVISO_CARTORIO'];
+
+                sendMailToUser('mail-solprotesto', $data, $mail_attachment);
+
+                return response(204);
+            });
         });
 
         // rotas de rca
@@ -335,6 +371,19 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
                     ->update($data);
 
                 return $data;
+            });
+
+            // send email
+            $router->post('/{id}/sendmail', function (Request $request, $id) {
+                $data = DB::table('RCA')->where('ID_RCA', $id)->first();
+                $data = json_decode(json_encode($data), true);
+
+                $destinationPath = 'uploads' . DIRECTORY_SEPARATOR . 'CURRICULUM_APRESENTACAO';
+                $mail_attachment = $destinationPath . DIRECTORY_SEPARATOR . $data['FILE_CURRICULUM_APRESENTACAO'];
+
+                sendMailToUser('mail-rca', $data, $mail_attachment);
+
+                return response(204);
             });
         });
     });
