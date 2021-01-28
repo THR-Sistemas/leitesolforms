@@ -55,6 +55,19 @@ $router->group(['prefix' => 'api'], function ($router) {
             'ID_MOTIVO_SOL_PRORROGACAO' => 'required'
         ]);
 
+        // verifica se já há um registro com o mesmo CNPJ e NOTA_FISCAL no dia atual
+        $solProrrogacao = DB::table('SOL_PRORROGACAO')
+                                ->where('CNPJ', $fields['CNPJ'])
+                                ->where('NOTA_FISCAL', $fields['NOTA_FISCAL'])
+                                ->whereDate('CREATED_AT', Carbon::today('America/Sao_Paulo'))
+                                ->first();
+
+        if ($solProrrogacao) {
+            return response()->json([
+                'message' => 'A solicitação referente à NF ' . $fields['NOTA_FISCAL'] . ' já foi registrada no dia de hoje. Por favor, aguarde nosso retorno.'
+            ], 412);
+        }
+
         $data = array_merge($fields, [
             'ID_STATUS_SOLICITACAO' => 1,
             'CREATED_AT' => Carbon::now('America/Sao_Paulo'),
@@ -109,6 +122,19 @@ $router->group(['prefix' => 'api'], function ($router) {
             'CONTA_CORRENTE' => 'required',
             'FILE_NFD' => 'required'
         ]);
+
+        // verifica se já há um registro com o mesmo CNPJ e NOTA_FISCAL no dia atual
+        $solPagamento = DB::table('SOL_PAGAMENTO')
+                                ->where('CNPJ', $fields['CNPJ'])
+                                ->where('NOTA_FISCAL', $fields['NOTA_FISCAL'])
+                                ->whereDate('CREATED_AT', Carbon::today('America/Sao_Paulo'))
+                                ->first();
+
+        if ($solPagamento) {
+            return response()->json([
+                'message' => 'A solicitação referente à NF ' . $fields['NOTA_FISCAL'] . ' já foi registrada no dia de hoje. Por favor, aguarde nosso retorno.'
+            ], 412);
+        }
 
         $file = $request->file('FILE_NFD');
         $fileName = uniqid() . '_' . $file->getClientOriginalName();
@@ -172,6 +198,19 @@ $router->group(['prefix' => 'api'], function ($router) {
             'ID_MOTIVO_SOL_PROTESTO' => 'required'
         ]);
 
+        // verifica se já há um registro com o mesmo CNPJ e NOTA_FISCAL no dia atual
+        $solProtesto = DB::table('SOL_PROTESTO')
+                                ->where('CNPJ', $fields['CNPJ'])
+                                ->where('NOTA_FISCAL', $fields['NOTA_FISCAL'])
+                                ->whereDate('CREATED_AT', Carbon::today('America/Sao_Paulo'))
+                                ->first();
+
+        if ($solProtesto) {
+            return response()->json([
+                'message' => 'A solicitação referente à NF ' . $fields['NOTA_FISCAL'] . ' já foi registrada no dia de hoje. Por favor, aguarde nosso retorno.'
+            ], 412);
+        }
+
         $file = $request->file('FILE_AVISO_CARTORIO');
         $fileName = uniqid() . '_' . $file->getClientOriginalName();
         $destinationPath = 'uploads' . DIRECTORY_SEPARATOR . 'AVISO_CARTORIO';
@@ -227,6 +266,18 @@ $router->group(['prefix' => 'api'], function ($router) {
             'MARCAS_REPRESENTADAS' => 'required',
             'REGIAO_ATUACAO' => 'required'
         ]);
+
+        // verifica se já há um registro com a mesma EMPRESA no dia atual
+        $rca = DB::table('RCA')
+                        ->where('EMPRESA', $fields['EMPRESA'])
+                        ->whereDate('CREATED_AT', Carbon::today('America/Sao_Paulo'))
+                        ->first();
+
+        if ($rca) {
+            return response()->json([
+                'message' => 'O seu cadastro já foi registrado no dia de hoje. Por favor, aguarde nosso retorno.'
+            ], 412);
+        }
 
         $data = array_merge($fields, [
             'ID_STATUS_RCA' => 1,
