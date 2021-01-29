@@ -63,7 +63,7 @@
                     <td>{{ item.RESPONSAVEL_COMERCIAL }}</td>
                     <td>{{ item.ESTADO }}</td>
                     <td>{{ item.TELEFONE_CELULAR }}</td>
-                    <td>{{ new Date(item.UPDATED_AT.split('.')[0]).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' }) }}</td>
+                    <td>{{ new Date(item.UPDATED_AT).toLocaleString() }}</td>
                     <td>
                         <v-chip
                             small

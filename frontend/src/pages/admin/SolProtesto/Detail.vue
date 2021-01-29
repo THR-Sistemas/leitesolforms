@@ -26,7 +26,7 @@
                             </v-col>
                             <v-col class="py-0">
                                 <v-text-field
-                                    :value="form.CREATED_AT ? new Date(form.CREATED_AT.split('.')[0]).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' }) : ''"
+                                    :value="form.CREATED_AT ? new Date(form.CREATED_AT).toLocaleString() : ''"
                                     filled
                                     readonly
                                     label="CRIADA EM"
@@ -34,7 +34,7 @@
                             </v-col>
                             <v-col class="py-0">
                                 <v-text-field
-                                    :value="form.UPDATED_AT ? new Date(form.UPDATED_AT.split('.')[0]).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' }) : ''"
+                                    :value="form.UPDATED_AT ? new Date(form.UPDATED_AT).toLocaleString() : ''"
                                     filled
                                     readonly
                                     label="ATUALIZADA EM"
@@ -100,7 +100,7 @@
                                     :value="form.DATA_VENCIMENTO_ORIGINAL"
                                     filled
                                     readonly
-                                    label="DATA DE VENCIMENTO"
+                                    label="DATA DE VENCIMENTO ORIGINAL"
                                 />
                             </v-col>
                             <v-col class="py-0">
@@ -292,6 +292,8 @@
             async atualizarSolicitacao() {
                 try {
                     await api.updateSolProtesto(this.form.ID_SOL_PROTESTO, this.form);
+
+                    await this.fetchSolicitacao();
 
                     this.$root.$emit('message', { text: 'Solicitação atualizada com sucesso!', color: 'success' });
                 } catch (error) {

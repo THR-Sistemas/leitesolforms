@@ -26,7 +26,7 @@
                             </v-col>
                             <v-col class="py-0">
                                 <v-text-field
-                                    :value="form.CREATED_AT ? new Date(form.CREATED_AT.split('.')[0]).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' }) : ''"
+                                    :value="form.CREATED_AT ? new Date(form.CREATED_AT).toLocaleString() : ''"
                                     filled
                                     readonly
                                     label="CRIADA EM"
@@ -34,7 +34,7 @@
                             </v-col>
                             <v-col class="py-0">
                                 <v-text-field
-                                    :value="form.UPDATED_AT ? new Date(form.UPDATED_AT.split('.')[0]).toLocaleDateString('pt-BR', { hour: 'numeric', minute: 'numeric', second: 'numeric' }) : ''"
+                                    :value="form.UPDATED_AT ? new Date(form.UPDATED_AT).toLocaleString() : ''"
                                     filled
                                     readonly
                                     label="ATUALIZADA EM"
@@ -79,7 +79,7 @@
                                 />
                             </v-col>
                             <v-col
-                                cols="8"
+                                cols="4"
                                 class="py-0"
                             >
                                 <v-text-field
@@ -87,6 +87,17 @@
                                     filled
                                     readonly
                                     label="NOTA FISCAL - SÉRIE"
+                                />
+                            </v-col>
+                            <v-col
+                                cols="4"
+                                class="py-0"
+                            >
+                                <v-text-field
+                                    :value="form.DATA_VENCIMENTO_ORIGINAL"
+                                    filled
+                                    readonly
+                                    label="DATA DE VENCIMENTO ORIGINAL"
                                 />
                             </v-col>
                         </v-row>
@@ -198,6 +209,7 @@
                     RAZAO_SOCIAL: null,
                     NOTA_FISCAL: null,
                     NOTA_FISCAL_SERIE: null,
+                    DATA_VENCIMENTO_ORIGINAL: null,
                     CONTATO: null,
                     TELEFONE: null,
                     EMAIL: null,
@@ -240,6 +252,8 @@
             async atualizarSolicitacao() {
                 try {
                     await api.updateSolProrrogacao(this.form.ID_SOL_PRORROGACAO, this.form);
+
+                    await this.fetchSolicitacao();
 
                     this.$root.$emit('message', { text: 'Solicitação atualizada com sucesso!', color: 'success' });
                 } catch (error) {
