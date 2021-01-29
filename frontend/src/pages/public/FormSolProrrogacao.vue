@@ -164,18 +164,15 @@
         methods: {
             async enviarSolicitacao() {
                 try {
-                    // if (this.$refs.form.validate()) {
-                    await api.saveSolProrrogacao(this.form);
+                    if (this.$refs.form.validate()) {
+                        await api.saveSolProrrogacao(this.form);
 
-                    this.$refs.form.reset();
+                        this.$refs.form.reset();
 
-                    this.$root.$emit('message', { text: 'Sua solicitação foi enviada com sucesso!', color: 'success' });
-                    // }
+                        this.$root.$emit('message', { text: 'Sua solicitação foi enviada com sucesso!', color: 'success' });
+                    }
                 } catch (error) {
                     let message = 'Erro ao salvar a solicitação.';
-
-                    console.log(error.response.data);
-                    console.log(this.form[error.response.data]);
 
                     if (error.response && error.response.data && error.response.data.message) {
                         message = error.response.data.message;
