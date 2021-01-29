@@ -5,12 +5,12 @@ import colors from 'vuetify/lib/util/colors';
 Vue.use(Vuetify);
 
 export default new Vuetify({
-	theme: {
-		themes: {
-			light: {
-				primary: colors.green.darken2,
-				secondary: colors.green.darken4
-			}
-		}
-	}
+    theme: {
+        themes: {
+            light: {
+                primary: colors.green.darken2,
+                secondary: colors.green.darken4
+            }
+        }
+    }
 });

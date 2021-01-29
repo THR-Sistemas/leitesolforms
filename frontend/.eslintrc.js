@@ -13,7 +13,7 @@ module.exports = {
     rules: {
         // 'no-console': process.env.NODE_ENV === 'production' ? 'error' : 'off',
         // 'no-debugger': process.env.NODE_ENV === 'production' ? 'error' : 'off',
-        'indent': ['error', 'tab', { "SwitchCase": 1 }],
+        'indent': ['error', 4, { "SwitchCase": 1 }],
         'semi': ['error', 'always'],
         'quotes': ['error', 'single'],
         'arrow-parens': ['error', 'as-needed'],
@@ -35,8 +35,9 @@ module.exports = {
         'no-trailing-spaces': 'error',
         'eol-last': ['error', 'never'],
         'no-empty': ['error', { 'allowEmptyCatch': true }],
-        'vue/script-indent': ['error', 'tab', { baseIndent: 1 }],
-        'vue/html-indent': ['error', 'tab', { baseIndent: 1 }]
+        'vue/script-indent': ['error', 4, { baseIndent: 1 }],
+        'vue/html-indent': ['error', 4, { baseIndent: 1 }],
+        'vue/valid-v-slot': 'off',
     },
     overrides: [{
         files: ['*.vue'],

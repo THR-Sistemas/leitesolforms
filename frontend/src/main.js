@@ -14,13 +14,13 @@ Vue.config.productionTip = false;
 Vue.prototype.$rules = validation;
 
 new Vue({
-	data() {
-		return {
-			config: window.Config,
-			user: localStorage.getItem('USER') ? JSON.parse(localStorage.getItem('USER')) : null
-		};
-	},
-	vuetify,
-	router,
-	render: h => h(App)
+    data() {
+        return {
+            config: window.Config,
+            user: localStorage.getItem('USER') ? JSON.parse(localStorage.getItem('USER')) : null
+        };
+    },
+    vuetify,
+    router,
+    render: h => h(App)
 }).$mount('#app');
