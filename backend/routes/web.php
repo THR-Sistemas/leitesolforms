@@ -47,7 +47,7 @@ $router->group(['prefix' => 'api'], function ($router) {
             'CNPJ' => 'required',
             'RAZAO_SOCIAL' => 'required',
             'NOTA_FISCAL' => 'required',
-            'DATA_VENCIMENTO_ORIGINAL' => 'required|date_format:d/m/Y|after:today',
+            'DATA_VENCIMENTO_ORIGINAL' => 'required|date_format:d/m/Y',
             'CONTATO' => 'required',
             'TELEFONE' => 'required',
             'EMAIL' => 'required|email',
@@ -55,11 +55,15 @@ $router->group(['prefix' => 'api'], function ($router) {
             'ID_MOTIVO_SOL_PRORROGACAO' => 'required'
         ]);
 
+        if (Carbon::createFromFormat('d/m/Y', $fields['DATA_VENCIMENTO_ORIGINAL']) <= Carbon::today()) {
+            return response()->json(["DATA_VENCIMENTO_ORIGINAL" => ["O campo DATA_VENCIMENTO_ORIGINAL deve ser uma data posterior a hoje."]], 422);
+        }
+
         // verifica se já há um registro com o mesmo CNPJ e NOTA_FISCAL no dia atual
         $solProrrogacao = DB::table('SOL_PRORROGACAO')
                                 ->where('CNPJ', $fields['CNPJ'])
                                 ->where('NOTA_FISCAL', $fields['NOTA_FISCAL'])
-                                ->whereDate('CREATED_AT', Carbon::today('America/Sao_Paulo'))
+                                ->whereDate('CREATED_AT', Carbon::today())
                                 ->first();
 
         if ($solProrrogacao) {
@@ -70,8 +74,8 @@ $router->group(['prefix' => 'api'], function ($router) {
 
         $data = array_merge($fields, [
             'ID_STATUS_SOLICITACAO' => 1,
-            'CREATED_AT' => Carbon::now('America/Sao_Paulo'),
-            'UPDATED_AT' => Carbon::now('America/Sao_Paulo')
+            'CREATED_AT' => Carbon::now()->toISOString(),
+            'UPDATED_AT' => Carbon::now()->toISOString()
         ]);
 
         $id = DB::table('SOL_PRORROGACAO')->insertGetId($data);
@@ -120,7 +124,7 @@ $router->group(['prefix' => 'api'], function ($router) {
         $solPagamento = DB::table('SOL_PAGAMENTO')
                                 ->where('CNPJ', $fields['CNPJ'])
                                 ->where('NOTA_FISCAL', $fields['NOTA_FISCAL'])
-                                ->whereDate('CREATED_AT', Carbon::today('America/Sao_Paulo'))
+                                ->whereDate('CREATED_AT', Carbon::today())
                                 ->first();
 
         if ($solPagamento) {
@@ -137,8 +141,8 @@ $router->group(['prefix' => 'api'], function ($router) {
         $data = array_merge($fields, [
             'FILE_NFD' => $fileName,
             'ID_STATUS_SOLICITACAO' => 1,
-            'CREATED_AT' => Carbon::now('America/Sao_Paulo'),
-            'UPDATED_AT' => Carbon::now('America/Sao_Paulo')
+            'CREATED_AT' => Carbon::now()->toISOString(),
+            'UPDATED_AT' => Carbon::now()->toISOString()
         ]);
 
         $id = DB::table('SOL_PAGAMENTO')->insertGetId($data);
@@ -174,7 +178,7 @@ $router->group(['prefix' => 'api'], function ($router) {
             'CNPJ' => 'required',
             'RAZAO_SOCIAL' => 'required',
             'NOTA_FISCAL' => 'required',
-            'DATA_VENCIMENTO_ORIGINAL' => 'required|date_format:d/m/Y|before:-5 days',
+            'DATA_VENCIMENTO_ORIGINAL' => 'required|date_format:d/m/Y',
             'VALOR' => 'required',
             'CONTATO' => 'required',
             'TELEFONE' => 'required',
@@ -184,11 +188,15 @@ $router->group(['prefix' => 'api'], function ($router) {
             'ID_MOTIVO_SOL_PROTESTO' => 'required'
         ]);
 
+        if (Carbon::createFromFormat('d/m/Y', $fields['DATA_VENCIMENTO_ORIGINAL']) > Carbon::today()->subDays(5)) {
+            return response()->json(["DATA_VENCIMENTO_ORIGINAL" => ["O campo DATA_VENCIMENTO_ORIGINAL deve ser ao menos 5 dias anterior ao dia atual."]], 422);
+        }
+
         // verifica se já há um registro com o mesmo CNPJ e NOTA_FISCAL no dia atual
         $solProtesto = DB::table('SOL_PROTESTO')
                                 ->where('CNPJ', $fields['CNPJ'])
                                 ->where('NOTA_FISCAL', $fields['NOTA_FISCAL'])
-                                ->whereDate('CREATED_AT', Carbon::today('America/Sao_Paulo'))
+                                ->whereDate('CREATED_AT', Carbon::today())
                                 ->first();
 
         if ($solProtesto) {
@@ -205,8 +213,8 @@ $router->group(['prefix' => 'api'], function ($router) {
         $data = array_merge($fields, [
             'FILE_AVISO_CARTORIO' => $fileName,
             'ID_STATUS_SOLICITACAO' => 1,
-            'CREATED_AT' => Carbon::now('America/Sao_Paulo'),
-            'UPDATED_AT' => Carbon::now('America/Sao_Paulo')
+            'CREATED_AT' => Carbon::now()->toISOString(),
+            'UPDATED_AT' => Carbon::now()->toISOString()
         ]);
 
         $id = DB::table('SOL_PROTESTO')->insertGetId($data);
@@ -249,7 +257,7 @@ $router->group(['prefix' => 'api'], function ($router) {
         // verifica se já há um registro com a mesma EMPRESA no dia atual
         $rca = DB::table('RCA')
                         ->where('EMPRESA', $fields['EMPRESA'])
-                        ->whereDate('CREATED_AT', Carbon::today('America/Sao_Paulo'))
+                        ->whereDate('CREATED_AT', Carbon::today())
                         ->first();
 
         if ($rca) {
@@ -260,8 +268,8 @@ $router->group(['prefix' => 'api'], function ($router) {
 
         $data = array_merge($fields, [
             'ID_STATUS_RCA' => 1,
-            'CREATED_AT' => Carbon::now('America/Sao_Paulo'),
-            'UPDATED_AT' => Carbon::now('America/Sao_Paulo')
+            'CREATED_AT' => Carbon::now()->toISOString(),
+            'UPDATED_AT' => Carbon::now()->toISOString()
         ]);
 
         $fileName = '';

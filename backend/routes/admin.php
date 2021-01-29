@@ -67,8 +67,8 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
             ]);
 
             $data = array_merge($fields, [
-                'CREATED_AT' => Carbon::now('America/Sao_Paulo'),
-                'UPDATED_AT' => Carbon::now('America/Sao_Paulo'),
+                'CREATED_AT' => Carbon::now()->toISOString(),
+                'UPDATED_AT' => Carbon::now()->toISOString(),
                 'SENHA' => Hash::make($fields['SENHA'])
             ]);
 
@@ -163,7 +163,7 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
                 ]);
 
                 $data = array_merge($fields, [
-                    'UPDATED_AT' => Carbon::now('America/Sao_Paulo')
+                    'UPDATED_AT' => Carbon::now()->toISOString()
                 ]);
 
                 DB::table('SOL_PRORROGACAO')
@@ -225,7 +225,7 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
                 ]);
 
                 $data = array_merge($fields, [
-                    'UPDATED_AT' => Carbon::now('America/Sao_Paulo')
+                    'UPDATED_AT' => Carbon::now()->toISOString()
                 ]);
 
                 DB::table('SOL_PAGAMENTO')
@@ -295,7 +295,7 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
                 ]);
 
                 $data = array_merge($fields, [
-                    'UPDATED_AT' => Carbon::now('America/Sao_Paulo')
+                    'UPDATED_AT' => Carbon::now()->toISOString()
                 ]);
 
                 DB::table('SOL_PROTESTO')
@@ -363,7 +363,7 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
                 ]);
 
                 $data = array_merge($fields, [
-                    'UPDATED_AT' => Carbon::now('America/Sao_Paulo')
+                    'UPDATED_AT' => Carbon::now()->toISOString()
                 ]);
 
                 DB::table('RCA')
