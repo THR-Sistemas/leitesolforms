@@ -35,7 +35,7 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
         $user = DB::table('USUARIO')->where('EMAIL', $fields['EMAIL'])->first();
 
         if (!$user) {
-            return response()->json(['error' => 'E-mail não cadastrado.'], 400);
+            return response()->json(['message' => 'E-mail não cadastrado.'], 400);
         }
 
         // checa se a senha informada bate com a senha salva no banco, gera o token e retorna o usuário
@@ -48,7 +48,7 @@ $router->group(['prefix' => 'api/admin'], function ($router) {
             ], 200);
         }
 
-        return response()->json(['error' => 'Os dados de login são inválidos.'], 400);
+        return response()->json(['message' => 'Os dados de login são inválidos.'], 400);
     });
 
     $router->group(['middleware' => 'JWT'], function ($router) {

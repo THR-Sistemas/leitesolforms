@@ -18,15 +18,15 @@ class JWTMiddleware {
         }
 
         if (!$token) {
-            return response()->json(['error' => 'Token não informado.'], 401);
+            return response()->json(['message' => 'Token não informado.'], 401);
         }
 
         try {
             $credentials = JWT::decode($token, env('JWT_SECRET'), ['HS256']);
         } catch(ExpiredException $e) {
-            return response()->json(['error' => 'Token expirado.'], 400);
+            return response()->json(['message' => 'Token expirado.'], 400);
         } catch(Exception $e) {
-            return response()->json(['error' => 'Erro ao validar o Token.'], 400);
+            return response()->json(['message' => 'Erro ao validar o Token.'], 400);
         }
 
         $user = DB::table('USUARIO')->where('ID_USUARIO', $credentials->sub)->first();
