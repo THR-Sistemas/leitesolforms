@@ -145,7 +145,9 @@
 
                     this.meta.totalItems = total;
                     this.items = data;
-                } catch (error) {}
+                } catch (error) {
+                    this.$root.$emit('message', { text: 'Erro ao listar os itens.', color: 'error' });
+                }
             },
 
             refreshList() {

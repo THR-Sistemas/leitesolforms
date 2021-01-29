@@ -178,7 +178,7 @@
                     console.log(this.form[error.response.data]);
 
                     if (error.response && error.response.data && error.response.data.message) {
-                        message = error.response.message;
+                        message = error.response.data.message;
                     }
 
                     this.$root.$emit('message', { text: message, color: 'error' });

@@ -235,7 +235,7 @@
 
                     this.form = response.data;
                 } catch (error) {
-                    if (error.status === 404) {
+                    if (error.response && error.response.status === 404) {
                         this.$router.push('/painel-solprorrogacao');
                     }
                 }

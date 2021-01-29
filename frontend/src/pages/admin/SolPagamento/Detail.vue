@@ -284,7 +284,7 @@
 
                     this.form = response.data;
                 } catch (error) {
-                    if (error.status === 404) {
+                    if (error.response && error.response.status === 404) {
                         this.$router.push('/painel-solpagamento');
                     }
                 }
@@ -306,7 +306,7 @@
 
                     this.$root.$emit('message', { text: 'Solicitação atualizada com sucesso!', color: 'success' });
                 } catch (error) {
-                    this.$root.$emit('message', { text: 'Erro ao salvar a solicitação.', color: 'error' });
+                    this.$root.$emit('message', { text: 'Erro ao atualizar a solicitação.', color: 'error' });
                 }
             },
 

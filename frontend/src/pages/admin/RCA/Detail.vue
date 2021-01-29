@@ -251,7 +251,7 @@
 
                     this.form = response.data;
                 } catch (error) {
-                    if (error.status === 404) {
+                    if (error.response && error.response.status === 404) {
                         this.$router.push('/painel-rca');
                     }
                 }
@@ -273,7 +273,7 @@
 
                     this.$root.$emit('message', { text: 'Dados atualizados com sucesso!', color: 'success' });
                 } catch (error) {
-                    this.$root.$emit('message', { text: 'Erro ao salvar os dados.', color: 'error' });
+                    this.$root.$emit('message', { text: 'Erro ao atualizar os dados.', color: 'error' });
                 }
             },
 

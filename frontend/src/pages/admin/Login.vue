@@ -70,7 +70,6 @@
                         this.$refs.form.reset();
                     }
                 } catch (error) {
-                    // console.log(error);
                     this.$root.$emit('message', { text: 'Erro ao realizar login.', color: 'error' });
                 }
             }

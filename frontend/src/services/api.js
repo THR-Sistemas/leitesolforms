@@ -20,7 +20,7 @@ api.interceptors.response.use(response => {
 },
 error => {
     if (error.response && error.response.data) {
-        const message = error.response.data.error;
+        const message = error.response.data.message;
 
         if (message === 'Token expirado.') {
             localStorage.removeItem('USER');
